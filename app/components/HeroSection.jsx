@@ -4,8 +4,24 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="pt-28 sm:pt-32 pb-10 md:pb-12 px-4 relative overflow-x-clip"
+      className="pt-28 sm:pt-32 pb-10 md:pb-12 px-4 sm:px-6 lg:px-16 min-[1440px]:px-4 relative overflow-x-clip"
     >
+      {/* Animated Neo-Brutalist geometric accents & BUILD watermark */}
+      <div
+        aria-hidden="true"
+        className="hero-deco absolute top-52 left-2 min-[1440px]:left-4 w-11 h-11 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden lg:block rotate-12 z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-deco absolute bottom-8 right-2 min-[1440px]:right-4 w-16 h-16 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden lg:block animate-pulse z-0"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-16 right-10 text-7xl xl:text-8xl opacity-[0.06] font-black select-none pointer-events-none hidden lg:block z-0"
+      >
+        BUILD
+      </div>
+
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         {/* Left column: identity, stacked typography, summary, and primary CTAs */}
         <div className="lg:col-span-7 text-left">
