@@ -128,8 +128,8 @@ p {
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 14.5vw !important;
-    line-height: 0.9 !important;
+    font-size: clamp(2.35rem, 12.5vw, 3.25rem) !important;
+    line-height: 0.92 !important;
   }
 }
 
