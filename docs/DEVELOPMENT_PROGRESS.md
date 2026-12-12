@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `21` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips) |
-| **Total Verified Commits on `origin/main`** | `36` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `24` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse) |
+| **Total Verified Commits on `origin/main`** | `39` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -126,6 +126,14 @@
   - `#35` (`fd6a039`): `style(hero): tighten 12-col proportions above the fold and convert widget hints to hover/focus tooltips`
   - `#36` *(this commit)*: `docs: log Hero tightening and hover-only widget tooltips in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375×812`, `1280×800`, `1440×900`) verified `fitsAboveFold: true` (`heroBottom: 632`), `gapGridCols: 32`, `gapIntroToCard: 123` (down from `216px`), `tipsHiddenAtRest: true`, `overflowX: false`, and `0` console errors.
+
+### Requirement #10 — Shared `1400px` Layout Grid, `480px` Portrait Stretch & Unified Borders/Shadows *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Align Navbar, Hero, and `WHO AM I?` About card inside one shared `max-w-[1400px] mx-auto px-8` container; switch desktop Hero grid to `lg:grid-cols-[minmax(0,1fr)_480px] gap-6 lg:gap-x-16 items-stretch` with `clamp(64px, 8vw, 144px)` (`line-height: 0.95`) so badge-to-card top (`112px`) and CTA-to-card bottom (`712px`) align while reordering `< 1024px` to place the portrait directly after the headline; restyle `AYUSH SHUKLA` (`text-xl sm:text-2xl tracking-[0.18em]`), render plain `max-w-[60ch]` bio + tech stack without bio card/stripe/shadow, zoom/crop portrait (`scale-[1.06] object-[50%_18%]`) inside `overflow-hidden` to hide the inner image border cleanly, remove the `BUILD` watermark while keeping the wide-gutter animated blue square & pink circle (`2xl:block motion-reduce:animate-none`), standardize `border-2 border-[#111]` + `shadow-[5px_5px_0_#111]`, collapse the navbar into hamburger + search/guide buttons below `1024px`, and keep fixed corner triggers (`min-[1440px]:flex`) outside the `1400px` content zone.
+- **Commits Added:**
+  - `#37` (`565e7f6`): `style(hero,nav,about): unify 1400px grid, clamp headline, align portrait card, and collapse nav below 1024px`
+  - `#38` (`b0776f4`): `style(widgets): unify 2px 5px-shadow styling and keep corner buttons clear of content below 1440px`
+  - `#39` *(this commit)*: `docs: log shared 1400px Hero/Nav/About layout refinement in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`360×800`, `768×1024`, `1024×800`, `1440×900`, `1920×1080`) verified `overflowX: false`, `h1OverflowsCol: false` (`37.8px`–`144px`), `badgeTop === cardTop === 112` and `ctasBottom === cardBottom === 712` (`1024px`–`1920px`), `navHamburgerVisible: true` at `360`/`768` and `false` at `>= 1024`, `cornerBtnOverlapsContent: false`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
