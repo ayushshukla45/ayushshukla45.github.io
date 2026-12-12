@@ -80,45 +80,50 @@ export default function HeroSection() {
 
         {/* Right column: portrait card — sits after title below 1024px, stretches badge-top to buttons-bottom on desktop */}
         <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex flex-col relative z-10">
-          <div className="relative bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex-1 flex flex-col">
-            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111] shrink-0">
-              <span className="font-mono text-xs font-bold tracking-wide text-white">
-                DEV_ID // 2028
-              </span>
-              <span className="font-mono text-xs font-bold text-white">
-                CGPA: {PROFILE.cgpa}
-              </span>
-            </div>
-
-            <div className="aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0 bg-white overflow-hidden relative">
-              <img
-                src={PROFILE.portraitPath}
-                alt={PROFILE.portraitAlt}
-                width={1024}
-                height={1024}
-                loading="eager"
-                className="w-full h-full lg:absolute lg:inset-0 object-cover object-top block grayscale scale-[1.06]"
-              />
-            </div>
-
-            <div className="bg-white border-t-2 border-[#111] px-4 py-3 pr-10 lg:pr-12 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
-              <p>
-                <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
-              </p>
-              <p>
-                <span className="font-bold">INSTITUTE:</span>{" "}
-                {PROFILE.university}
-              </p>
-              <p>
-                <span className="font-bold">TERM:</span> {PROFILE.graduation}
-              </p>
-            </div>
-
-            {/* Pink circle: 72px desktop / 32px mobile, on photo card bottom-right corner, half outside */}
+          <div className="relative isolate flex-1 flex flex-col">
+            {/* Pink circle: behind card, 110px, right -44px, bottom -44px, z-0 */}
             <div
               aria-hidden="true"
-              className="hero-deco absolute -bottom-4 -right-4 lg:-bottom-9 lg:-right-9 w-8 h-8 lg:w-[72px] lg:h-[72px] bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none z-10"
+              className="hero-deco absolute -right-[44px] -bottom-[44px] w-[110px] h-[110px] z-0 bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none"
             />
+
+            <div className="relative z-[1] bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex-1 flex flex-col">
+              <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111] shrink-0">
+                <span className="font-mono text-xs font-bold tracking-wide text-white">
+                  DEV_ID // 2028
+                </span>
+                <span className="font-mono text-xs font-bold text-white">
+                  CGPA: {PROFILE.cgpa}
+                </span>
+              </div>
+
+              <div className="aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0 bg-white overflow-hidden relative">
+                <div className="w-full h-full lg:absolute lg:inset-0 flex items-center justify-center bg-white">
+                  <img
+                    src={PROFILE.portraitPath}
+                    alt={PROFILE.portraitAlt}
+                    width={1024}
+                    height={1024}
+                    loading="eager"
+                    className="w-full h-full lg:w-auto lg:h-full aspect-square object-contain object-bottom bg-white block grayscale scale-[1.06] [clip-path:inset(3.5%)]"
+                  />
+                </div>
+              </div>
+
+              <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
+                <p>
+                  <span className="font-bold">DEGREE:</span>{" "}
+                  {PROFILE.degreeShort}
+                </p>
+                <p>
+                  <span className="font-bold">INSTITUTE:</span>{" "}
+                  {PROFILE.university}
+                </p>
+                <p>
+                  <span className="font-bold">TERM:</span> {PROFILE.graduation}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
