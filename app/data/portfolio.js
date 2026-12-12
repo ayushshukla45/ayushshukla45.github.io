@@ -6,11 +6,14 @@ export const PROFILE = {
   headlineBottom: "DEVELOPER",
   university: "SRM University, Andhra Pradesh",
   degree: "B.Tech in Computer Science and Engineering",
+  degreeShort: "B.Tech CSE",
   graduation: "Aug 2024 – May 2028",
   cgpa: "8.79",
   location: "Andhra Pradesh, India",
   availability: "Open to Software Engineering & AI/ML Internships",
   email: "urayushshukla@gmail.com",
+  portraitPath: "/Assets/profile/ayush-portrait.jpg",
+  portraitAlt: "Black-and-white illustrated portrait of Ayush Shukla",
   resumePath: "/Assets/Resume/Ayush_Shukla_Resume.pdf",
   siteUrl: "https://ayushshukla45.github.io",
   githubUsername: "ayushshukla45",
@@ -45,14 +48,17 @@ export const PROFILE = {
       handle: "urayushshukla@gmail.com",
     },
   ],
-  aboutLead:
-    "I am a Computer Science and Engineering undergraduate at SRM University, Andhra Pradesh, focused on full-stack web development, applied machine learning, and data science.",
-  aboutBody:
-    "I enjoy breaking down practical problems, designing structured software, and shipping applications that feel responsive and reliable for real users—whether that means building multi-role React dashboards, integrating REST APIs, or evaluating machine learning models on real datasets.",
+  aboutHeading: "WHO AM I?",
+  aboutIntroLines: [
+    "I am Ayush. A Computer Science student focused on building practical software",
+    "and exploring applied AI. I bring intuition back to code. I write thoughtful,",
+    "expressive code — and enjoy understanding how intelligent systems work.",
+  ],
+  aboutHighlightWord: "intuition",
   aboutBullets: [
-    "Product Engineering with AI Intern at CCC Digital India (Experiential AI Program 2026)",
-    "Full-stack web applications with React, TypeScript, Tailwind CSS & MERN exposure",
-    "Applied ML & data science with Python, Scikit-learn, Pandas & Streamlit",
+    "Applied machine learning and AI projects.",
+    "Full-stack development with React, TypeScript & MERN.",
+    "Competitive programming and problem-solving.",
   ],
 };
 

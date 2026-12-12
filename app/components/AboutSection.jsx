@@ -1,49 +1,60 @@
 import { PROFILE } from "../data/portfolio";
 
+function renderHighlightedLine(line, highlightWord) {
+  const idx = line.indexOf(highlightWord);
+  if (idx === -1) return line;
+  const before = line.slice(0, idx);
+  const after = line.slice(idx + highlightWord.length);
+  return (
+    <>
+      {before}
+      <span className="bg-neo-yellow text-black px-1.5 py-0.5 border border-black font-bold inline-block leading-tight">
+        {highlightWord}
+      </span>
+      {after}
+    </>
+  );
+}
+
 export default function AboutSection() {
   return (
     <section
       id="about"
+      aria-labelledby="about-heading"
       className="py-16 md:py-24 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto border-x-0 md:border-x-4 border-y-4 md:border-4 border-black bg-white my-8 md:my-12 shadow-none md:shadow-hard-lg"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-        <div className="md:col-span-4 reveal">
-          <div className="bg-neo-black text-white border-4 border-black shadow-hard p-6 max-w-xs mx-auto md:max-w-none relative">
-            <div className="flex items-center justify-between border-b-2 border-white/20 pb-3 mb-5">
-              <span className="bg-neo-yellow text-black px-2 py-0.5 font-mono text-xs font-bold border border-black">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-center">
+        {/* Left column: illustrated B&W portrait & verified academic card */}
+        <div className="md:col-span-5 lg:col-span-4 reveal">
+          <div className="bg-neo-black text-white border-4 border-black shadow-hard p-5 sm:p-6 max-w-sm mx-auto md:max-w-none">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-white/20 pb-3 mb-4">
+              <span className="bg-neo-yellow text-black px-2 py-0.5 font-mono text-[11px] lg:text-xs font-bold border border-black">
                 DEV_ID // 2028
               </span>
-              <span className="font-mono text-xs text-neo-green font-bold">
-                CGPA {PROFILE.cgpa}
+              <span className="font-mono text-[11px] lg:text-xs text-neo-yellow font-bold">
+                CGPA: {PROFILE.cgpa}
               </span>
             </div>
 
-            <div className="aspect-square bg-neo-white border-4 border-black flex flex-col items-center justify-center p-4 mb-5 relative overflow-hidden">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-15"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(#000 1.5px, transparent 1.5px)",
-                  backgroundSize: "16px 16px",
-                }}
+            <div className="aspect-square bg-white border-4 border-black overflow-hidden mb-5">
+              <img
+                src={PROFILE.portraitPath}
+                alt={PROFILE.portraitAlt}
+                width={1024}
+                height={1024}
+                loading="eager"
+                className="w-full h-full object-cover object-top block grayscale"
               />
-              <span className="font-display font-black text-6xl sm:text-7xl text-neo-black tracking-tighter relative z-10">
-                AS.
-              </span>
-              <span className="mt-2 bg-neo-blue text-white px-2.5 py-0.5 font-mono text-xs font-bold border-2 border-black relative z-10">
-                AYUSH SHUKLA
-              </span>
             </div>
 
-            <div className="font-mono text-xs space-y-1.5 text-gray-300">
+            <div className="font-mono text-xs sm:text-sm space-y-2 border-t-2 border-white/20 pt-4 text-white">
               <p>
-                <span className="text-neo-yellow font-bold">DEGREE:</span> B.Tech
-                CSE
+                <span className="text-neo-yellow font-bold">DEGREE:</span>{" "}
+                {PROFILE.degreeShort}
               </p>
               <p>
                 <span className="text-neo-yellow font-bold">INSTITUTE:</span>{" "}
-                SRM University, AP
+                {PROFILE.university}
               </p>
               <p>
                 <span className="text-neo-yellow font-bold">TERM:</span>{" "}
@@ -53,21 +64,28 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="md:col-span-8 flex flex-col justify-center reveal">
+        {/* Right column: WHO AM I? narrative & purple-accented statements */}
+        <div className="md:col-span-7 lg:col-span-8 flex flex-col justify-center reveal min-w-0">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
             {"/// ABOUT_ME"}
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-5 tracking-tight">
-            Building practical software &amp; ML systems.
+          <h2
+            id="about-heading"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase mb-5 md:mb-6 tracking-tight leading-none"
+          >
+            {PROFILE.aboutHeading}
           </h2>
-          <p className="font-mono text-base md:text-lg leading-relaxed mb-4">
-            {PROFILE.aboutLead}
-          </p>
-          <p className="font-mono text-sm md:text-base leading-relaxed text-gray-700 mb-6">
-            {PROFILE.aboutBody}
+
+          <p className="font-mono text-sm sm:text-base xl:text-[15.5px] leading-relaxed text-neo-black mb-6">
+            {PROFILE.aboutIntroLines.map((line, index) => (
+              <span key={line} className="inline xl:block xl:whitespace-nowrap">
+                {renderHighlightedLine(line, PROFILE.aboutHighlightWord)}
+                {index < PROFILE.aboutIntroLines.length - 1 ? " " : ""}
+              </span>
+            ))}
           </p>
 
-          <ul className="font-mono text-sm md:text-base mb-7 text-gray-800 border-l-4 border-neo-purple pl-4 space-y-2">
+          <ul className="font-mono text-sm sm:text-base md:text-lg mb-7 text-gray-800 border-l-4 border-neo-purple pl-4 py-0.5 space-y-2">
             {PROFILE.aboutBullets.map((item) => (
               <li key={item}>&gt; {item}</li>
             ))}
