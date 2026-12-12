@@ -210,9 +210,9 @@
     btn.type = "button";
     btn.setAttribute("aria-label", "Search portfolio");
     btn.title = "Search (Ctrl+K)";
-    btn.innerHTML = '<i class="ri-search-line text-xl" aria-hidden="true"></i>';
+    btn.innerHTML = '<i class="ri-search-line text-2xl leading-none" aria-hidden="true"></i>';
     btn.className =
-      "hidden min-[1440px]:flex fixed bottom-3 left-2 z-[9998] w-9 h-9 p-2 rounded-full bg-neo-yellow border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
+      "hidden min-[1440px]:flex fixed bottom-4 left-1 min-[1520px]:left-4 z-[9998] w-12 h-12 p-2.5 rounded-full bg-neo-yellow border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
     document.body.appendChild(btn);
     btn.addEventListener("click", openSearch);
   }

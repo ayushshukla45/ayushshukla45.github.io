@@ -6,21 +6,17 @@ export default function HeroSection() {
       id="top"
       className="mt-20 min-h-[calc(100vh-80px)] py-6 lg:py-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
     >
-      {/* Floating geometric accents kept strictly in wide outer negative space */}
-      <div
-        aria-hidden="true"
-        className="hero-deco absolute top-32 left-6 w-10 h-10 bg-[#2563EB] border-2 border-black shadow-[5px_5px_0_#000] animate-bounce motion-reduce:animate-none hidden min-[1600px]:block rotate-12 pointer-events-none z-0"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-deco absolute top-24 right-8 w-8 h-8 bg-[#FFF04B] border-2 border-black shadow-[5px_5px_0_#000] hidden min-[1600px]:block rotate-45 animate-pulse motion-reduce:animate-none pointer-events-none z-0"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-deco absolute bottom-28 right-8 w-14 h-14 bg-neo-pink rounded-full border-2 border-black shadow-[5px_5px_0_#000] hidden min-[1600px]:block animate-pulse motion-reduce:animate-none pointer-events-none z-0"
-      />
-
       <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_480px] gap-6 lg:gap-x-16 lg:gap-y-5 items-stretch relative z-10">
+        {/* Floating blue square & pink circle — placed cleanly in open negative space */}
+        <div
+          aria-hidden="true"
+          className="hero-deco hidden xl:block absolute top-1 right-[560px] min-[1560px]:top-24 min-[1560px]:right-auto min-[1560px]:-left-20 w-11 h-11 bg-[#2563EB] border-2 border-black shadow-[5px_5px_0_#000] rotate-12 animate-bounce motion-reduce:animate-none pointer-events-none z-0"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-deco hidden xl:block absolute top-[155px] right-[548px] min-[1560px]:top-auto min-[1560px]:bottom-24 min-[1560px]:-right-20 w-12 h-12 bg-neo-pink rounded-full border-2 border-black shadow-[5px_5px_0_#000] animate-pulse motion-reduce:animate-none pointer-events-none z-0"
+        />
+
         {/* Block 1: availability badge, prominent name, tight display headline */}
         <div className="lg:col-start-1 lg:row-start-1 min-w-0 text-left">
           <div className="inline-flex items-center gap-2 bg-white border-2 border-[#111] px-3.5 py-1.5 mb-4 shadow-[5px_5px_0_#111]">

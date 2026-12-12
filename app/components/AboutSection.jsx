@@ -28,10 +28,22 @@ const PROFILE_BUTTON_STYLES = {
 export default function AboutSection() {
   return (
     <>
+      {/* Animated Neo-Brutalist blue ticker between Hero and WHO AM I ? */}
       <div
+        className="border-y-2 border-[#111] bg-neo-blue py-3 relative z-20 overflow-hidden"
         aria-hidden="true"
-        className="w-full h-3 bg-[#2563EB] border-y-2 border-black"
-      />
+      >
+        <div className="marquee-container">
+          <div className="marquee-content ticker-line font-mono font-bold text-base md:text-xl text-white">
+            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
+              {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
+            </span>
+            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
+              {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
+            </span>
+          </div>
+        </div>
+      </div>
 
       <section
         id="about"
@@ -89,22 +101,6 @@ export default function AboutSection() {
           </div>
         </div>
       </section>
-
-      <div
-        className="border-t-2 border-[#111] bg-neo-blue py-3 relative z-20 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="marquee-container">
-          <div className="marquee-content ticker-line font-mono font-bold text-base md:text-xl text-white">
-            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
-              {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
-            </span>
-            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
-              {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
-            </span>
-          </div>
-        </div>
-      </div>
     </>
   );
 }

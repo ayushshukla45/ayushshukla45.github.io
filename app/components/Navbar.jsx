@@ -102,18 +102,18 @@ export default function Navbar() {
               onClick={() => window.PortfolioSearch?.open?.()}
               aria-label="Search portfolio"
               title="Search portfolio (Ctrl+K)"
-              className="min-[1440px]:hidden px-2.5 py-1 font-mono font-bold text-xs lg:text-sm border-2 border-[#111] bg-neo-white hover:bg-neo-yellow transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
+              className="min-[1440px]:hidden px-3 py-1.5 font-mono font-bold text-base border-2 border-[#111] bg-neo-white hover:bg-neo-yellow transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
             >
-              <i className="ri-search-line" aria-hidden="true" />
+              <i className="ri-search-line leading-none" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => window.PortfolioGuide?.toggle?.()}
               aria-label="Open portfolio guide"
               title="Quick Portfolio Guide"
-              className="min-[1440px]:hidden px-2.5 py-1 font-mono font-bold text-xs lg:text-sm border-2 border-[#111] bg-neo-green hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
+              className="min-[1440px]:hidden px-3 py-1.5 font-mono font-bold text-base border-2 border-[#111] bg-neo-green hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
             >
-              <i className="ri-message-3-fill" aria-hidden="true" />
+              <i className="ri-message-3-fill leading-none" aria-hidden="true" />
             </button>
             <a
               href="#contact"
@@ -128,17 +128,17 @@ export default function Navbar() {
               type="button"
               onClick={() => window.PortfolioSearch?.open?.()}
               aria-label="Search portfolio"
-              className="bg-neo-yellow border-2 border-[#111] p-2.5 shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+              className="w-11 h-11 bg-neo-yellow border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 flex items-center justify-center"
             >
-              <i className="ri-search-line text-lg leading-none block" aria-hidden="true" />
+              <i className="ri-search-line text-xl leading-none block" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => window.PortfolioGuide?.toggle?.()}
               aria-label="Open portfolio guide"
-              className="bg-neo-green border-2 border-[#111] p-2.5 shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+              className="w-11 h-11 bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 flex items-center justify-center"
             >
-              <i className="ri-message-3-fill text-lg leading-none block" aria-hidden="true" />
+              <i className="ri-message-3-fill text-xl leading-none block" aria-hidden="true" />
             </button>
             <button
               id="hamburger"

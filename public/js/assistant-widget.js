@@ -259,9 +259,9 @@
     btn.setAttribute("aria-label", "Open portfolio guide");
     btn.title = "Quick Portfolio Guide";
     btn.className =
-      "hidden min-[1440px]:flex fixed bottom-3 right-2 z-[9998] w-9 h-9 p-2 rounded-full bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
+      "hidden min-[1440px]:flex fixed bottom-4 right-1 min-[1520px]:right-4 z-[9998] w-12 h-12 p-2.5 rounded-full bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
     btn.innerHTML = `
-      <i class="ri-message-3-fill text-xl" aria-hidden="true"></i>
+      <i class="ri-message-3-fill text-2xl leading-none" aria-hidden="true"></i>
       <span id="assistant-trigger-dot"></span>
     `;
     document.body.appendChild(btn);
