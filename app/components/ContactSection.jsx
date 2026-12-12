@@ -4,21 +4,16 @@ import { useRef, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-export function buildMailtoHref({ to, name, email, message }) {
-  const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-  const rawBody = `Name / Company: ${name}\r\nReply-To Email: ${email}\r\n\r\nMessage:\r\n${message}`;
-  const body = encodeURIComponent(rawBody);
-  return `mailto:${to}?subject=${subject}&body=${body}`;
-}
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "").trim();
 
 export default function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
-  const [draftCopied, setDraftCopied] = useState(false);
-  const [mailtoHref, setMailtoHref] = useState("");
+  const [fallbackCopied, setFallbackCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -33,22 +28,18 @@ export default function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      setStatusMsg(`Copy email manually: ${PROFILE.email}`);
+      setErrorMsg(`Copy email manually: ${PROFILE.email}`);
     }
   }
 
-  async function handleCopyDraft() {
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-    const trimmedMessage = message.trim();
-    const draftText = `To: ${PROFILE.email}\nSubject: Portfolio Inquiry from ${trimmedName}\nReply-To: ${trimmedEmail}\n\n${trimmedMessage}`;
+  async function handleFallbackCopyEmail() {
     try {
-      await navigator.clipboard.writeText(draftText);
-      setDraftCopied(true);
-      setTimeout(() => setDraftCopied(false), 2500);
+      await navigator.clipboard.writeText(PROFILE.email);
+      setFallbackCopied(true);
+      setTimeout(() => setFallbackCopied(false), 2500);
     } catch {
-      setStatusMsg(
-        `Please email ${PROFILE.email} directly with your drafted message.`
+      setErrorMsg(
+        `Unable to access clipboard. Please email ${PROFILE.email} directly.`
       );
     }
   }
@@ -62,11 +53,13 @@ export default function ContactSection() {
     });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (isSubmitting) return;
+
     setErrorMsg("");
     setStatusMsg("");
-    setMailtoHref("");
+    setFallbackCopied(false);
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -74,23 +67,25 @@ export default function ContactSection() {
 
     const nextErrors = {};
     if (trimmedName.length < 2) {
-      nextErrors.name = "Please enter your name or company (at least 2 characters).";
+      nextErrors.name =
+        "Please enter your name or company (at least 2 characters).";
     }
     if (!EMAIL_REGEX.test(trimmedEmail)) {
-      nextErrors.email = "Please enter a valid email address (e.g., name@company.com).";
+      nextErrors.email =
+        "Please enter a valid email address (e.g., name@company.com).";
     }
     if (trimmedMessage.length < 10) {
-      nextErrors.message = "Please enter a message of at least 10 characters.";
+      nextErrors.message =
+        "Please enter a message of at least 10 characters.";
     }
 
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
-      setErrorMsg(
-        nextErrors.name || nextErrors.email || nextErrors.message
-      );
+      setErrorMsg(nextErrors.name || nextErrors.email || nextErrors.message);
       if (nextErrors.name && nameRef.current) nameRef.current.focus();
       else if (nextErrors.email && emailRef.current) emailRef.current.focus();
-      else if (nextErrors.message && messageRef.current) messageRef.current.focus();
+      else if (nextErrors.message && messageRef.current)
+        messageRef.current.focus();
       return;
     }
 
@@ -99,25 +94,51 @@ export default function ContactSection() {
     setEmail(trimmedEmail);
     setMessage(trimmedMessage);
 
-    const href = buildMailtoHref({
-      to: PROFILE.email,
-      name: trimmedName,
-      email: trimmedEmail,
-      message: trimmedMessage,
-    });
-    setMailtoHref(href);
+    if (!WEB3FORMS_KEY) {
+      setErrorMsg(
+        `Contact form service key is not configured. Please email ${PROFILE.email} directly.`
+      );
+      return;
+    }
 
-    // Trigger native mailto draft reliably via temporary link click
-    const link = document.createElement("a");
-    link.href = href;
-    link.style.display = "none";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    setIsSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          subject: `New Portfolio Message from ${trimmedName}`,
+        }),
+      });
 
-    setStatusMsg(
-      `Email draft prepared for ${PROFILE.email}. Please press Send in your email application to complete delivery. If your email client did not open, use Open Email Draft or Copy Draft below.`
-    );
+      const data = await response.json().catch(() => null);
+      if (response.ok && data?.success === true) {
+        setStatusMsg(
+          `Message delivered to ${PROFILE.email}. Thank you for reaching out!`
+        );
+        setName("");
+        setEmail("");
+        setMessage("");
+      } else {
+        setErrorMsg(
+          data?.message ||
+            `Could not submit your message right now. Please copy ${PROFILE.email} and email directly.`
+        );
+      }
+    } catch {
+      setErrorMsg(
+        `Network error while sending your message. Please copy ${PROFILE.email} and email directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -168,7 +189,7 @@ export default function ContactSection() {
                   <i className="ri-map-pin-line text-xl" aria-hidden="true" />
                 </div>
                 <span className="text-sm sm:text-base md:text-lg font-bold font-mono">
-                  {PROFILE.university} · {PROFILE.location}
+                  {PROFILE.university}, India
                 </span>
               </div>
 
@@ -219,7 +240,9 @@ export default function ContactSection() {
                 placeholder="Recruiter / Engineer / Team"
                 required
                 aria-invalid={Boolean(fieldErrors.name)}
-                aria-describedby={fieldErrors.name ? "contact-error-alert" : undefined}
+                aria-describedby={
+                  fieldErrors.name ? "contact-error-alert" : undefined
+                }
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all"
               />
             </div>
@@ -244,7 +267,9 @@ export default function ContactSection() {
                 placeholder="you@company.com"
                 required
                 aria-invalid={Boolean(fieldErrors.email)}
-                aria-describedby={fieldErrors.email ? "contact-error-alert" : undefined}
+                aria-describedby={
+                  fieldErrors.email ? "contact-error-alert" : undefined
+                }
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all"
               />
             </div>
@@ -269,56 +294,50 @@ export default function ContactSection() {
                 placeholder="Share opportunity or collaboration details..."
                 required
                 aria-invalid={Boolean(fieldErrors.message)}
-                aria-describedby={fieldErrors.message ? "contact-error-alert" : undefined}
+                aria-describedby={
+                  fieldErrors.message ? "contact-error-alert" : undefined
+                }
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all resize-none"
               />
             </div>
 
             {errorMsg && (
-              <p
+              <div
                 id="contact-error-alert"
                 role="alert"
-                className="font-mono text-xs font-bold text-red-700 bg-red-100 border-2 border-red-700 p-2.5"
+                className="font-mono text-xs font-bold text-red-700 bg-red-100 border-2 border-red-700 p-3 space-y-2"
               >
-                {errorMsg}
-              </p>
+                <p>{errorMsg}</p>
+                <button
+                  id="contact-fallback-copy-btn"
+                  type="button"
+                  onClick={handleFallbackCopyEmail}
+                  className="inline-block bg-black text-white px-3 py-1.5 border border-black hover:bg-neo-yellow hover:text-black transition-colors uppercase"
+                >
+                  {fallbackCopied
+                    ? "Copied Email!"
+                    : `Copy ${PROFILE.email}`}
+                </button>
+              </div>
             )}
 
             {statusMsg && (
-              <div
+              <p
                 id="contact-status-box"
                 role="status"
-                className="font-mono text-xs font-bold text-black bg-neo-green/30 border-2 border-black p-3 space-y-2.5"
+                className="font-mono text-xs font-bold text-black bg-neo-green/30 border-2 border-black p-3"
               >
-                <p>{statusMsg}</p>
-                {mailtoHref && (
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      id="contact-mailto-fallback"
-                      href={mailtoHref}
-                      className="inline-block bg-black text-white px-3 py-1.5 border border-black hover:bg-neo-yellow hover:text-black transition-colors uppercase"
-                    >
-                      Open Email Draft →
-                    </a>
-                    <button
-                      id="contact-copy-draft-btn"
-                      type="button"
-                      onClick={handleCopyDraft}
-                      className="inline-block bg-white text-black px-3 py-1.5 border border-black hover:bg-neo-yellow transition-colors uppercase"
-                    >
-                      {draftCopied ? "Draft Copied!" : "Copy Draft"}
-                    </button>
-                  </div>
-                )}
-              </div>
+                {statusMsg}
+              </p>
             )}
 
             <button
               id="contact-submit-btn"
               type="submit"
-              className="w-full bg-neo-blue text-white font-black text-base md:text-lg py-3.5 border-2 border-black shadow-hard hover:bg-neo-black hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover uppercase"
+              disabled={isSubmitting}
+              className="w-full bg-neo-blue text-white font-black text-base md:text-lg py-3.5 border-2 border-black shadow-hard hover:bg-neo-black hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover uppercase disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:bg-neo-blue"
             >
-              Compose Email
+              {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
             </button>
           </form>
         </div>
