@@ -4,51 +4,84 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="mt-20 min-h-[calc(100vh-80px)] py-6 lg:py-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
+      className="mt-20 min-h-[calc(100vh-80px)] py-8 pt-16 lg:pt-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
     >
-      <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_480px] gap-6 lg:gap-x-16 lg:gap-y-5 items-stretch relative z-10">
-        {/* Floating blue square & pink circle — placed cleanly in open negative space */}
-        <div
-          aria-hidden="true"
-          className="hero-deco hidden xl:block absolute top-1 right-[560px] min-[1560px]:top-24 min-[1560px]:right-auto min-[1560px]:-left-20 w-11 h-11 bg-[#2563EB] border-2 border-black shadow-[5px_5px_0_#000] rotate-12 animate-bounce motion-reduce:animate-none pointer-events-none z-0"
-        />
-        <div
-          aria-hidden="true"
-          className="hero-deco hidden xl:block absolute top-[155px] right-[548px] min-[1560px]:top-auto min-[1560px]:bottom-24 min-[1560px]:-right-20 w-12 h-12 bg-neo-pink rounded-full border-2 border-black shadow-[5px_5px_0_#000] animate-pulse motion-reduce:animate-none pointer-events-none z-0"
-        />
-
-        {/* Block 1: availability badge, prominent name, tight display headline */}
-        <div className="lg:col-start-1 lg:row-start-1 min-w-0 text-left">
-          <div className="inline-flex items-center gap-2 bg-white border-2 border-[#111] px-3.5 py-1.5 mb-4 shadow-[5px_5px_0_#111]">
-            <span
-              className="w-2.5 h-2.5 rounded-full bg-neo-green border border-[#111] shrink-0"
+      <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-center relative z-10">
+        {/* Left column: flex-col, left-aligned, centered vertically on desktop; dissolves on <1024px so photo sits after title */}
+        <div className="contents lg:flex lg:flex-col lg:items-start lg:justify-center lg:col-start-1 lg:row-start-1 min-w-0">
+          <div className="order-1 lg:order-none w-full max-w-[720px] text-left relative">
+            {/* Blue square: 48px desktop / 32px mobile, left edge of hero, 24px clear above badge */}
+            <div
               aria-hidden="true"
+              className="hero-deco absolute left-0 bottom-[calc(100%+24px)] w-8 h-8 lg:w-12 lg:h-12 bg-[#2563EB] border-2 border-[#111] shadow-[5px_5px_0_#111] rotate-12 animate-bounce motion-reduce:animate-none pointer-events-none z-0"
             />
-            <span className="font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-[#111]">
-              {PROFILE.availability}
-            </span>
+
+            <div className="inline-flex items-center gap-2 bg-white border-2 border-[#111] px-3.5 py-1.5 mb-6 shadow-[5px_5px_0_#111]">
+              <span
+                className="w-2.5 h-2.5 rounded-full bg-neo-green border border-[#111] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-[#111]">
+                {PROFILE.availability}
+              </span>
+            </div>
+
+            <p className="font-display text-[32px] leading-tight font-extrabold tracking-tight uppercase text-[#111] mb-2">
+              {PROFILE.name}
+            </p>
+
+            <h1 className="hero-title leading-[0.95] font-black uppercase tracking-tighter text-[#111]">
+              {PROFILE.headlineTop}
+              <br />
+              <span
+                className="text-white"
+                style={{ WebkitTextStroke: "2.5px #111" }}
+              >
+                {PROFILE.headlineBottom}
+              </span>
+            </h1>
           </div>
 
-          <p className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase text-[#111] mb-2">
-            {PROFILE.name}
-          </p>
+          <div className="order-3 lg:order-none w-full max-w-[720px] lg:mt-8">
+            <div className="bg-[#FFF04B] border-2 border-[#111] shadow-[5px_5px_0_#111] px-5 py-4 mb-7 w-full">
+              <p className="font-mono text-sm sm:text-base text-[#111] font-medium leading-relaxed mb-2.5">
+                I design and build full-stack web applications and applied
+                machine learning tools focused on practical user problems.
+              </p>
+              <p className="font-mono font-bold text-xs uppercase tracking-wider text-[#111]">
+                REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN
+              </p>
+            </div>
 
-          <h1 className="hero-title leading-[0.92] font-black uppercase tracking-tighter text-[#111]">
-            {PROFILE.headlineTop}
-            <br />
-            <span
-              className="text-white"
-              style={{ WebkitTextStroke: "2.5px #111" }}
-            >
-              {PROFILE.headlineBottom}
-            </span>
-          </h1>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <a
+                href="#projects"
+                className="bg-[#111] text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-green hover:text-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+              >
+                View Projects
+              </a>
+              <a
+                href={PROFILE.resumePath}
+                download="Ayush_Shukla_Resume.pdf"
+                className="bg-white text-[#111] border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
+              >
+                <i className="ri-download-line" aria-hidden="true" />
+                Download Resume
+              </a>
+              <a
+                href="#contact"
+                className="bg-neo-blue text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+              >
+                Contact Me
+              </a>
+            </div>
+          </div>
         </div>
 
-        {/* Block 2: portrait card — sits after headline on mobile/tablet, stretches full height in col 2 on desktop */}
-        <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col">
-          <div className="w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex-1 flex flex-col bg-white border-2 border-[#111] shadow-[5px_5px_0_#111]">
-            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111] shrink-0">
+        {/* Right column: portrait card — sits after title below 1024px, 520px column on desktop */}
+        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0">
+          <div className="relative bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex flex-col">
+            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111]">
               <span className="font-mono text-xs font-bold tracking-wide text-white">
                 DEV_ID // 2028
               </span>
@@ -57,7 +90,7 @@ export default function HeroSection() {
               </span>
             </div>
 
-            <div className="flex-1 min-h-[260px] aspect-square lg:aspect-auto bg-white overflow-hidden relative">
+            <div className="aspect-square bg-white overflow-hidden relative">
               <img
                 src={PROFILE.portraitPath}
                 alt={PROFILE.portraitAlt}
@@ -68,7 +101,7 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
+            <div className="bg-white border-t-2 border-[#111] px-4 py-3 pr-10 lg:pr-12 font-mono text-xs sm:text-[13px] space-y-1 text-[#111]">
               <p>
                 <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
               </p>
@@ -80,42 +113,12 @@ export default function HeroSection() {
                 <span className="font-bold">TERM:</span> {PROFILE.graduation}
               </p>
             </div>
-          </div>
-        </div>
 
-        {/* Block 3: Neo-Brutalist yellow intro box + tech stack line and primary CTAs */}
-        <div className="lg:col-start-1 lg:row-start-2 self-end min-w-0">
-          <div className="bg-[#FFF04B] border-[2.5px] border-black shadow-[5px_5px_0_#000] px-5 py-4 mb-5 max-w-[60ch]">
-            <p className="font-mono text-sm sm:text-base text-black font-medium leading-relaxed mb-2.5">
-              I design and build full-stack web applications and applied machine
-              learning tools focused on practical user problems.
-            </p>
-            <p className="font-mono font-bold text-xs uppercase tracking-wider text-black">
-              REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href="#projects"
-              className="bg-[#111] text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-green hover:text-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
-            >
-              View Projects
-            </a>
-            <a
-              href={PROFILE.resumePath}
-              download="Ayush_Shukla_Resume.pdf"
-              className="bg-white text-[#111] border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
-            >
-              <i className="ri-download-line" aria-hidden="true" />
-              Download Resume
-            </a>
-            <a
-              href="#contact"
-              className="bg-neo-blue text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
-            >
-              Contact Me
-            </a>
+            {/* Pink circle: 72px desktop / 32px mobile, on photo card bottom-right corner, half outside */}
+            <div
+              aria-hidden="true"
+              className="hero-deco absolute -bottom-4 -right-4 lg:-bottom-9 lg:-right-9 w-8 h-8 lg:w-[72px] lg:h-[72px] bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none z-10"
+            />
           </div>
         </div>
       </div>

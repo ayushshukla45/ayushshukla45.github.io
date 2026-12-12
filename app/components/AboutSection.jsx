@@ -48,9 +48,9 @@ export default function AboutSection() {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="pt-12 md:pt-16 pb-16 md:pb-20 px-8 max-w-[1400px] mx-auto"
+        className="pt-12 md:pt-16 pb-16 md:pb-20 px-8"
       >
-        <div className="border-2 border-[#111] bg-white shadow-[5px_5px_0_#111] p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
+        <div className="max-w-[1400px] mx-auto border-2 border-[#111] bg-white shadow-[5px_5px_0_#111] p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
           {/* Left column: WHO AM I ? heading and colorized profile links */}
           <div className="md:col-span-4 flex flex-col items-start">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
@@ -71,7 +71,7 @@ export default function AboutSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ayush Shukla on ${social.name}`}
-                  className={`${PROFILE_BUTTON_STYLES[social.name] ?? "bg-white text-black"} border-2 border-black px-3.5 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover`}
+                  className={`${PROFILE_BUTTON_STYLES[social.name] ?? "bg-white text-black"} border-2 border-[#111] px-3.5 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover`}
                 >
                   {social.name}
                 </a>

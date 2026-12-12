@@ -128,20 +128,13 @@ p {
 
 .hero-title {
   font-size: clamp(2.25rem, 10.5vw, 4rem);
-  line-height: 0.92;
+  line-height: 0.95;
 }
 
 @media (min-width: 1024px) {
   .hero-title {
-    font-size: clamp(64px, 7.2vw, 144px);
-    line-height: 0.92;
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero-title {
-    font-size: clamp(64px, 8vw, 144px);
-    line-height: 0.92;
+    font-size: clamp(64px, 7.5vw, 136px);
+    line-height: 0.95;
   }
 }
 
