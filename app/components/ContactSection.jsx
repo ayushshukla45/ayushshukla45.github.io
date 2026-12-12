@@ -1,15 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PROFILE } from "../data/portfolio";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export function buildMailtoHref({ to, name, email, message }) {
+  const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+  const rawBody = `Name / Company: ${name}\r\nReply-To Email: ${email}\r\n\r\nMessage:\r\n${message}`;
+  const body = encodeURIComponent(rawBody);
+  return `mailto:${to}?subject=${subject}&body=${body}`;
+}
 
 export default function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [draftCopied, setDraftCopied] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState("");
   const [statusMsg, setStatusMsg] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
+  const messageRef = useRef(null);
 
   async function handleCopyEmail() {
     try {
@@ -17,42 +33,90 @@ export default function ContactSection() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      setStatusMsg(`Email: ${PROFILE.email}`);
+      setStatusMsg(`Copy email manually: ${PROFILE.email}`);
     }
+  }
+
+  async function handleCopyDraft() {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    const draftText = `To: ${PROFILE.email}\nSubject: Portfolio Inquiry from ${trimmedName}\nReply-To: ${trimmedEmail}\n\n${trimmedMessage}`;
+    try {
+      await navigator.clipboard.writeText(draftText);
+      setDraftCopied(true);
+      setTimeout(() => setDraftCopied(false), 2500);
+    } catch {
+      setStatusMsg(
+        `Please email ${PROFILE.email} directly with your drafted message.`
+      );
+    }
+  }
+
+  function clearFieldError(field) {
+    if (!fieldErrors[field]) return;
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
   }
 
   function handleSubmit(e) {
     e.preventDefault();
     setErrorMsg("");
     setStatusMsg("");
+    setMailtoHref("");
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
 
+    const nextErrors = {};
     if (trimmedName.length < 2) {
-      setErrorMsg("Please enter your name or organization.");
-      return;
+      nextErrors.name = "Please enter your name or company (at least 2 characters).";
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg("Please enter a valid email address.");
-      return;
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      nextErrors.email = "Please enter a valid email address (e.g., name@company.com).";
     }
     if (trimmedMessage.length < 10) {
-      setErrorMsg("Please enter a message of at least 10 characters.");
+      nextErrors.message = "Please enter a message of at least 10 characters.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      setErrorMsg(
+        nextErrors.name || nextErrors.email || nextErrors.message
+      );
+      if (nextErrors.name && nameRef.current) nameRef.current.focus();
+      else if (nextErrors.email && emailRef.current) emailRef.current.focus();
+      else if (nextErrors.message && messageRef.current) messageRef.current.focus();
       return;
     }
 
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${trimmedName}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nReply-To: ${trimmedEmail}\n\n${trimmedMessage}`
-    );
+    setFieldErrors({});
+    setName(trimmedName);
+    setEmail(trimmedEmail);
+    setMessage(trimmedMessage);
 
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    const href = buildMailtoHref({
+      to: PROFILE.email,
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage,
+    });
+    setMailtoHref(href);
+
+    // Trigger native mailto draft reliably via temporary link click
+    const link = document.createElement("a");
+    link.href = href;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
     setStatusMsg(
-      `Opening your default email app to send to ${PROFILE.email}. If nothing opens, copy the email address on the left.`
+      `Email draft prepared for ${PROFILE.email}. Please press Send in your email application to complete delivery. If your email client did not open, use Open Email Draft or Copy Draft below.`
     );
   }
 
@@ -90,6 +154,7 @@ export default function ContactSection() {
                   </a>
                 </div>
                 <button
+                  id="contact-copy-email-btn"
                   type="button"
                   onClick={handleCopyEmail}
                   className="bg-neo-white border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-neo-green transition-colors shadow-hard-sm cursor-hover"
@@ -142,13 +207,19 @@ export default function ContactSection() {
                 Your Name / Company
               </label>
               <input
+                ref={nameRef}
                 id="contact-name"
                 type="text"
                 name="name"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  clearFieldError("name");
+                }}
                 placeholder="Recruiter / Engineer / Team"
                 required
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? "contact-error-alert" : undefined}
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all"
               />
             </div>
@@ -161,13 +232,19 @@ export default function ContactSection() {
                 Your Email
               </label>
               <input
+                ref={emailRef}
                 id="contact-email"
                 type="email"
                 name="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  clearFieldError("email");
+                }}
                 placeholder="you@company.com"
                 required
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? "contact-error-alert" : undefined}
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all"
               />
             </div>
@@ -180,19 +257,26 @@ export default function ContactSection() {
                 Message
               </label>
               <textarea
+                ref={messageRef}
                 id="contact-message"
                 name="message"
                 rows="4"
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  clearFieldError("message");
+                }}
                 placeholder="Share opportunity or collaboration details..."
                 required
+                aria-invalid={Boolean(fieldErrors.message)}
+                aria-describedby={fieldErrors.message ? "contact-error-alert" : undefined}
                 className="bg-white border-2 border-black p-3 font-mono text-sm font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all resize-none"
               />
             </div>
 
             {errorMsg && (
               <p
+                id="contact-error-alert"
                 role="alert"
                 className="font-mono text-xs font-bold text-red-700 bg-red-100 border-2 border-red-700 p-2.5"
               >
@@ -201,15 +285,36 @@ export default function ContactSection() {
             )}
 
             {statusMsg && (
-              <p
+              <div
+                id="contact-status-box"
                 role="status"
-                className="font-mono text-xs font-bold text-black bg-neo-green/30 border-2 border-black p-2.5"
+                className="font-mono text-xs font-bold text-black bg-neo-green/30 border-2 border-black p-3 space-y-2.5"
               >
-                {statusMsg}
-              </p>
+                <p>{statusMsg}</p>
+                {mailtoHref && (
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      id="contact-mailto-fallback"
+                      href={mailtoHref}
+                      className="inline-block bg-black text-white px-3 py-1.5 border border-black hover:bg-neo-yellow hover:text-black transition-colors uppercase"
+                    >
+                      Open Email Draft →
+                    </a>
+                    <button
+                      id="contact-copy-draft-btn"
+                      type="button"
+                      onClick={handleCopyDraft}
+                      className="inline-block bg-white text-black px-3 py-1.5 border border-black hover:bg-neo-yellow transition-colors uppercase"
+                    >
+                      {draftCopied ? "Draft Copied!" : "Copy Draft"}
+                    </button>
+                  </div>
+                )}
+              </div>
             )}
 
             <button
+              id="contact-submit-btn"
               type="submit"
               className="w-full bg-neo-blue text-white font-black text-base md:text-lg py-3.5 border-2 border-black shadow-hard hover:bg-neo-black hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover uppercase"
             >
