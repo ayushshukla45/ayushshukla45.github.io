@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `26` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons) |
-| **Total Verified Commits on `origin/main`** | `41` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `28` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About) |
+| **Total Verified Commits on `origin/main`** | `43` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -141,6 +141,13 @@
   - `#40` (`b3b37f0`): `style(hero,about): apply 7 full-viewport, yellow intro box, blue divider, kerning, and colorized profile refinements`
   - `#41` *(this commit)*: `docs: log Hero full-viewport, divider, kerning, and profile button refinements in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375×812`, `1280×800`, `1440×900`, `1680×950`) verified `heroRectBottom === 800` at `1280×800`, `heroRectBottom === 900` at `1440×900`, `aboutBelowFold: true` across all viewports, `decoOverlaps: false`, `overflowX: false`, `heroOpacity: "1"`, and `0` console errors.
+
+### Requirement #12 — Larger Search/Guide Icons, Balanced Blue/Pink Blocks & Animated Divider *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Enlarge corner Search & Quick Guide buttons to `w-12 h-12` (`text-2xl` icons) in `public/js/search-widget.js` & `public/js/assistant-widget.js` and match `< 1440px` Navbar button sizing (`w-11 h-11 text-xl` mobile, `px-3 py-1.5 text-base` desktop); position the floating animated blue square & pink circle visibly on the front page (`xl:` open negative space between badge/headline and portrait card, moving to `-left-20` / `-right-20` outer gutters at `1560px+`); remove the static thin blue bar before `WHO AM I ?` and place the scrolling animated blue marquee bar directly between the Hero front page and `WHO AM I ?` in `app/components/AboutSection.jsx`.
+- **Commits Added:**
+  - `#42` (`f30c141`): `style(hero,nav,widgets): enlarge search/guide icons, place blue & pink blocks in negative space, and move blue marquee between Hero and About`
+  - `#43` *(this commit)*: `docs: log larger widget buttons, blue/pink Hero placement, and marquee transition in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375×812`, `1280×800`, `1440×900`, `1680×950`) verified clean negative-space placement visually across all viewports, `aboutBelowFold: true`, `overflowX: false`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
