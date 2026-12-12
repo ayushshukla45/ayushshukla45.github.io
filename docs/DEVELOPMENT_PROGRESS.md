@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `32` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle) |
-| **Total Verified Commits on `origin/main`** | `47` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `34` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark between Hero columns) |
+| **Total Verified Commits on `origin/main`** | `49` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -162,6 +162,13 @@
   - `#46` (`07c59e9`): `style(hero): remove pulsing pink corner circle from portrait card to keep corner guide button unobstructed`
   - `#47` *(this commit)*: `docs: log pink corner circle removal in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and static build output served cleanly on `http://localhost:3000/`.
+
+### Requirement #15 — Restore Faint `BUILD` Watermark Between Hero Columns *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Restore the subtle background `BUILD` watermark in the open upper-middle space between the left headline column and right portrait card (`hidden lg:block absolute top-8 right-[540px] xl:right-[555px] text-7xl xl:text-8xl font-black tracking-tighter uppercase text-[#111] opacity-[0.06] select-none pointer-events-none z-0`) in `app/components/HeroSection.jsx`, keeping `z-10` on both foreground columns so text and cards sit cleanly above it.
+- **Commits Added:**
+  - `#48` (`30d0392`): `style(hero): restore subtle BUILD watermark between headline stack and portrait card`
+  - `#49` *(this commit)*: `docs: log BUILD watermark restoration between Hero columns in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`1536×820`, `1920×1080`) verified `BUILD` positioned cleanly in open negative space between columns with `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
