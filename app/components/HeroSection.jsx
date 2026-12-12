@@ -6,22 +6,14 @@ export default function HeroSection() {
       id="top"
       className="mt-20 min-h-[calc(100vh-80px)] py-8 pt-16 lg:pt-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
     >
-      <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-center relative z-10">
-        {/* Faint BUILD watermark positioned between left headline stack and portrait card */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute top-8 right-[540px] xl:right-[555px] text-7xl xl:text-8xl font-black tracking-tighter uppercase text-[#111] opacity-[0.06] select-none pointer-events-none z-0"
-        >
-          BUILD
-        </div>
-
+      <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-stretch relative z-10">
         {/* Left column: flex-col, left-aligned, centered vertically on desktop; dissolves on <1024px so photo sits after title */}
         <div className="contents lg:flex lg:flex-col lg:items-start lg:justify-center lg:col-start-1 lg:row-start-1 min-w-0 relative z-10">
           <div className="order-1 lg:order-none w-full max-w-[720px] text-left relative">
-            {/* Blue square: 48px desktop / 32px mobile, left edge of hero, 24px clear above badge */}
+            {/* Blue square: 40px, left edge of hero, 24px above badge */}
             <div
               aria-hidden="true"
-              className="hero-deco absolute left-0 bottom-[calc(100%+24px)] w-8 h-8 lg:w-12 lg:h-12 bg-[#2563EB] border-2 border-[#111] shadow-[5px_5px_0_#111] rotate-12 animate-bounce motion-reduce:animate-none pointer-events-none z-0"
+              className="hero-deco absolute left-0 bottom-[calc(100%+24px)] w-10 h-10 bg-[#2563EB] border-2 border-[#111] shadow-[5px_5px_0_#111] rotate-12 animate-bounce motion-reduce:animate-none pointer-events-none z-0"
             />
 
             <div className="inline-flex items-center gap-2 bg-white border-2 border-[#111] px-3.5 py-1.5 mb-6 shadow-[5px_5px_0_#111]">
@@ -86,10 +78,10 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right column: portrait card — sits after title below 1024px, 520px column on desktop */}
-        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 relative z-10">
-          <div className="relative bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex flex-col">
-            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111]">
+        {/* Right column: portrait card — sits after title below 1024px, stretches badge-top to buttons-bottom on desktop */}
+        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex flex-col relative z-10">
+          <div className="relative bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex-1 flex flex-col">
+            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111] shrink-0">
               <span className="font-mono text-xs font-bold tracking-wide text-white">
                 DEV_ID // 2028
               </span>
@@ -98,18 +90,18 @@ export default function HeroSection() {
               </span>
             </div>
 
-            <div className="aspect-square bg-white overflow-hidden relative">
+            <div className="aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0 bg-white overflow-hidden relative">
               <img
                 src={PROFILE.portraitPath}
                 alt={PROFILE.portraitAlt}
                 width={1024}
                 height={1024}
                 loading="eager"
-                className="w-full h-full object-cover object-[50%_18%] block grayscale scale-[1.06]"
+                className="w-full h-full lg:absolute lg:inset-0 object-cover object-top block grayscale scale-[1.06]"
               />
             </div>
 
-            <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111]">
+            <div className="bg-white border-t-2 border-[#111] px-4 py-3 pr-10 lg:pr-12 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
               <p>
                 <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
               </p>
@@ -121,6 +113,12 @@ export default function HeroSection() {
                 <span className="font-bold">TERM:</span> {PROFILE.graduation}
               </p>
             </div>
+
+            {/* Pink circle: 72px desktop / 32px mobile, on photo card bottom-right corner, half outside */}
+            <div
+              aria-hidden="true"
+              className="hero-deco absolute -bottom-4 -right-4 lg:-bottom-9 lg:-right-9 w-8 h-8 lg:w-[72px] lg:h-[72px] bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none z-10"
+            />
           </div>
         </div>
       </div>
