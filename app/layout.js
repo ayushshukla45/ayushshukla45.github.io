@@ -1,61 +1,87 @@
-import Script from "next/script";
 import "./globals.css";
 
 export const metadata = {
-  metadataBase: new URL("https://anikportfolio.vercel.app"),
-  title: "ANIK.",
+  metadataBase: new URL("https://ayushshukla45.github.io"),
+  title: "Ayush Shukla | Software Developer & CS Undergraduate",
   description:
-    "Anik | Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences. Let's build the future with raw aesthetics.",
+    "Portfolio of Ayush Shukla — Computer Science and Engineering student at SRM University, Andhra Pradesh. Full-stack React/TypeScript development, MERN applications, and applied machine learning projects.",
   keywords: [
-    "Arham",
+    "Ayush Shukla",
+    "Software Developer",
+    "Computer Science Student",
+    "SRM University Andhra Pradesh",
+    "React Developer",
+    "TypeScript",
+    "Machine Learning",
+    "Applied AI",
     "Full Stack Developer",
-    "NeoBrutalist",
-    "Portfolio",
-    "Web Development",
-    "UI/UX",
-    "Javascript",
-    "React",
   ],
-  authors: [{ name: "Anik" }],
+  authors: [{ name: "Ayush Shukla", url: "https://ayushshukla45.github.io" }],
   alternates: {
-    canonical: "https://anikportfolio.vercel.app/",
+    canonical: "https://ayushshukla45.github.io/",
   },
   openGraph: {
     type: "website",
-    url: "https://anikportfolio.vercel.app/",
-    title: "Anik.",
+    url: "https://ayushshukla45.github.io/",
+    title: "Ayush Shukla | Software Developer & CS Undergraduate",
     description:
-      "Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences.",
+      "Full-stack web engineering, applied machine learning, and software projects by Ayush Shukla (SRM University, AP).",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Ayush Shukla — Software Developer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Anik.",
+    title: "Ayush Shukla | Software Developer & CS Undergraduate",
     description:
-      "Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences.",
+      "Full-stack web engineering, applied machine learning, and software projects by Ayush Shukla.",
+    images: ["/og-image.png"],
   },
   icons: {
-    icon: "/Assets/images/favicon.ico",
+    icon: "/favicon.svg",
   },
 };
 
 export const viewport = {
   themeColor: "#121212",
+  width: "device-width",
+  initialScale: 1,
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Anik",
-  url: "https://anikportfolio.vercel.app/",
-  jobTitle: "Full Stack Developer",
-  image: "https://anikportfolio.vercel.app/",
-  knowsAbout: ["React", "Python", "Java", "Node.js", "Django"],
+  name: "Ayush Shukla",
+  url: "https://ayushshukla45.github.io/",
+  jobTitle: "Software Developer & Computer Science Undergraduate",
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "SRM University, Andhra Pradesh",
+  },
+  email: "mailto:urayushshukla@gmail.com",
+  knowsAbout: [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Machine Learning",
+    "Scikit-learn",
+    "MERN Stack",
+    "Data Science",
+  ],
   sameAs: [
-    "https://github.com/anikchand461",
-    "https://leetcode.com/u/anikchand461/",
+    "https://github.com/ayushshukla45",
+    "https://www.linkedin.com/in/urayushshukla/",
+    "https://leetcode.com/u/Ayushshukla67/",
+    "https://www.codechef.com/users/ayush_shukla9",
   ],
   description:
-    "Professional Full Stack Developer specializing in high-performance NeoBrutalist web experiences.",
+    "Computer Science and Engineering undergraduate at SRM University, Andhra Pradesh focused on full-stack development and applied machine learning.",
 };
 
 export default function RootLayout({ children }) {
@@ -77,37 +103,12 @@ export default function RootLayout({ children }) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="text-neo-black font-display antialiased selection:bg-neo-black selection:text-neo-yellow">
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-TLNG322R"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-
         {children}
-
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`
-            (function (w, d, s, l, i) {
-              w[l] = w[l] || [];
-              w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-              var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s),
-                dl = l != "dataLayer" ? "&l=" + l : "";
-              j.async = true;
-              j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-              f.parentNode.insertBefore(j, f);
-            })(window, document, "script", "dataLayer", "GTM-TLNG322R");
-          `}
-        </Script>
       </body>
     </html>
   );
