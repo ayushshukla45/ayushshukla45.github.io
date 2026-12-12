@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `24` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse) |
-| **Total Verified Commits on `origin/main`** | `39` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `26` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons) |
+| **Total Verified Commits on `origin/main`** | `41` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -134,6 +134,13 @@
   - `#38` (`b0776f4`): `style(widgets): unify 2px 5px-shadow styling and keep corner buttons clear of content below 1440px`
   - `#39` *(this commit)*: `docs: log shared 1400px Hero/Nav/About layout refinement in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`360×800`, `768×1024`, `1024×800`, `1440×900`, `1920×1080`) verified `overflowX: false`, `h1OverflowsCol: false` (`37.8px`–`144px`), `badgeTop === cardTop === 112` and `ctasBottom === cardBottom === 712` (`1024px`–`1920px`), `navHamburgerVisible: true` at `360`/`768` and `false` at `>= 1024`, `cornerBtnOverlapsContent: false`, and `0` console errors.
+
+### Requirement #11 — Full-Viewport Hero, Yellow Intro Box, Blue Divider, Kerning & Colorized Profile Buttons *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Scale `AYUSH SHUKLA` (`text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight`) with tight `leading-[0.92]` on `SOFTWARE DEVELOPER`; restore the yellow Neo-Brutalist intro box (`bg-[#FFF04B] border-[2.5px] border-black shadow-[5px_5px_0_#000] px-5 py-4`) containing bio + tech stack; apply `mt-20 min-h-[calc(100vh-80px)] flex items-center` + immediate initial visibility (`opacity: 1`) on Hero so `1280×800` & `1440×900` show only Navbar + Hero above the fold and `WHO AM I ?` below the fold; insert the full-width blue divider bar (`h-3 bg-[#2563EB] border-y-2 border-black`); restrict decorative geometric shapes strictly to `>= 1600px` outer negative space clear of corner buttons (`bottom-28 right-8`); add `?` kerning (`ml-1.5`) in `WHO AM I ?`; and colorize GitHub (`bg-black text-white`), LinkedIn (`bg-[#2563EB] text-white`), LeetCode (`bg-[#FFF04B] text-black`), and CodeChef (`bg-[#4ADE80] text-black`) buttons.
+- **Commits Added:**
+  - `#40` (`b3b37f0`): `style(hero,about): apply 7 full-viewport, yellow intro box, blue divider, kerning, and colorized profile refinements`
+  - `#41` *(this commit)*: `docs: log Hero full-viewport, divider, kerning, and profile button refinements in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375×812`, `1280×800`, `1440×900`, `1680×950`) verified `heroRectBottom === 800` at `1280×800`, `heroRectBottom === 900` at `1440×900`, `aboutBelowFold: true` across all viewports, `decoOverlaps: false`, `overflowX: false`, `heroOpacity: "1"`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
