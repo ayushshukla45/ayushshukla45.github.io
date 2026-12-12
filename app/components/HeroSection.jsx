@@ -4,28 +4,28 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="pt-28 sm:pt-32 pb-10 md:pb-12 px-4 sm:px-6 lg:px-16 min-[1440px]:px-4 relative overflow-x-clip"
+      className="pt-24 sm:pt-28 pb-8 md:pb-10 px-4 sm:px-6 relative overflow-x-clip"
     >
       {/* Animated Neo-Brutalist geometric accents & BUILD watermark */}
       <div
         aria-hidden="true"
-        className="hero-deco absolute top-52 left-2 min-[1440px]:left-4 w-11 h-11 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden lg:block rotate-12 z-0"
+        className="hero-deco absolute top-44 left-3 w-9 h-9 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden xl:block rotate-12 z-0"
       />
       <div
         aria-hidden="true"
-        className="hero-deco absolute bottom-8 right-2 min-[1440px]:right-4 w-16 h-16 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden lg:block animate-pulse z-0"
+        className="hero-deco absolute bottom-6 right-3 w-14 h-14 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden xl:block animate-pulse z-0"
       />
       <div
         aria-hidden="true"
-        className="absolute top-16 right-10 text-7xl xl:text-8xl opacity-[0.06] font-black select-none pointer-events-none hidden lg:block z-0"
+        className="absolute top-14 right-10 text-7xl xl:text-8xl opacity-[0.06] font-black select-none pointer-events-none hidden lg:block z-0"
       >
         BUILD
       </div>
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-        {/* Left column: identity, stacked typography, summary, and primary CTAs */}
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        {/* Left column: identity, commanding headline, intro card, and CTAs */}
         <div className="lg:col-span-7 text-left">
-          <div className="inline-flex items-center gap-2 bg-white border-2 border-black px-3.5 py-1.5 mb-5 shadow-hard-sm reveal">
+          <div className="inline-flex items-center gap-2 bg-white border-2 border-black px-3.5 py-1.5 mb-4 shadow-hard-sm reveal">
             <span
               className="w-2.5 h-2.5 rounded-full bg-neo-green border border-black shrink-0"
               aria-hidden="true"
@@ -35,14 +35,11 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <p className="font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-neo-black mb-1 reveal">
+          <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight uppercase text-neo-black mb-1 reveal">
             {PROFILE.name}
           </p>
 
-          <h1
-            className="hero-title leading-[0.9] font-black uppercase tracking-tighter mb-6 reveal"
-            style={{ fontSize: "clamp(2.5rem, 6vw, 5.25rem)" }}
-          >
+          <h1 className="hero-title text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.92] font-black uppercase tracking-tighter mb-5 reveal">
             {PROFILE.headlineTop}
             <br />
             <span
@@ -53,7 +50,7 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <div className="bg-white border-l-4 border-neo-yellow px-4 py-3 max-w-xl mb-7 shadow-hard-sm reveal">
+          <div className="bg-white border-l-4 border-neo-yellow px-4 py-3 max-w-xl w-full mb-6 shadow-hard-sm reveal">
             <p className="font-mono text-sm sm:text-base text-gray-800 leading-relaxed">
               I design and build full-stack web applications and applied machine
               learning tools focused on practical user problems.
@@ -89,8 +86,8 @@ export default function HeroSection() {
 
         {/* Right column: framed B&W portrait & academic profile card */}
         <div className="lg:col-span-5 reveal">
-          <div className="max-w-sm lg:max-w-[380px] mx-auto lg:ml-auto lg:mr-0 bg-white border-4 border-black shadow-hard-lg">
-            <div className="bg-neo-black text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-4 border-black">
+          <div className="max-w-[360px] w-full mx-auto lg:ml-2 lg:mr-auto bg-white border-4 border-black shadow-hard-lg">
+            <div className="bg-neo-black text-white px-4 py-2 flex items-center justify-between gap-2 border-b-4 border-black">
               <span className="font-mono text-xs font-bold tracking-wide text-white">
                 DEV_ID // 2028
               </span>
@@ -110,7 +107,7 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="bg-white border-t-4 border-black px-4 py-3.5 font-mono text-xs sm:text-[13px] space-y-1 text-neo-black">
+            <div className="bg-white border-t-4 border-black px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-neo-black">
               <p>
                 <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
               </p>

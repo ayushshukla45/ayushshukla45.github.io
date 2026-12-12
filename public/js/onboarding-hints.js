@@ -1,93 +1,103 @@
 /**
  * ============================================================
- *  AYUSH.DEV — FIRST-LOAD ONBOARDING HINTS
+ *  AYUSH.DEV — FLOATING ACTION BUTTON TOOLTIPS
  * ============================================================
- *  Subtle temporary pointers to the search (Ctrl+K) and
- *  portfolio guide buttons on initial load. Respects
- *  prefers-reduced-motion.
+ *  Shows Search (Ctrl+K) and Portfolio Quick Guide labels
+ *  only on hover or keyboard focus so underlying headings
+ *  and text remain unobstructed while browsing.
  * ============================================================
  */
 
 (function () {
   "use strict";
 
-  if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    return;
-  }
-
   const style = document.createElement("style");
   style.textContent = `
-    .onboard-hint {
-      position: fixed;
-      z-index: 9997;
-      display: flex;
-      flex-direction: column;
-      pointer-events: none;
-      opacity: 0;
-      animation: onboard-hint-life 3.5s ease-in-out forwards;
-    }
-    .onboard-hint-left  { left: 92px;  bottom: 70px; align-items: flex-start; }
-    .onboard-hint-right { right: 92px; bottom: 70px; align-items: flex-end; }
-
-    @keyframes onboard-hint-life {
-      0%   { opacity: 0; transform: translateY(4px); }
-      15%  { opacity: 1; transform: translateY(0); }
-      80%  { opacity: 1; }
-      100% { opacity: 0; transform: translateY(4px); }
-    }
-
-    .onboard-bubble {
+    .floating-hint-bubble {
+      position: absolute;
+      bottom: calc(100% + 12px);
       font-family: "JetBrains Mono", monospace;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      line-height: 1.35;
+      line-height: 1.3;
       color: #121212;
       border: 3px solid #000;
       box-shadow: 4px 4px 0px 0px #000;
-      padding: 0.5rem 0.8rem;
-      max-width: 200px;
+      padding: 0.45rem 0.75rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
     }
-    .onboard-hint-left .onboard-bubble  { background: #FBFF48; text-align: left; }
-    .onboard-hint-right .onboard-bubble { background: #33FF57; text-align: right; }
-    .onboard-bubble kbd {
+
+    #search-trigger-btn .floating-hint-bubble {
+      left: 0;
+      background: #FBFF48;
+      text-align: left;
+    }
+
+    #assistant-trigger-btn .floating-hint-bubble {
+      right: 0;
+      background: #33FF57;
+      text-align: right;
+    }
+
+    .floating-hint-bubble kbd {
       background: #121212;
       color: #fff;
       border-radius: 2px;
-      padding: 1px 6px;
-      font-size: 0.74rem;
+      padding: 1px 5px;
+      font-size: 0.7rem;
       margin: 0 1px;
     }
 
+    #search-trigger-btn:hover .floating-hint-bubble,
+    #search-trigger-btn:focus-visible .floating-hint-bubble,
+    #assistant-trigger-btn:hover .floating-hint-bubble,
+    #assistant-trigger-btn:focus-visible .floating-hint-bubble {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-hint-bubble {
+        transition: none;
+        transform: none;
+      }
+    }
+
     @media (max-width: 640px) {
-      .onboard-hint { display: none; }
+      .floating-hint-bubble {
+        display: none;
+      }
     }
   `;
   document.head.appendChild(style);
 
-  function buildHints() {
-    const leftHint = document.createElement("div");
-    leftHint.className = "onboard-hint onboard-hint-left";
-    leftHint.innerHTML = `<div class="onboard-bubble">Search portfolio <kbd>Ctrl</kbd>+<kbd>K</kbd></div>`;
+  function attachTooltips() {
+    const searchBtn = document.getElementById("search-trigger-btn");
+    const assistantBtn = document.getElementById("assistant-trigger-btn");
 
-    const rightHint = document.createElement("div");
-    rightHint.className = "onboard-hint onboard-hint-right";
-    rightHint.innerHTML = `<div class="onboard-bubble">Portfolio Quick Guide</div>`;
+    if (searchBtn && !searchBtn.querySelector(".floating-hint-bubble")) {
+      const tip = document.createElement("span");
+      tip.className = "floating-hint-bubble";
+      tip.setAttribute("aria-hidden", "true");
+      tip.innerHTML = 'Search portfolio <kbd>Ctrl</kbd>+<kbd>K</kbd>';
+      searchBtn.appendChild(tip);
+    }
 
-    document.body.appendChild(leftHint);
-    document.body.appendChild(rightHint);
-
-    [leftHint, rightHint].forEach((hint) => {
-      hint.addEventListener("animationend", (e) => {
-        if (e.target === hint && e.animationName === "onboard-hint-life") {
-          hint.remove();
-        }
-      });
-    });
+    if (assistantBtn && !assistantBtn.querySelector(".floating-hint-bubble")) {
+      const tip = document.createElement("span");
+      tip.className = "floating-hint-bubble";
+      tip.setAttribute("aria-hidden", "true");
+      tip.textContent = "Portfolio Quick Guide";
+      assistantBtn.appendChild(tip);
+    }
   }
 
   function init() {
@@ -99,7 +109,7 @@
         document.getElementById("assistant-trigger-btn")
       ) {
         clearInterval(check);
-        buildHints();
+        attachTooltips();
       } else if (tries > 40) {
         clearInterval(check);
       }
