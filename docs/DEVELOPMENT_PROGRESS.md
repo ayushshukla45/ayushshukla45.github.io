@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `13` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame layout) |
-| **Total Verified Commits on `origin/main`** | `28` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `15` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card) |
+| **Total Verified Commits on `origin/main`** | `30` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -98,6 +98,13 @@
   - `#27` (`b664668`): `style(projects): match ProjectCard poster frame and action buttons to Neo-Brutalist layout`
   - `#28` *(this commit)*: `docs: log ProjectCard frame update in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`1440px` `620px` cards / `568×318` posters; `360px` `328px` cards / `284×158` posters; `0` horizontal overflow) passed.
+
+### Requirement #6 — Editorial Two-Column Hero & Streamlined `WHO AM I?` Card *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Redesign Hero (`HeroSection.jsx`) into an editorial two-column split featuring left-aligned availability pill, prominent `AYUSH SHUKLA` display name, `SOFTWARE` + stroked `DEVELOPER` H1, airy monospaced summary, and compact CTA row alongside the framed B&W portrait + `DEV_ID // 2028` academic card on the right; convert `#about` (`AboutSection.jsx`) into a sleek horizontal two-column `WHO AM I?` card (`WHO AM I?` + bordered profile links on left, 3-line yellow-highlighted `intuition` intro + purple vertical-bar quotes on right) followed by the blue ticker band; clamp mobile `.hero-title` cleanly in `globals.css`.
+- **Commits Added:**
+  - `#29` (`d505de3`): `feat(ui): redesign Hero as two-column editorial split with portrait card and streamline About card`
+  - `#30` *(this commit)*: `docs: record Hero and About editorial layout update`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks across `320px`, `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow, clean portrait rendering, no margin collision at `1280px`+, Hero + About framed together cleanly above the fold on desktop).
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
