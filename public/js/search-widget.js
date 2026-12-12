@@ -1,26 +1,15 @@
 /**
  * ============================================================
- *  ANIK.DEV — SITE SEARCH WIDGET
+ *  AYUSH.DEV — SITE SEARCH WIDGET
  * ============================================================
- *  A self-contained, framework-free search system that indexes
- *  everything on the page (about, skills, experience, projects,
- *  blogs, contact) and lets the visitor jump straight to any
- *  result with a one-time "flicker" highlight.
- *
- *  Drop this file anywhere and include it with:
- *    <script src="search-widget.js" defer></script>
- *
- *  It injects its own styles + markup, so no other file needs
- *  to be touched.
+ *  Client-side search indexing About, Skills, Experience,
+ *  Achievements, Projects, Coding Profiles, and Contact.
  * ============================================================
  */
 
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------ */
-  /*  1. STYLES                                                          */
-  /* ------------------------------------------------------------------ */
   const style = document.createElement("style");
   style.textContent = `
     #search-trigger-btn {
@@ -74,17 +63,17 @@
       outline: none;
       color: #FFFDF5;
       font-family: "JetBrains Mono", monospace;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
     }
-    #site-search-input::placeholder { color: #888; }
+    #site-search-input::placeholder { color: #9ca3af; }
     #site-search-close {
       background: #FF2A2A;
       border: 2px solid #000;
       color: #000;
       font-weight: 900;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       line-height: 1;
       display: flex;
       align-items: center;
@@ -149,14 +138,14 @@
     }
     .search-result-title {
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #121212;
       text-transform: uppercase;
       margin-bottom: 2px;
     }
     .search-result-snippet {
       font-size: 0.78rem;
-      color: #555;
+      color: #4b5563;
       line-height: 1.3;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -174,7 +163,7 @@
     #site-search-hint {
       font-family: "JetBrains Mono", monospace;
       text-align: center;
-      color: #888;
+      color: #6b7280;
       padding: 2.5rem 1rem;
       font-size: 0.85rem;
       font-weight: 700;
@@ -183,7 +172,7 @@
     #site-search-footer {
       border-top: 3px solid #000;
       background: #121212;
-      color: #888;
+      color: #d1d5db;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.65rem;
       padding: 0.5rem 1rem;
@@ -202,15 +191,9 @@
       margin: 0 2px;
     }
 
-    /* ---- One-time flicker highlight on jump target ---- */
     @keyframes search-flicker {
-      0%   { box-shadow: 0 0 0 4px rgba(251,255,72,0); }
-      10%  { box-shadow: 0 0 0 4px rgba(251,255,72,1); }
-      20%  { box-shadow: 0 0 0 4px rgba(251,255,72,0); }
-      30%  { box-shadow: 0 0 0 4px rgba(251,255,72,1); }
-      40%  { box-shadow: 0 0 0 4px rgba(251,255,72,0); }
-      55%  { box-shadow: 0 0 0 4px rgba(251,255,72,1); }
-      100% { box-shadow: 0 0 0 4px rgba(251,255,72,0); }
+      0%, 20%, 40%, 100% { box-shadow: 0 0 0 4px rgba(251,255,72,0); }
+      10%, 30%, 55% { box-shadow: 0 0 0 4px rgba(251,255,72,1); }
     }
     .search-flicker-target {
       animation: search-flicker 1.1s ease-in-out;
@@ -220,43 +203,39 @@
   `;
   document.head.appendChild(style);
 
-  /* ------------------------------------------------------------------ */
-  /*  2. MARKUP — trigger button + modal                                 */
-  /* ------------------------------------------------------------------ */
-
-  // Search trigger button — floating, bottom-left corner.
   function injectTriggerButton() {
+    if (document.getElementById("search-trigger-btn")) return;
     const btn = document.createElement("button");
     btn.id = "search-trigger-btn";
-    btn.setAttribute("aria-label", "Search this site");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Search portfolio");
     btn.title = "Search (Ctrl+K)";
-    btn.innerHTML = '<i class="ri-search-line text-xl"></i>';
+    btn.innerHTML = '<i class="ri-search-line text-xl" aria-hidden="true"></i>';
     btn.className =
-      "fixed bottom-6 left-6 z-[9998] w-14 h-14 rounded-full bg-neo-yellow border-4 border-black shadow-hard hover:bg-black hover:text-white transition-all flex items-center justify-center cursor-hover";
+      "fixed bottom-6 left-6 z-[9998] w-13 h-13 md:w-14 md:h-14 p-3 rounded-full bg-neo-yellow border-4 border-black shadow-hard hover:bg-black hover:text-white transition-all flex items-center justify-center cursor-hover";
     document.body.appendChild(btn);
     btn.addEventListener("click", openSearch);
   }
 
-  // Modal overlay
   const overlay = document.createElement("div");
   overlay.id = "site-search-overlay";
   overlay.innerHTML = `
     <div id="site-search-panel" role="dialog" aria-modal="true" aria-label="Site search">
       <div id="site-search-input-row">
-        <i class="ri-search-line text-white text-xl"></i>
+        <i class="ri-search-line text-white text-xl" aria-hidden="true"></i>
         <input
           id="site-search-input"
           type="text"
-          placeholder="Search projects, blogs, skills, experience..."
+          placeholder="Search projects, skills, experience, achievements..."
           autocomplete="off"
           spellcheck="false"
         />
-        <button id="site-search-close" aria-label="Close search">&times;</button>
+        <button id="site-search-close" type="button" aria-label="Close search">&times;</button>
       </div>
       <div id="site-search-results">
         <div id="site-search-hint">
-          Start typing to search the entire page —<br />
-          projects, blogs, skills, experience &amp; more.
+          Start typing to search Ayush Shukla's portfolio —<br />
+          projects, skills, experience, achievements &amp; more.
         </div>
       </div>
       <div id="site-search-footer">
@@ -265,59 +244,66 @@
       </div>
     </div>
   `;
-  function __searchWidgetInit1() {
-    document.body.appendChild(overlay);
+
+  function initOverlay() {
+    if (!document.getElementById("site-search-overlay")) {
+      document.body.appendChild(overlay);
+    }
     injectTriggerButton();
   }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", __searchWidgetInit1);
+    document.addEventListener("DOMContentLoaded", initOverlay);
   } else {
-    __searchWidgetInit1();
+    initOverlay();
   }
 
   const resultsEl = () => document.getElementById("site-search-results");
   const inputEl = () => document.getElementById("site-search-input");
 
-  /* ------------------------------------------------------------------ */
-  /*  3. INDEX BUILDER — scans the live DOM                              */
-  /* ------------------------------------------------------------------ */
   let searchIndex = null;
 
   function buildIndex() {
     const index = [];
 
-    // ---- About ----
-    document.querySelectorAll("#about p").forEach((p) => {
-      const text = p.textContent.replace(/\s+/g, " ").trim();
-      if (text.length > 5) {
+    // About
+    const aboutSection = document.getElementById("about");
+    if (aboutSection) {
+      const aboutText = Array.from(aboutSection.querySelectorAll("p"))
+        .map((p) => p.textContent.replace(/\s+/g, " ").trim())
+        .filter((t) => t.length > 10)
+        .join(" ");
+      if (aboutText) {
         index.push({
           section: "About",
           icon: "ri-user-3-line",
-          title: "Who am I?",
-          snippet: text,
-          el: p.closest("section") || p,
+          title: "Ayush Shukla — B.Tech CSE, SRM University AP",
+          snippet: aboutText,
+          el: aboutSection,
           sectionId: "about",
         });
       }
-    });
+    }
 
-    // ---- Skills ----
-    document.querySelectorAll(".skills-grid-cell").forEach((cell) => {
-      const name = cell.querySelector(".skill-name");
-      const cat = cell.querySelector("div");
-      if (name) {
+    // Skills
+    document.querySelectorAll("#skills .skill-category-card").forEach((card) => {
+      const title = card.querySelector("h3");
+      const pills = Array.from(card.querySelectorAll(".skill-pill"))
+        .map((s) => s.textContent.trim())
+        .join(", ");
+      if (title) {
         index.push({
           section: "Tech Stack",
           icon: "ri-terminal-box-line",
-          title: name.textContent.trim(),
-          snippet: cat ? cat.textContent.trim() : "",
-          el: cell,
+          title: title.textContent.trim(),
+          snippet: pills,
+          el: card,
           sectionId: "skills",
         });
       }
     });
 
-    // ---- Experience ----
+    // Experience
     document.querySelectorAll("#experience .timeline-entry").forEach((entry) => {
       const role = entry.querySelector("h3");
       const company = entry.querySelector("p");
@@ -331,65 +317,68 @@
         snippet: (company ? company.textContent.trim() + " — " : "") + bullets,
         el: entry,
         sectionId: "experience",
-        revealClass: "extra-experience",
       });
     });
 
-    // ---- Projects ----
+    // Achievements
+    document.querySelectorAll("#achievements article").forEach((card) => {
+      const title = card.querySelector("h4");
+      const detail = card.querySelector("p");
+      if (title) {
+        index.push({
+          section: "Achievements",
+          icon: "ri-award-line",
+          title: title.textContent.trim(),
+          snippet: detail ? detail.textContent.trim() : "",
+          el: card,
+          sectionId: "achievements",
+        });
+      }
+    });
+
+    // Projects
     document.querySelectorAll("#projects article").forEach((article) => {
       const title = article.querySelector("h3");
-      const desc = article.querySelector("p");
+      const desc = Array.from(article.querySelectorAll("p"))
+        .map((p) => p.textContent.trim())
+        .join(" ");
       const tags = Array.from(article.querySelectorAll("span"))
         .map((s) => s.textContent.trim())
         .join(" ");
+      const isExtra = Boolean(article.closest(".extra-project-card"));
       index.push({
         section: "Projects",
         icon: "ri-folder-3-line",
         title: title ? title.textContent.trim() : "Project",
-        snippet: (desc ? desc.textContent.trim() : "") + " " + tags,
+        snippet: desc + " " + tags,
         el: article,
         sectionId: "projects",
-        revealClass: "extra-project",
+        isExtraProject: isExtra,
       });
     });
 
-    // ---- Blogs (skip cloned marquee duplicates) ----
-    document
-      .querySelectorAll('#blog-track > a.blog-card:not([aria-hidden="true"])')
-      .forEach((card) => {
-        const title = card.querySelector("h3");
-        const desc = card.querySelector("p");
-        index.push({
-          section: "Blogs",
-          icon: "ri-article-line",
-          title: title ? title.textContent.trim() : "Blog post",
-          snippet: desc ? desc.textContent.trim() : "",
-          el: card,
-          sectionId: "blogs",
-        });
-      });
-
-    // ---- Coding stats / handles ----
+    // Coding Profiles
     const codingStats = document.getElementById("coding-stats");
     if (codingStats) {
       index.push({
-        section: "Coding Stats",
+        section: "Coding Profiles",
         icon: "ri-bar-chart-2-line",
-        title: "GitHub & LeetCode Stats",
-        snippet: "Live GitHub contributions, repos, followers, LeetCode stats.",
+        title: "GitHub, LeetCode & CodeChef Profiles",
+        snippet:
+          "ayushshukla45 on GitHub, Ayushshukla67 on LeetCode (200+ problems), ayush_shukla9 on CodeChef (200+ problems, Bronze Badge).",
         el: codingStats,
         sectionId: "coding-stats",
       });
     }
 
-    // ---- Contact ----
+    // Contact
     const contact = document.getElementById("contact");
     if (contact) {
       index.push({
         section: "Contact",
         icon: "ri-mail-line",
-        title: "Let's Talk Code",
-        snippet: "Contact form, email, location — Kolkata, India.",
+        title: "Contact Ayush Shukla",
+        snippet: "urayushshukla@gmail.com — SRM University, Andhra Pradesh.",
         el: contact,
         sectionId: "contact",
       });
@@ -403,9 +392,6 @@
     return searchIndex;
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  4. SEARCH / MATCH / SCORE                                          */
-  /* ------------------------------------------------------------------ */
   function runSearch(query) {
     const q = query.trim().toLowerCase();
     if (!q) return [];
@@ -415,14 +401,14 @@
     getIndex().forEach((item) => {
       const title = (item.title || "").toLowerCase();
       const snippet = (item.snippet || "").toLowerCase();
-      const haystack = title + " " + snippet + " " + item.section.toLowerCase();
+      const sec = (item.section || "").toLowerCase();
 
       let score = 0;
       let matchedAll = true;
       words.forEach((w) => {
         if (title.includes(w)) score += 3;
         else if (snippet.includes(w)) score += 1;
-        else if (item.section.toLowerCase().includes(w)) score += 1;
+        else if (sec.includes(w)) score += 1;
         else matchedAll = false;
       });
 
@@ -447,9 +433,6 @@
     return safe;
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  5. RENDER RESULTS                                                   */
-  /* ------------------------------------------------------------------ */
   let currentResults = [];
   let activeIndex = -1;
 
@@ -462,8 +445,8 @@
     if (!query.trim()) {
       container.innerHTML = `
         <div id="site-search-hint">
-          Start typing to search the entire page —<br />
-          projects, blogs, skills, experience &amp; more.
+          Start typing to search Ayush Shukla's portfolio —<br />
+          projects, skills, experience, achievements &amp; more.
         </div>`;
       return;
     }
@@ -474,13 +457,11 @@
           No results for "<span style="color:#121212">${query.replace(
             /</g,
             "&lt;"
-          )}</span>"<br />Try a different keyword.
+          )}</span>"<br />Try another keyword.
         </div>`;
       return;
     }
 
-    // Group by section, preserving score order within each group,
-    // and order groups by best score first.
     const groups = {};
     const groupOrder = [];
     currentResults.forEach((r) => {
@@ -497,13 +478,13 @@
       html += `<div class="search-section-label">${section}</div>`;
       groups[section].forEach((r) => {
         html += `
-          <div class="search-result-item" data-idx="${flatIndex}">
-            <div class="search-result-icon"><i class="${r.icon}"></i></div>
+          <button type="button" class="search-result-item" data-idx="${flatIndex}">
+            <div class="search-result-icon"><i class="${r.icon}" aria-hidden="true"></i></div>
             <div style="min-width:0;">
               <div class="search-result-title">${highlight(r.title, words)}</div>
               <div class="search-result-snippet">${highlight(r.snippet, words)}</div>
             </div>
-          </div>`;
+          </button>`;
         flatIndex++;
       });
     });
@@ -518,22 +499,16 @@
     });
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  6. JUMP TO RESULT + ONE-TIME FLICKER                                */
-  /* ------------------------------------------------------------------ */
   function jumpToResult(item) {
     if (!item || !item.el) return;
     closeSearch();
 
-    // If the target lives inside a "Show More" collapsed group
-    // (experience / projects), reveal it first via the existing
-    // toggle buttons already on the page.
-    if (item.revealClass && item.el.classList.contains("hidden")) {
-      const btn =
-        item.revealClass === "extra-experience"
-          ? document.getElementById("experience-toggle-btn")
-          : document.getElementById("projects-toggle-btn");
-      if (btn) btn.click();
+    if (item.isExtraProject) {
+      const parentGrid = item.el.closest(".grid");
+      if (parentGrid && parentGrid.classList.contains("hidden")) {
+        const btn = document.getElementById("projects-toggle-btn");
+        if (btn) btn.click();
+      }
     }
 
     setTimeout(() => {
@@ -545,13 +520,10 @@
           () => item.el.classList.remove("search-flicker-target"),
           { once: true }
         );
-      }, 400);
-    }, 60);
+      }, 350);
+    }, 80);
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  7. OPEN / CLOSE + KEYBOARD                                         */
-  /* ------------------------------------------------------------------ */
   function openSearch() {
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -576,19 +548,14 @@
 
   document.addEventListener("keydown", (e) => {
     const isOpen = overlay.classList.contains("open");
-
-    // Open with Ctrl/Cmd+K
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       isOpen ? closeSearch() : openSearch();
       return;
     }
-
     if (!isOpen) return;
-
-    if (e.key === "Escape") {
-      closeSearch();
-    } else if (e.key === "ArrowDown") {
+    if (e.key === "Escape") closeSearch();
+    else if (e.key === "ArrowDown") {
       e.preventDefault();
       moveActive(1);
     } else if (e.key === "ArrowUp") {
@@ -603,28 +570,26 @@
     }
   });
 
-  function __searchWidgetInit2() {
+  function bindOverlayEvents() {
     overlay.addEventListener("click", (e) => {
       if (e.target === overlay) closeSearch();
     });
-    document.getElementById("site-search-close").addEventListener("click", closeSearch);
-    inputEl().addEventListener("input", (e) => renderResults(e.target.value));
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", __searchWidgetInit2);
-  } else {
-    __searchWidgetInit2();
+    const closeBtn = document.getElementById("site-search-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeSearch);
+    const inp = inputEl();
+    if (inp) inp.addEventListener("input", (e) => renderResults(e.target.value));
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  8. PUBLIC API — so other widgets (e.g. the portfolio assistant)     */
-  /*     can reuse the same content index & jump-with-flicker logic       */
-  /*     instead of re-scanning the page.                                 */
-  /* ------------------------------------------------------------------ */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindOverlayEvents);
+  } else {
+    bindOverlayEvents();
+  }
+
   window.PortfolioSearch = {
-    getIndex: getIndex,
-    runSearch: runSearch,
-    jumpToResult: jumpToResult,
+    getIndex,
+    runSearch,
+    jumpToResult,
     open: openSearch,
     close: closeSearch,
   };
