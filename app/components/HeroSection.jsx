@@ -7,8 +7,16 @@ export default function HeroSection() {
       className="mt-20 min-h-[calc(100vh-80px)] py-8 pt-16 lg:pt-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
     >
       <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-center relative z-10">
+        {/* Faint BUILD watermark positioned between left headline stack and portrait card */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute top-8 right-[540px] xl:right-[555px] text-7xl xl:text-8xl font-black tracking-tighter uppercase text-[#111] opacity-[0.06] select-none pointer-events-none z-0"
+        >
+          BUILD
+        </div>
+
         {/* Left column: flex-col, left-aligned, centered vertically on desktop; dissolves on <1024px so photo sits after title */}
-        <div className="contents lg:flex lg:flex-col lg:items-start lg:justify-center lg:col-start-1 lg:row-start-1 min-w-0">
+        <div className="contents lg:flex lg:flex-col lg:items-start lg:justify-center lg:col-start-1 lg:row-start-1 min-w-0 relative z-10">
           <div className="order-1 lg:order-none w-full max-w-[720px] text-left relative">
             {/* Blue square: 48px desktop / 32px mobile, left edge of hero, 24px clear above badge */}
             <div
@@ -79,7 +87,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right column: portrait card — sits after title below 1024px, 520px column on desktop */}
-        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0">
+        <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 relative z-10">
           <div className="relative bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex flex-col">
             <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111]">
               <span className="font-mono text-xs font-bold tracking-wide text-white">
