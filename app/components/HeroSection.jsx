@@ -6,22 +6,6 @@ export default function HeroSection() {
       id="top"
       className="pt-28 sm:pt-32 pb-10 md:pb-12 px-4 relative overflow-x-clip"
     >
-      {/* Subtle Neo-Brutalist margin accents */}
-      <div
-        aria-hidden="true"
-        className="hero-deco absolute top-52 -left-2 w-11 h-11 bg-neo-blue border-4 border-black shadow-hard-sm hidden min-[1400px]:block"
-      />
-      <div
-        aria-hidden="true"
-        className="hero-deco absolute bottom-8 -right-3 w-14 h-14 bg-neo-pink rounded-full border-4 border-black shadow-hard-sm hidden min-[1400px]:block"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-20 right-10 text-7xl xl:text-8xl opacity-[0.06] font-black select-none pointer-events-none hidden lg:block"
-      >
-        BUILD
-      </div>
-
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         {/* Left column: identity, stacked typography, summary, and primary CTAs */}
         <div className="lg:col-span-7 text-left">
@@ -53,29 +37,34 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          <p className="font-mono text-sm sm:text-base md:text-[17px] text-gray-800 max-w-xl leading-relaxed mb-7 reveal">
-            I design and build full-stack web applications and applied machine
-            learning tools focused on practical user problems.
-          </p>
+          <div className="bg-white border-l-4 border-neo-yellow px-4 py-3 max-w-xl mb-7 shadow-hard-sm reveal">
+            <p className="font-mono text-sm sm:text-base text-gray-800 leading-relaxed">
+              I design and build full-stack web applications and applied machine
+              learning tools focused on practical user problems.
+            </p>
+            <p className="mt-2 font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-neo-black">
+              REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 reveal">
             <a
               href="#projects"
-              className="bg-neo-black text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-green hover:text-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover"
+              className="bg-neo-black text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-green hover:text-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
             >
               View Projects
             </a>
             <a
               href={PROFILE.resumePath}
               download="Ayush_Shukla_Resume.pdf"
-              className="bg-white text-black border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover inline-flex items-center gap-2"
+              className="bg-white text-black border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
             >
               <i className="ri-download-line" aria-hidden="true" />
               Download Resume
             </a>
             <a
               href="#contact"
-              className="bg-neo-blue text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-hover"
+              className="bg-neo-blue text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
             >
               Contact Me
             </a>

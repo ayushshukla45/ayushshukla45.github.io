@@ -47,7 +47,7 @@ export default function AboutSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ayush Shukla on ${social.name}`}
-                  className="bg-white text-neo-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold shadow-hard-sm hover:bg-neo-yellow transition-all cursor-hover"
+                  className="bg-white text-neo-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold shadow-hard-sm hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
                 >
                   {social.name}
                 </a>
