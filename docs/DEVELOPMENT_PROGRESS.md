@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `17` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#32` Hero visual polish) |
-| **Total Verified Commits on `origin/main`** | `32` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `19` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents) |
+| **Total Verified Commits on `origin/main`** | `34` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -112,6 +112,13 @@
   - `#31` (`c9e335a`): `style(hero): remove visual clutter, box intro with yellow accent, and refine CTA tactile states`
   - `#32` *(this commit)*: `docs: log Hero polish pass in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375px`, `1280px`, `1440px`) confirmed `decoCount: 0`, `hasBuildWatermark: false`, crisp yellow left border + solid white intro card, `outlineCheck: true` across all 3 Hero CTAs and 4 About buttons, `0` horizontal overflow, and `0` console errors.
+
+### Requirement #8 — Restore Animated Blue Square, Pink Circle & `BUILD` Watermark *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Restore the bouncing rotated blue square (`animate-bounce`), pulsing pink circle (`animate-pulse`), and faint `BUILD` background watermark behind the Hero portrait card while preserving the solid white yellow-accented intro container, tech stack line, and tactile button states. Added safe desktop gutter padding (`lg:px-16 min-[1440px]:px-4`) so animated edge shapes stay collision-free at `1280px` and `1440px`.
+- **Commits Added:**
+  - `#33` (`590f83b`): `style(hero): restore animated blue square, pink circle, and BUILD watermark with safe gutter clearance`
+  - `#34` *(this commit)*: `docs: log restored Hero geometric animations in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375px`, `1280px`, `1440px`) verified `decoCount: 2`, `hasBuildWatermark: true`, clean left/right gutter clearance (`1280px` & `1440px`), `0` horizontal overflow, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
