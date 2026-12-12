@@ -87,18 +87,42 @@
     }
     #assistant-header-status {
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       color: #33FF57;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 2px;
+      gap: 6px;
+      margin-top: 3px;
+      line-height: 1;
     }
     #assistant-header-status .dot {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #33FF57;
+      flex-shrink: 0;
+      animation: assistant-online-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes assistant-online-pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #assistant-header-status .dot {
+        animation: none !important;
+      }
+      #assistant-panel,
+      .assistant-msg-row {
+        animation: none !important;
+      }
     }
     #assistant-close {
       background: #FF2A2A;
@@ -252,7 +276,7 @@
           <div id="assistant-avatar"><i class="ri-terminal-line" aria-hidden="true"></i></div>
           <div style="min-width:0;">
             <div id="assistant-header-title">AYUSH_GUIDE</div>
-            <div id="assistant-header-status"><span class="dot"></span> RULE-BASED · NO AI</div>
+            <div id="assistant-header-status"><span class="dot" aria-hidden="true"></span><span>ONLINE</span></div>
           </div>
         </div>
         <button id="assistant-close" type="button" aria-label="Close guide">&times;</button>
@@ -302,7 +326,7 @@
     if (!greeted) {
       greeted = true;
       addBotMessage(
-        "Hi! I'm Ayush's rule-based portfolio guide (no AI backend). Ask me about his projects, CCC Digital India internship, skills, achievements, or resume.",
+        "Hi! I'm Ayush's portfolio guide. Ask me about his projects, CCC Digital India internship, skills, achievements, or resume.",
         defaultChips()
       );
     }
