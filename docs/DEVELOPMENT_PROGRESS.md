@@ -14,10 +14,10 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `3` (`#16` through `#18` — Portrait & `AboutSection` redesign) |
-| **Total Verified Commits on `origin/main`** | `18` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `7` (`#16`–`#18` Portrait & About redesign; `#19`–`#22` Skills alignment, Contact validation/mailto fallback & Assistant `ONLINE` status) |
+| **Total Verified Commits on `origin/main`** | `22` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Stage Completed** | **DAY 1 + Portrait & About Redesign** (`2026-12-12`) |
+| **Active Stage Completed** | **DAY 1 + Pre-Day-2 Design & QA Batches 1–2** (`2026-12-12`) |
 
 ---
 
@@ -62,8 +62,21 @@
 - **Commits Added:**
   - `#16` (`2eee0e6`): `chore(assets): add Ayush Shukla black-and-white illustrated portrait`
   - `#17` (`1a35bfe`): `feat(about): redesign About section with B&W portrait and WHO AM I? layout`
-  - `#18` *(this commit)*: `docs: record About section redesign and update Day 2 roadmap`
+  - `#18` (`6c0612c`): `docs: record About section redesign and update Day 2 roadmap`
 - **Verification:** `npm run lint` passed, `npm run build` passed, and headless Edge checks confirmed `0` console errors, `0` horizontal overflow (`scrollWidth <= innerWidth`), `1024x1024` 1:1 portrait rendering, and 3-line desktop intro alignment (`1280px` & `1440px`) plus responsive mobile (`360px`) & tablet (`768px`) wrapping.
+
+### Requirement #2 — Skills Alignment, Contact Email Validation/Fallback & Assistant `ONLINE` Status *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:**
+  - Fix uneven bottom-anchored spacing inside `SkillsSection` (`Core CS & Dev Tools`, `GenAI & Agentic AI`, and sibling cards) while preserving `LEARNING_TOPICS` + `"Theoretical coursework & active exploration"` note.
+  - Harden `ContactSection` validation (`name`, `email`, `message` trimming, special-character encoding, `mailto:urayushshukla@gmail.com` trigger, clickable draft & Copy Draft fallbacks, honest delivery notice, and working email COPY button).
+  - Replace `NO AI` indicator in `public/js/assistant-widget.js` with `ONLINE` beside a smooth pulsing green dot respecting `prefers-reduced-motion`.
+- **Affected Files:** `app/components/SkillsSection.jsx`, `app/components/ContactSection.jsx`, `public/js/assistant-widget.js`, `docs/COMMIT_ROADMAP.md`, `docs/DEVELOPMENT_PROGRESS.md`.
+- **Commits Added:**
+  - `#19` (`845de98`): `fix(skills): align category headers, dividers, and tag grids in SkillsSection`
+  - `#20` (`8ece027`): `fix(contact): harden validation, mailto encoding, and email draft fallbacks`
+  - `#21` (`33f1d92`): `feat(assistant): replace NO AI badge with pulsing ONLINE indicator and reduced-motion rule`
+  - `#22` *(this commit)*: `docs: record Pre-Day-2 Skills, Contact, and Assistant updates`
+- **Verification:** `npm run lint`, `npm run build`, and automated headless Edge CDP verification passed: uniform `68px` tablet/desktop header bars across all 6 skill cards (`0` overflow across `360px`/`768px`/`1440px`), invalid/empty Contact submissions blocked with focus & `aria-invalid`, valid trimmed/special-char submission generated accurate `mailto:urayushshukla@gmail.com` draft + `COPY` verification, `ONLINE` dot (`rgb(51, 255, 87)`, `8px×8px`, `assistant-online-pulse`) disabled under `prefers-reduced-motion: reduce`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
