@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `9` (`#16`–`#18` Portrait & About redesign; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster update) |
-| **Total Verified Commits on `origin/main`** | `24` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `11` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy) |
+| **Total Verified Commits on `origin/main`** | `26` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -85,9 +85,16 @@
   - `#24` *(this commit)*: `docs: log Rentie poster update in progress report and roadmap`
 - **Verification:** `npm run lint`, `npm run build`, static export check (`out/Assets/projects/rentie.jpg` present, `rentie.png` absent), and headless Edge verification (`complete: true`, `1024×582`) passed.
 
+### Requirement #4 — Web3Forms JSON Submission & Contact Location Copy Fix *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Switch `ContactSection.jsx` from `mailto:` fallback to direct Web3Forms JSON API (`https://api.web3forms.com/submit`) using `NEXT_PUBLIC_WEB3FORMS_KEY` stored in gitignored `.env.local` (with `.env.example` template), update submit CTA to `"SEND MESSAGE"` / disabled `"SENDING..."`, reset form only on `data.success === true`, show error + `urayushshukla@gmail.com` copy fallback on failure or missing key, and fix left-panel location copy to `"SRM University, Andhra Pradesh, India"`.
+- **Commits Added:**
+  - `#25` (`bfe4fc7`): `feat(contact): integrate Web3Forms JSON submission and fix location copy`
+  - `#26` *(this commit)*: `docs: log Web3Forms integration in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`, `.env.local` loaded), `.env.local` confirmed gitignored (`git status`), and headless Edge mocked Web3Forms verification confirmed `"SENDING..."` disabled state, `POST` JSON payload format, error + copy fallback on failure, form reset on `data.success === true`, clean location text, and `0` console errors.
+
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
-- **Day 10 / Blocker:** `.github/workflows/deploy.yml` stays untracked locally until the GitHub CLI / PAT token includes the `workflow` OAuth scope (`gh auth refresh -s workflow`).
+- **Day 10 / Blocker:** `.github/workflows/deploy.yml` stays untracked locally until the GitHub CLI / PAT token includes the `workflow` OAuth scope (`gh auth refresh -s workflow`). When enabling Pages CI/CD, also configure `NEXT_PUBLIC_WEB3FORMS_KEY` in GitHub Repository Variables/Secrets so Web3Forms works in the GitHub Actions static export.
 
 ---
 

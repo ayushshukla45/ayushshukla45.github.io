@@ -25,9 +25,9 @@
   - Redesigned `app/components/AboutSection.jsx` into a balanced two-column Neo-Brutalist layout: black/white/yellow academic portrait card on the left, `/// ABOUT_ME` + `WHO AM I?` 3-line desktop paragraph + yellow-highlighted `intuition` + purple-accented quotes on the right.
   - Verified with `npm run lint`, `npm run build`, and headless Edge viewport checks across `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow).
 
-- **Commits `#19`–`#24` (Pre-Day-2 Batches 2 & 3 — Skills Alignment, Contact Functionality, Assistant `ONLINE` Status & Rentie Poster Update, `2026-12-12` — Completed):**
+- **Commits `#19`–`#26` (Pre-Day-2 Batches 2–4 — Skills Alignment, Contact Web3Forms & Location Fix, Assistant `ONLINE` Status & Rentie Poster Update, `2026-12-12` — Completed):**
   - Fixed `SkillsSection.jsx` alignment (`md:min-h-[4.25rem]` consistent header divider + removed `mt-auto` bottom-anchoring gap across all 6 cards while keeping `LEARNING_TOPICS` coursework notice).
-  - Rebuilt `ContactSection.jsx` validation, special-character `mailto:` encoding to `urayushshukla@gmail.com`, explicit draft fallback controls (`Open Email Draft →` & `Copy Draft`), honest delivery copy, and `COPY` button.
+  - Upgraded `ContactSection.jsx` with strict validation, direct Web3Forms JSON submission (`NEXT_PUBLIC_WEB3FORMS_KEY` in gitignored `.env.local`, documented in `.env.example`), `"SEND MESSAGE"` / `"SENDING..."` states, `Copy urayushshukla@gmail.com` fallback on error, and clean location text (`"SRM University, Andhra Pradesh, India"`).
   - Updated `public/js/assistant-widget.js` status badge from `NO AI` to `ONLINE` with smooth green dot pulse and `prefers-reduced-motion: reduce` support.
   - Replaced `rentie.png` with user-supplied `rentie.jpg` (`Rentie Summer 2026`, `1024×582`) and updated `app/data/portfolio.js`.
   - Verified with `npm run lint`, `npm run build`, and automated headless Edge interaction/viewport tests (`0` console errors, `0` overflow).
@@ -71,7 +71,7 @@
 ---
 
 ### DAY 6 — Footer, Interactive Widgets & Animations *(Target: ~6–8 commits)*
-- Optional static-compatible contact provider env hook (`NEXT_PUBLIC_*`) cleanly paired alongside the already-completed `ContactSection` validation and `mailto:` draft fallback.
+- Verify `ContactSection` Web3Forms honeypot/spam protection and accessible status focus announcements alongside existing error/copy fallback.
 - Refactor `public/js/search-widget.js` with arrow-key navigation (`ArrowUp`/`ArrowDown`/`Enter`), `aria-activedescendant`, and focus trap.
 - Refactor `public/js/assistant-widget.js` keyboard handling, `Escape` close + focus return, and accurate project/experience prompt shortcuts.
 - Polish `Footer.jsx` layout balance, touch targets, and scroll-reveal / progress-bar behavior in `app/page.js`.
@@ -104,7 +104,7 @@
 ---
 
 ### DAY 10 — GitHub Pages Deployment, Final QA, Verification & Documentation *(Target: ~6–8 commits)*
-- Verify `workflow` OAuth scope with owner and push `.github/workflows/deploy.yml` cleanly.
+- Verify `workflow` OAuth scope with owner, pass `NEXT_PUBLIC_WEB3FORMS_KEY` in GitHub Actions build env, and push `.github/workflows/deploy.yml` cleanly.
 - Verify GitHub Pages workflow run (`actions/upload-pages-artifact`, `actions/deploy-pages`) builds and deploys `out/` cleanly to `https://ayushshukla45.github.io`.
 - Run post-deploy live URL checks (HTML metadata, OG tags, favicon, `robots.txt`, `sitemap.xml`, Resume PDF download, responsive layout, zero console errors).
 - Finalize `README.md`, `docs/DEVELOPMENT_PROGRESS.md`, `docs/COMMIT_ROADMAP.md`, and tag production release milestone.
