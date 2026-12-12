@@ -259,7 +259,7 @@
     btn.setAttribute("aria-label", "Open portfolio guide");
     btn.title = "Quick Portfolio Guide";
     btn.className =
-      "fixed bottom-6 right-6 z-[9998] w-13 h-13 md:w-14 md:h-14 p-3 rounded-full bg-neo-green border-4 border-black shadow-hard hover:bg-black hover:text-neo-green transition-all flex items-center justify-center cursor-hover";
+      "hidden min-[1440px]:flex fixed bottom-3 right-2 z-[9998] w-9 h-9 p-2 rounded-full bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
     btn.innerHTML = `
       <i class="ri-message-3-fill text-xl" aria-hidden="true"></i>
       <span id="assistant-trigger-dot"></span>
@@ -558,6 +558,12 @@
     input.value = "";
     handleQuery(text);
   }
+
+  window.PortfolioGuide = {
+    open: openAssistant,
+    close: closeAssistant,
+    toggle: toggleAssistant,
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", buildUI);

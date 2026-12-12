@@ -23,8 +23,8 @@
       text-transform: uppercase;
       line-height: 1.3;
       color: #121212;
-      border: 3px solid #000;
-      box-shadow: 4px 4px 0px 0px #000;
+      border: 2px solid #111;
+      box-shadow: 5px 5px 0px 0px #111;
       padding: 0.45rem 0.75rem;
       white-space: nowrap;
       pointer-events: none;

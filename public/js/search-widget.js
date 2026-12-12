@@ -212,7 +212,7 @@
     btn.title = "Search (Ctrl+K)";
     btn.innerHTML = '<i class="ri-search-line text-xl" aria-hidden="true"></i>';
     btn.className =
-      "fixed bottom-6 left-6 z-[9998] w-13 h-13 md:w-14 md:h-14 p-3 rounded-full bg-neo-yellow border-4 border-black shadow-hard hover:bg-black hover:text-white transition-all flex items-center justify-center cursor-hover";
+      "hidden min-[1440px]:flex fixed bottom-3 left-2 z-[9998] w-9 h-9 p-2 rounded-full bg-neo-yellow border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
     document.body.appendChild(btn);
     btn.addEventListener("click", openSearch);
   }
