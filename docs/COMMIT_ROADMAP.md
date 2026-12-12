@@ -25,11 +25,11 @@
   - Redesigned `app/components/AboutSection.jsx` into a balanced two-column Neo-Brutalist layout: black/white/yellow academic portrait card on the left, `/// ABOUT_ME` + `WHO AM I?` 3-line desktop paragraph + yellow-highlighted `intuition` + purple-accented quotes on the right.
   - Verified with `npm run lint`, `npm run build`, and headless Edge viewport checks across `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow).
 
-- **Commits `#19`–`#26` (Pre-Day-2 Batches 2–4 — Skills Alignment, Contact Web3Forms & Location Fix, Assistant `ONLINE` Status & Rentie Poster Update, `2026-12-12` — Completed):**
+- **Commits `#19`–`#28` (Pre-Day-2 Batches 2–5 — Skills Alignment, Contact Web3Forms & Location Fix, Assistant `ONLINE` Status, Rentie Poster & ProjectCard Frame Refinement, `2026-12-12` — Completed):**
   - Fixed `SkillsSection.jsx` alignment (`md:min-h-[4.25rem]` consistent header divider + removed `mt-auto` bottom-anchoring gap across all 6 cards while keeping `LEARNING_TOPICS` coursework notice).
   - Upgraded `ContactSection.jsx` with strict validation, direct Web3Forms JSON submission (`NEXT_PUBLIC_WEB3FORMS_KEY` in gitignored `.env.local`, documented in `.env.example`), `"SEND MESSAGE"` / `"SENDING..."` states, `Copy urayushshukla@gmail.com` fallback on error, and clean location text (`"SRM University, Andhra Pradesh, India"`).
   - Updated `public/js/assistant-widget.js` status badge from `NO AI` to `ONLINE` with smooth green dot pulse and `prefers-reduced-motion: reduce` support.
-  - Replaced `rentie.png` with user-supplied `rentie.jpg` (`Rentie Summer 2026`, `1024×582`) and updated `app/data/portfolio.js`.
+  - Replaced `rentie.png` with user-supplied `rentie.jpg` (`Rentie Summer 2026`, `1024×582`), updated `app/data/portfolio.js`, and refined `ProjectCard` in `ProjectsSection.jsx` into uniform 2-column Neo-Brutalist frames without image overlays and with stacked GitHub/Live Demo square buttons.
   - Verified with `npm run lint`, `npm run build`, and automated headless Edge interaction/viewport tests (`0` console errors, `0` overflow).
 
 ---

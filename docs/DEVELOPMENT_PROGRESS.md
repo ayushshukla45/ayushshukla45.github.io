@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `11` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy) |
-| **Total Verified Commits on `origin/main`** | `26` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `13` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame layout) |
+| **Total Verified Commits on `origin/main`** | `28` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -91,6 +91,13 @@
   - `#25` (`bfe4fc7`): `feat(contact): integrate Web3Forms JSON submission and fix location copy`
   - `#26` *(this commit)*: `docs: log Web3Forms integration in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`, `.env.local` loaded), `.env.local` confirmed gitignored (`git status`), and headless Edge mocked Web3Forms verification confirmed `"SENDING..."` disabled state, `POST` JSON payload format, error + copy fallback on failure, form reset on `data.success === true`, clean location text, and `0` console errors.
+
+### Requirement #5 — Project Card Frame & Poster Presentation Refinement *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Match `ProjectCard` frame proportions and layout inside [ProjectsSection.jsx](app/components/ProjectsSection.jsx) to the Neo-Brutalist reference card (`aspect-video` frame with white border, no corner overlay covering Rentie logo/model, symmetric 2-column grid instead of spanning full width, and stacked square green GitHub + yellow External Link action buttons on the right).
+- **Commits Added:**
+  - `#27` (`b664668`): `style(projects): match ProjectCard poster frame and action buttons to Neo-Brutalist layout`
+  - `#28` *(this commit)*: `docs: log ProjectCard frame update in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`1440px` `620px` cards / `568×318` posters; `360px` `328px` cards / `284×158` posters; `0` horizontal overflow) passed.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
