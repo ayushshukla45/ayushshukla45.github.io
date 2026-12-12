@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `30` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules) |
-| **Total Verified Commits on `origin/main`** | `45` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `32` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle) |
+| **Total Verified Commits on `origin/main`** | `47` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -155,6 +155,13 @@
   - `#44` (`5547c5c`): `style(hero,about): enforce 520px grid, exact vertical spacings, 32px/136px typography, and corner shape placement`
   - `#45` *(this commit)*: `docs: log 520px Hero grid, exact spacing, and corner shape refinement in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`360×800`, `768×1024`, `1366×768`, `1920×1080`) verified `navWidth === heroGridWidth === aboutBoxWidth` (`296`, `689`, `1287`, `1400`), `overflowX: false`, `h1OverflowsCol: false`, exact spacings (`24/8/32/28`), `pinkOverlapsFooterText: false`, `pinkOverlapsChatBtn: false`, `blueBelowNav: true`, `REDUCED_MOTION` (`"none"`), and `0` console errors.
+
+### Requirement #14 — Remove Pulsing Pink Corner Circle *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Remove the pulsing pink corner circle from the bottom-right corner of the portrait card in `app/components/HeroSection.jsx` (and restore balanced symmetric card footer padding `px-4 py-3`) so the green Quick Guide corner trigger remains unobstructed at `1536×864` / Windows scaled viewports while preserving the rest of the Hero layout.
+- **Commits Added:**
+  - `#46` (`07c59e9`): `style(hero): remove pulsing pink corner circle from portrait card to keep corner guide button unobstructed`
+  - `#47` *(this commit)*: `docs: log pink corner circle removal in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and static build output served cleanly on `http://localhost:3000/`.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
