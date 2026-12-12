@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#121212"/>
+  <path d="M0 45H800M0 90H800M0 135H800M0 180H800M0 225H800M0 270H800M0 315H800M0 360H800M0 405H800M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450" stroke="#262626" stroke-width="1"/>
+  <rect x="44" y="36" width="712" height="378" fill="#1A1A1A" stroke="#33FF57" stroke-width="3"/>
+  <rect x="44" y="36" width="712" height="42" fill="#33FF57"/>
+  <circle cx="70" cy="57" r="6" fill="#121212"/>
+  <circle cx="92" cy="57" r="6" fill="#121212"/>
+  <circle cx="114" cy="57" r="6" fill="#121212"/>
+  <text x="140" y="63" fill="#121212" font-family="monospace" font-size="16" font-weight="bold">ACADEMIC_PERFORMANCE_PREDICTOR // RANDOM_FOREST_REGRESSOR</text>
+
+  <rect x="72" y="106" width="196" height="96" fill="#121212" stroke="#FBFF48" stroke-width="3"/>
+  <text x="90" y="136" fill="#FBFF48" font-family="monospace" font-size="13" font-weight="bold">R² SCORE</text>
+  <text x="90" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="40" font-weight="bold">0.87</text>
+
+  <rect x="292" y="106" width="196" height="96" fill="#121212" stroke="#3B82F6" stroke-width="3"/>
+  <text x="310" y="136" fill="#3B82F6" font-family="monospace" font-size="13" font-weight="bold">RMSE</text>
+  <text x="310" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="40" font-weight="bold">0.33</text>
+
+  <rect x="512" y="106" width="216" height="96" fill="#121212" stroke="#FF70A6" stroke-width="3"/>
+  <text x="530" y="136" fill="#FF70A6" font-family="monospace" font-size="13" font-weight="bold">MAE</text>
+  <text x="530" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="40" font-weight="bold">0.22</text>
+
+  <rect x="72" y="226" width="320" height="156" fill="#121212" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="90" y="254" fill="#33FF57" font-family="monospace" font-size="13" font-weight="bold">ACTUAL VS PREDICTED GPA (80/20 SPLIT)</text>
+  <line x1="100" y1="360" x2="365" y2="270" stroke="#FF2A2A" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="130" cy="346" r="5" fill="#33FF57"/>
+  <circle cx="165" cy="338" r="5" fill="#33FF57"/>
+  <circle cx="195" cy="322" r="5" fill="#33FF57"/>
+  <circle cx="220" cy="316" r="5" fill="#33FF57"/>
+  <circle cx="255" cy="306" r="5" fill="#33FF57"/>
+  <circle cx="285" cy="295" r="5" fill="#33FF57"/>
+  <circle cx="315" cy="285" r="5" fill="#33FF57"/>
+  <circle cx="345" cy="278" r="5" fill="#33FF57"/>
+
+  <rect x="412" y="226" width="316" height="156" fill="#121212" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="430" y="254" fill="#FBFF48" font-family="monospace" font-size="13" font-weight="bold">PIPELINE SUMMARY</text>
+  <text x="430" y="286" fill="#E5E5E5" font-family="monospace" font-size="14">• Dataset: 2,392 students</text>
+  <text x="430" y="314" fill="#E5E5E5" font-family="monospace" font-size="14">• Model: RandomForest (12 features)</text>
+  <text x="430" y="342" fill="#E5E5E5" font-family="monospace" font-size="14">• EDA: 6 diagnostic plots</text>
+  <text x="430" y="370" fill="#33FF57" font-family="monospace" font-size="14">• Interface: Streamlit Web App</text>
+</svg>
