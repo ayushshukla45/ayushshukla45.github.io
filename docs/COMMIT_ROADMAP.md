@@ -1,61 +1,96 @@
-# Development Commit Roadmap (~100-Commit Lifecycle Plan)
+# 10-Day Portfolio Development & Commit Roadmap
 
-This roadmap outlines the genuine, milestone-driven development lifecycle toward approximately 100 meaningful commits for `ayushshukla45.github.io`. Every commit corresponds to real, verified engineering work — no artificial micro-commits or fabricated changes.
-
----
-
-## Completed Foundation & Static Portfolio Launch (Commits `1`–`15`)
-
-| Range | Milestone | Status |
-|---|---|---|
-| Commit `1` | Initial baseline portfolio backup (`ebeaa7a`) | Done |
-| Commits `2`–`4` | Original-owner asset cleanup, Next.js static export + ESLint config, verified resume & project media | Done (`5b4d842`, `5da1265`, `43c5ca5`) |
-| Commit `5` | Verified `portfolio.js` data module with factual accuracy audit fixes | Done (`76b1eb4`) |
-| Commits `6`–`11` | Neo-Brutalist CSS rules, responsive `Navbar`, `HeroSection`, `AboutSection`, `SkillsSection`, `ExperienceSection`, `ProjectsSection`, `CodingStatsSection`, `ContactSection`, `Footer`, and modular `app/page.js` | Done (`8d37643` → `0562623`) |
-| Commits `12`–`13` | Personalized search/assistant/onboarding widgets + SEO metadata, JSON-LD, OG image, favicon, `robots.txt`, `sitemap.xml` | Done (`014b56e`, `9755414`) |
-| Commit `14` | Documentation suite (`README.md`, `docs/DEVELOPMENT_PROGRESS.md`, `docs/COMMIT_ROADMAP.md`) | Current Milestone |
-| Commit `15` | GitHub Pages deployment workflow (`.github/workflows/deploy.yml`) | Blocked awaiting `workflow` OAuth scope |
+**Owner:** Ayush Shukla (`ayushshukla45`)  
+**Repository:** `https://github.com/ayushshukla45/ayushshukla45.github.io`  
+**Target Site:** `https://ayushshukla45.github.io`  
+**Lifecycle Goal:** Build a genuinely production-ready, factually verified developer portfolio progressively over a 10-day engineering schedule (~100 total commits target, never manufactured or artificially split).
 
 ---
 
-## Post-Launch Engineering Lifecycle (Commits `16`–`100+`)
+## Schedule Overview (From Current Verified State)
 
-### Phase 6 — Accessibility & Responsive Polish *(Commits `16`–`28`, ~13 commits)*
-- Keyboard focus trapping inside `#mobile-menu`, `#site-search-overlay`, and assistant drawer.
-- `aria-live` status announcements for email copy, search result count updates, and form validation errors.
-- Skip-link focus styling and WCAG AA contrast validation across yellow/green/pink surfaces.
-- `prefers-reduced-motion` hardening for hover transforms and floating cursor cleanup.
-- Narrow-viewport (`320px`–`375px`) overflow checks across Hero typography, Experience timeline dots, and Project tags.
+### DAY 1 — Repository Cleanup, Factual Corrections, Config & Content Architecture *(2026-12-12 — Completed)*
+- **Executed today (`Commits #2`–`#15`, `14` commits created today on top of initial commit `#1`):**
+  - Removed all 63 original-owner assets (`cv2.pdf`, `company_logos/*`, `images/*`).
+  - Configured Next.js static export (`output: "export"`), ESLint (`next/core-web-vitals`), and verified project media + resume PDF.
+  - Applied factual audit corrections (`portfolio.js`, `assistant-widget.js`, `ProjectsSection.jsx`, `student-predictor-card.svg`; removed unverified `Coding-skill-project` / `stock-optimizer-card.svg`).
+  - Committed modular React sections (`Navbar`, `Hero`, `About`, `Skills`, `Experience`, `Projects`, `CodingStats`, `Contact`, `Footer`), Neo-Brutalist styling, `page.js`, client widgets, SEO metadata/assets, and this 10-day schedule architecture.
 
-### Phase 7 — Project Ecosystem Repairs & Contact Delivery *(Commits `29`–`40`, ~12 commits)*
-- Rebuild & re-serialize `gpa_predictor.pkl` on Python 3.13 / modern `scikit-learn` in `Student-Performance-Predictor`, verify live Streamlit deployment, and restore `demo` link cleanly.
-- Verify or document `rentie-frontend` backend seed availability or swap demo link status notes accurately.
-- Integrate a static-compatible form endpoint (e.g., Formspree/Web3Forms with strict validation, honeypot, and clear error states) alongside `mailto:` fallback.
-- Custom static `app/not-found.js` page matching the Neo-Brutalist design system.
+---
 
-### Phase 8 — Project Case Studies & Verified Content Expansion *(Commits `41`–`56`, ~16 commits)*
-- Add interactive project detail drawers/routes (`/projects/[slug]`) documenting architecture decisions, data schemas, and engineering takeaways for FinDash, Rentie, Student Performance Predictor, Diabetes Prediction App, and SrmMail.
-- Document and showcase *Student Readiness Score Engine* architecture & contributions once team repository permissions/assets are finalized.
-- Add inline verification metadata badges (GitHub repo links, certificate links such as Credly `MongoDB` badge & Google Ambassador badge).
-- Build lightweight coding-profile offline cache / snapshot timestamps cleanly separated from live GitHub API state.
+### DAY 2 — Hero Section, Navigation, Personal Branding & About Section *(Target: ~8–10 commits)*
+- Extract reusable Neo-Brutalist UI primitives (`SectionHeader`, `ActionButton`, `BadgePill`) where duplication exists across Hero/About/Navbar.
+- Improve active-section scroll-spy highlighting in desktop and mobile `Navbar` links.
+- Add accessible focus management (`Escape`, focus return to menu trigger, inert/focus trap) to the fullscreen mobile menu.
+- Refine `HeroSection` typography scaling, line-height balance (`320px`–`1440px`), and marquee `prefers-reduced-motion` static fallback.
+- Add copy-profile / quick-jump academic credentials card details in `AboutSection` (graduation timeline & verified focus areas).
+- Add keyboard-accessible resume preview/download feedback state and verify resume PDF MIME/headers in static export.
+- Review Hero & About heading hierarchy (`<h1>`/`<h2>`) and landmark roles.
 
-### Phase 9 — Automated Testing & CI Quality Gates *(Commits `57`–`70`, ~14 commits)*
-- Add Playwright E2E smoke tests covering desktop (`1440px`), tablet (`768px`), and mobile (`360px`) viewports.
-- Automated checks for zero console errors, zero horizontal overflow, working internal anchor links, and valid `/Assets/Resume/Ayush_Shukla_Resume.pdf` download (`HTTP 200`).
-- Unit tests validating `portfolio.js` schema invariants (required fields, valid HTTPS links, existing local image paths).
-- GitHub Actions PR verification job running `npm run lint`, `npm run build`, and Playwright smoke tests on exported `out/`.
+---
 
-### Phase 10 — Performance, Fonts & Asset Optimization *(Commits `71`–`82`, ~12 commits)*
-- Migrate fonts cleanly without `@next/next/no-page-custom-font` warnings (keeping widget font consistency via CSS font variables).
-- Compress and convert PNG project screenshots to WebP with explicit `width`/`height` attributes to prevent CLS.
-- Self-host or subset icon fonts and audit bundle size (`First Load JS`) per static route.
-- CSP-friendly inline script/style review and external link security verification (`rel="noopener noreferrer"`).
+### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Target: ~8–10 commits)*
+- Enrich `EXPERIENCES` schema & `ExperienceSection` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from community participation (`certificate.pdf`) and resume-reported roles.
+- Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints).
+- Add clear academic coursework & semester context (`SRM University AP`, B.Tech CSE `2024–2028`, verified `CGPA 8.79`) without cluttering `AboutSection`.
+- Improve `SkillsSection` interactive domain filtering (filter pills cleanly highlighting active category or stack focus) and clear disclaimer badge on *GenAI & Agentic AI* learning topics.
+- Audit mobile timeline alignment (`border-l-4` dot alignment across `320px`, `375px`, `768px`).
 
-### Phase 11 — Technical Notes & Engineering Log *(Commits `83`–`92`, ~10 commits)*
-- Add concise static `/notes` articles documenting real technical learnings (TanStack Query mock-first contracts, Recharts responsive sizing, Random Forest GPA prediction pipeline).
-- Update `sitemap.xml` generation cleanly for new static routes and expand `Ctrl+K` search index coverage.
+---
 
-### Phase 12 — Ongoing Portfolio Evolution & Releases *(Commits `93`–`100+`, ~8+ commits)*
-- Semester-by-semester academic updates (CGPA, coursework, new hackathons/internships/ML systems).
-- Periodic dependency and security updates (`npm audit`, Next.js/Tailwind maintenance).
-- Tagged production milestones (`v1.0.0` initial verified launch, `v1.1.0` testing & accessibility release, `v2.0.0` case studies).
+### DAY 4 — Project Showcases: Rentie, FinDash, Academic Predictor & Verified Extras *(Target: ~9–11 commits)*
+- Add category/stack filtering tabs (`All`, `Full-Stack`, `Machine Learning`, `Systems`) inside `ProjectsSection`.
+- Upgrade `ProjectCard` into a structured showcase with explicit team-role vs. solo-author attribution pills and repo status notes.
+- Create expandable project architecture modals/drawers (problem, core workflows, stack choices, repository structure) backed by verified repo facts.
+- Add clean fallback UI for projects without a live demo (`Student Performance Predictor`, `SrmMail`) explaining dataset/CLI usage rather than hiding status.
+- Refine FinDash, Rentie, Diabetes Prediction, and SrmMail card imagery sizing/captions and responsive grid layout.
+
+---
+
+### DAY 5 — Achievements, Certifications, Coding Profiles & Resume Integration *(Target: ~8–10 commits)*
+- Add direct verification links on supported achievements (`Credly` URL for MongoDB Associate Developer, CodeChef certificate Drive URL) opened safely with `rel="noopener noreferrer"`.
+- Improve `CodingStatsSection` fallback resilience: clearly distinguish live GitHub API/heatmap data from verified static snapshot numbers (`LeetCode 200+`, `CodeChef 200+ / Bronze Badge`) with explicit `aria-live` loading states.
+- Add graceful retry / rate-limit fallback handling on GitHub contributions heatmap fetch and keyboard-scrollable heatmap container.
+- Enhance `Ayush_Shukla_Resume.pdf` integration (dedicated resume summary modal or clean metadata badge showing resume edition/size).
+
+---
+
+### DAY 6 — Contact Section, Footer, Interactive Widgets & Animations *(Target: ~8–10 commits)*
+- Harden `ContactSection` validation, inline field error bindings (`aria-describedby`, `aria-invalid`), and accessible status feedback for both `mailto:` and email copy.
+- Add modular static-compatible contact provider configuration readiness (e.g., optional Web3Forms/Formspree env hook with documented fallback when unconfigured).
+- Refactor `public/js/search-widget.js` with arrow-key navigation (`ArrowUp`/`ArrowDown`/`Enter`), `aria-activedescendant`, and focus trap.
+- Refactor `public/js/assistant-widget.js` keyboard handling, `Escape` close + focus return, and accurate project/experience prompt shortcuts.
+- Refactor scroll-reveal / progress-bar behavior in `app/page.js` for reduced motion and clean listener cleanup.
+
+---
+
+### DAY 7 — Mobile, Tablet & Desktop Responsiveness, Accessibility & UI Refinement *(Target: ~9–11 commits)*
+- Audit & fix layout overflow (`320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`) across all sections and floating widgets.
+- Audit touch target minimum dimensions (`>= 44x44px`) on nav links, social badges, footer links, and search/assistant triggers.
+- Enforce WCAG AA text/background contrast across yellow, pink, green, blue, and dark surface badges.
+- Create custom Neo-Brutalist `app/not-found.js` matching static export (`output: "export"`).
+- Audit semantic landmarks (`header`, `nav`, `main`, `section`, `footer`) and focus-visible states end-to-end.
+
+---
+
+### DAY 8 — SEO, Metadata, Open Graph, Performance & Asset Optimization *(Target: ~8–10 commits)*
+- Eliminate `@next/next/no-page-custom-font` ESLint warning cleanly while keeping typography consistent across React and vanilla JS widgets.
+- Optimize/compress `public/Assets/projects/*.png` and add explicit `width`/`height` dimensions to prevent image layout shifts.
+- Refine `app/layout.js` Open Graph tags, canonical URLs, JSON-LD `Person` & `WebSite` schema, and `sitemap.xml` `lastmod` accuracy.
+- Audit Remix Icon loading/subsetting or `preconnect` headers and measure Next.js `First Load JS` budget per route.
+
+---
+
+### DAY 9 — Code Quality, Security, Link Verification, Browser Testing & Build Fixes *(Target: ~9–11 commits)*
+- Add lightweight data integrity check script verifying `app/data/portfolio.js` (no missing local files, valid URLs, required fields).
+- Add Playwright/automated static-build smoke checks on exported `out/` (zero console errors, desktop/mobile screenshots, zero broken internal links, resume download `200`).
+- Perform HTTP link check across all external profile/project URLs and remove or annotate dead third-party links cleanly.
+- Audit static HTML/JS output for exposed secrets, `rel="noopener noreferrer"`, and CSP readiness, fixing every lint/build warning.
+
+---
+
+### DAY 10 — GitHub Pages Deployment, Final QA, Verification & Documentation *(Target: ~6–8 commits)*
+- Verify `workflow` OAuth scope with owner and push `.github/workflows/deploy.yml` cleanly.
+- Verify GitHub Pages workflow run (`actions/upload-pages-artifact`, `actions/deploy-pages`) builds and deploys `out/` cleanly to `https://ayushshukla45.github.io`.
+- Run post-deploy live URL checks (HTML metadata, OG tags, favicon, `robots.txt`, `sitemap.xml`, Resume PDF download, responsive layout, zero console errors).
+- Finalize `README.md`, `docs/DEVELOPMENT_PROGRESS.md`, `docs/COMMIT_ROADMAP.md`, and tag production release milestone.
