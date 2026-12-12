@@ -25,13 +25,13 @@
   - Redesigned `app/components/AboutSection.jsx` into a balanced two-column Neo-Brutalist layout: black/white/yellow academic portrait card on the left, `/// ABOUT_ME` + `WHO AM I?` 3-line desktop paragraph + yellow-highlighted `intuition` + purple-accented quotes on the right.
   - Verified with `npm run lint`, `npm run build`, and headless Edge viewport checks across `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow).
 
-- **Commits `#19`–`#34` (Pre-Day-2 Batches 2–8 — Skills Alignment, Contact Web3Forms & Location Fix, Assistant `ONLINE` Status, Rentie Poster, ProjectCard Frame, Hero/About Editorial Split & Visual Polish, `2026-12-12` — Completed):**
+- **Commits `#19`–`#36` (Pre-Day-2 Batches 2–9 — Skills Alignment, Contact Web3Forms & Location Fix, Assistant `ONLINE` Status, Rentie Poster, ProjectCard Frame, Hero/About Editorial Split, Proportion Tightening & Hover Tooltips, `2026-12-12` — Completed):**
   - Fixed `SkillsSection.jsx` alignment (`md:min-h-[4.25rem]` consistent header divider + removed `mt-auto` bottom-anchoring gap across all 6 cards while keeping `LEARNING_TOPICS` coursework notice).
   - Upgraded `ContactSection.jsx` with strict validation, direct Web3Forms JSON submission (`NEXT_PUBLIC_WEB3FORMS_KEY` in gitignored `.env.local`, documented in `.env.example`), `"SEND MESSAGE"` / `"SENDING..."` states, `Copy urayushshukla@gmail.com` fallback on error, and clean location text (`"SRM University, Andhra Pradesh, India"`).
-  - Updated `public/js/assistant-widget.js` status badge from `NO AI` to `ONLINE` with smooth green dot pulse and `prefers-reduced-motion: reduce` support.
+  - Updated `public/js/assistant-widget.js` status badge from `NO AI` to `ONLINE` with smooth green dot pulse and `prefers-reduced-motion: reduce` support, and converted `public/js/onboarding-hints.js` labels into hover/focus-only tooltips so headings remain unobstructed.
   - Replaced `rentie.png` with user-supplied `rentie.jpg` (`Rentie Summer 2026`, `1024×582`), updated `app/data/portfolio.js`, and refined `ProjectCard` in `ProjectsSection.jsx` into uniform 2-column Neo-Brutalist frames without image overlays and with stacked GitHub/Live Demo square buttons.
-  - Redesigned `HeroSection.jsx` into an asymmetric two-column split with framed B&W portrait card, animated bouncing blue square, pulsing pink circle, faint `BUILD` watermark (`z-0` with safe `1280px`+ gutters), solid white intro container with `4px` yellow left border + tech stack line, streamlined `AboutSection.jsx` into a compact `WHO AM I?` card with tactile button focus states, and clamped `.hero-title` down to `320px`.
-  - Verified with `npm run lint`, `npm run build`, and automated headless Edge interaction/viewport tests (`0` console errors, `0` overflow across `320px`–`1440px`).
+  - Redesigned `HeroSection.jsx` inside `max-w-6xl` (`gap-8`) with scaled `SOFTWARE DEVELOPER` typography, `max-w-[360px]` portrait card (`lg:ml-2`), animated bouncing blue square, pulsing pink circle, faint `BUILD` watermark (`z-0`), solid white yellow-accented intro container + tech stack line, streamlined `AboutSection.jsx` into a compact `WHO AM I?` card with tactile button focus states, and clamped `.hero-title` down to `320px`.
+  - Verified with `npm run lint`, `npm run build`, and automated headless Edge interaction/viewport tests (`fitsAboveFold: true` at `1280×800` & `1440×900`, `0` console errors, `0` overflow across `320px`–`1440px`).
 
 ---
 

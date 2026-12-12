@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `19` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents) |
-| **Total Verified Commits on `origin/main`** | `34` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `21` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips) |
+| **Total Verified Commits on `origin/main`** | `36` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -119,6 +119,13 @@
   - `#33` (`590f83b`): `style(hero): restore animated blue square, pink circle, and BUILD watermark with safe gutter clearance`
   - `#34` *(this commit)*: `docs: log restored Hero geometric animations in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375px`, `1280px`, `1440px`) verified `decoCount: 2`, `hasBuildWatermark: true`, clean left/right gutter clearance (`1280px` & `1440px`), `0` horizontal overflow, and `0` console errors.
+
+### Requirement #9 — Tightened Hero Proportions & Hover/Focus Widget Tooltips *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Move Hero into `max-w-6xl mx-auto grid-cols-1 lg:grid-cols-12 gap-8 items-center`, scale `AYUSH SHUKLA` (`text-2xl sm:text-3xl lg:text-4xl font-bold`) and `SOFTWARE DEVELOPER` (`text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.92]`), pull the `max-w-[360px]` portrait card inward (`lg:ml-2`) for balanced column spacing above the fold on `1280×800` and `1440×900`, and convert floating `SEARCH PORTFOLIO (CTRL+K)` and `PORTFOLIO QUICK GUIDE` hints in `public/js/onboarding-hints.js` into hover/focus-only tooltips so `WHO AM I?` remains unobstructed.
+- **Commits Added:**
+  - `#35` (`fd6a039`): `style(hero): tighten 12-col proportions above the fold and convert widget hints to hover/focus tooltips`
+  - `#36` *(this commit)*: `docs: log Hero tightening and hover-only widget tooltips in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375×812`, `1280×800`, `1440×900`) verified `fitsAboveFold: true` (`heroBottom: 632`), `gapGridCols: 32`, `gapIntroToCard: 123` (down from `216px`), `tipsHiddenAtRest: true`, `overflowX: false`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
