@@ -60,7 +60,7 @@ export default function Navbar() {
         ))}
         <a
           href="#contact"
-          className="bg-neo-yellow text-black border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono hover:bg-neo-pink transition-colors"
+          className="bg-neo-yellow text-[#111] border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono hover:bg-neo-pink transition-colors"
           onClick={close}
         >
           CONTACT ME
@@ -77,47 +77,83 @@ export default function Navbar() {
 
       <nav
         aria-label="Primary navigation"
-        className="fixed top-0 w-full z-50 px-4 py-4 pointer-events-none"
+        className="fixed top-0 w-full z-50 px-8 py-4 pointer-events-none"
       >
-        <div className="max-w-7xl mx-auto flex justify-between items-center pointer-events-auto">
+        <div className="max-w-[1400px] mx-auto flex justify-between items-center pointer-events-auto">
           <a
             href="#top"
-            className="bg-neo-white border-2 border-black px-4 py-1.5 text-xl md:text-2xl font-black shadow-hard hover:bg-neo-yellow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none cursor-hover"
+            className="bg-neo-white border-2 border-[#111] px-4 py-1.5 text-xl md:text-2xl font-black shadow-[5px_5px_0_#111] hover:bg-neo-yellow transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
           >
             {PROFILE.shortName}
           </a>
 
-          <div className="hidden md:flex items-center gap-2 lg:gap-3 bg-white border-2 border-black p-1.5 shadow-hard">
+          <div className="hidden lg:flex items-center gap-2 lg:gap-3 bg-white border-2 border-[#111] p-1.5 shadow-[5px_5px_0_#111]">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3 py-1 font-mono font-bold text-xs lg:text-sm hover:bg-black hover:text-white transition-colors cursor-hover"
+                className="px-3 py-1 font-mono font-bold text-xs lg:text-sm hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => window.PortfolioSearch?.open?.()}
+              aria-label="Search portfolio"
+              title="Search portfolio (Ctrl+K)"
+              className="min-[1440px]:hidden px-2.5 py-1 font-mono font-bold text-xs lg:text-sm border-2 border-[#111] bg-neo-white hover:bg-neo-yellow transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
+            >
+              <i className="ri-search-line" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => window.PortfolioGuide?.toggle?.()}
+              aria-label="Open portfolio guide"
+              title="Quick Portfolio Guide"
+              className="min-[1440px]:hidden px-2.5 py-1 font-mono font-bold text-xs lg:text-sm border-2 border-[#111] bg-neo-green hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
+            >
+              <i className="ri-message-3-fill" aria-hidden="true" />
+            </button>
             <a
               href="#contact"
-              className="px-3 py-1 font-mono font-bold text-xs lg:text-sm bg-neo-yellow border border-black hover:bg-neo-pink transition-colors cursor-hover"
+              className="px-3 py-1 font-mono font-bold text-xs lg:text-sm bg-neo-yellow border-2 border-[#111] hover:bg-neo-pink transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
             >
               CONTACT
             </a>
           </div>
 
-          <button
-            id="hamburger"
-            type="button"
-            className="md:hidden flex flex-col gap-1.5 bg-neo-white border-2 border-black p-3 shadow-hard"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-          >
-            <span className="w-6 h-0.5 bg-black block" />
-            <span className="w-6 h-0.5 bg-black block" />
-            <span className="w-4 h-0.5 bg-black block" />
-          </button>
+          <div className="lg:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => window.PortfolioSearch?.open?.()}
+              aria-label="Search portfolio"
+              className="bg-neo-yellow border-2 border-[#111] p-2.5 shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+            >
+              <i className="ri-search-line text-lg leading-none block" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => window.PortfolioGuide?.toggle?.()}
+              aria-label="Open portfolio guide"
+              className="bg-neo-green border-2 border-[#111] p-2.5 shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+            >
+              <i className="ri-message-3-fill text-lg leading-none block" aria-hidden="true" />
+            </button>
+            <button
+              id="hamburger"
+              type="button"
+              className="flex flex-col gap-1.5 bg-neo-white border-2 border-[#111] p-3 shadow-[5px_5px_0_#111] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <span className="w-6 h-0.5 bg-[#111] block" />
+              <span className="w-6 h-0.5 bg-[#111] block" />
+              <span className="w-4 h-0.5 bg-[#111] block" />
+            </button>
+          </div>
         </div>
       </nav>
     </>

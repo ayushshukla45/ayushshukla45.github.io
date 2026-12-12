@@ -4,90 +4,51 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="pt-24 sm:pt-28 pb-8 md:pb-10 px-4 sm:px-6 relative overflow-x-clip"
+      className="pt-24 sm:pt-28 pb-10 px-8 relative overflow-x-clip"
     >
-      {/* Animated Neo-Brutalist geometric accents & BUILD watermark */}
+      {/* Floating geometric accents kept strictly inside wide outer gutters */}
       <div
         aria-hidden="true"
-        className="hero-deco absolute top-44 left-3 w-9 h-9 bg-neo-blue border-4 border-black shadow-hard animate-bounce hidden xl:block rotate-12 z-0"
+        className="hero-deco absolute top-44 left-4 w-10 h-10 bg-neo-blue border-2 border-[#111] shadow-[5px_5px_0_#111] animate-bounce motion-reduce:animate-none hidden 2xl:block rotate-12 pointer-events-none z-0"
       />
       <div
         aria-hidden="true"
-        className="hero-deco absolute bottom-6 right-3 w-14 h-14 bg-neo-pink rounded-full border-4 border-black shadow-hard hidden xl:block animate-pulse z-0"
+        className="hero-deco absolute bottom-8 right-4 w-14 h-14 bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] hidden 2xl:block animate-pulse motion-reduce:animate-none pointer-events-none z-0"
       />
-      <div
-        aria-hidden="true"
-        className="absolute top-14 right-10 text-7xl xl:text-8xl opacity-[0.06] font-black select-none pointer-events-none hidden lg:block z-0"
-      >
-        BUILD
-      </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        {/* Left column: identity, commanding headline, intro card, and CTAs */}
-        <div className="lg:col-span-7 text-left">
-          <div className="inline-flex items-center gap-2 bg-white border-2 border-black px-3.5 py-1.5 mb-4 shadow-hard-sm reveal">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_480px] gap-6 lg:gap-x-16 lg:gap-y-6 items-stretch relative z-10">
+        {/* Block 1: availability badge, secondary name, commanding display headline */}
+        <div className="lg:col-start-1 lg:row-start-1 min-w-0 text-left">
+          <div className="inline-flex items-center gap-2 bg-white border-2 border-[#111] px-3.5 py-1.5 mb-5 shadow-[5px_5px_0_#111] reveal">
             <span
-              className="w-2.5 h-2.5 rounded-full bg-neo-green border border-black shrink-0"
+              className="w-2.5 h-2.5 rounded-full bg-neo-green border border-[#111] shrink-0"
               aria-hidden="true"
             />
-            <span className="font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-neo-black">
+            <span className="font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-[#111]">
               {PROFILE.availability}
             </span>
           </div>
 
-          <p className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight uppercase text-neo-black mb-1 reveal">
+          <p className="font-display text-xl sm:text-2xl font-bold tracking-[0.18em] uppercase text-[#111] mb-2 reveal">
             {PROFILE.name}
           </p>
 
-          <h1 className="hero-title text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.92] font-black uppercase tracking-tighter mb-5 reveal">
+          <h1 className="hero-title leading-[0.95] font-black uppercase tracking-tighter text-[#111] reveal">
             {PROFILE.headlineTop}
             <br />
             <span
               className="text-white"
-              style={{ WebkitTextStroke: "2.5px black" }}
+              style={{ WebkitTextStroke: "2.5px #111" }}
             >
               {PROFILE.headlineBottom}
             </span>
           </h1>
-
-          <div className="bg-white border-l-4 border-neo-yellow px-4 py-3 max-w-xl w-full mb-6 shadow-hard-sm reveal">
-            <p className="font-mono text-sm sm:text-base text-gray-800 leading-relaxed">
-              I design and build full-stack web applications and applied machine
-              learning tools focused on practical user problems.
-            </p>
-            <p className="mt-2 font-mono font-bold text-[11px] sm:text-xs uppercase tracking-wider text-neo-black">
-              REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 reveal">
-            <a
-              href="#projects"
-              className="bg-neo-black text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-green hover:text-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
-            >
-              View Projects
-            </a>
-            <a
-              href={PROFILE.resumePath}
-              download="Ayush_Shukla_Resume.pdf"
-              className="bg-white text-black border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
-            >
-              <i className="ri-download-line" aria-hidden="true" />
-              Download Resume
-            </a>
-            <a
-              href="#contact"
-              className="bg-neo-blue text-white border-2 border-black px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-hard-sm hover:bg-neo-black hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
-            >
-              Contact Me
-            </a>
-          </div>
         </div>
 
-        {/* Right column: framed B&W portrait & academic profile card */}
-        <div className="lg:col-span-5 reveal">
-          <div className="max-w-[360px] w-full mx-auto lg:ml-2 lg:mr-auto bg-white border-4 border-black shadow-hard-lg">
-            <div className="bg-neo-black text-white px-4 py-2 flex items-center justify-between gap-2 border-b-4 border-black">
+        {/* Block 2: portrait card — sits after headline on mobile/tablet, stretches full height in col 2 on desktop */}
+        <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2 flex flex-col reveal">
+          <div className="w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex-1 flex flex-col bg-white border-2 border-[#111] shadow-[5px_5px_0_#111]">
+            <div className="bg-[#111] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-[#111] shrink-0">
               <span className="font-mono text-xs font-bold tracking-wide text-white">
                 DEV_ID // 2028
               </span>
@@ -96,18 +57,18 @@ export default function HeroSection() {
               </span>
             </div>
 
-            <div className="aspect-square bg-white overflow-hidden">
+            <div className="flex-1 min-h-[260px] aspect-square lg:aspect-auto bg-white overflow-hidden relative">
               <img
                 src={PROFILE.portraitPath}
                 alt={PROFILE.portraitAlt}
                 width={1024}
                 height={1024}
                 loading="eager"
-                className="w-full h-full object-cover object-top block grayscale"
+                className="w-full h-full object-cover object-[50%_18%] block grayscale scale-[1.06]"
               />
             </div>
 
-            <div className="bg-white border-t-4 border-black px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-neo-black">
+            <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
               <p>
                 <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
               </p>
@@ -119,6 +80,40 @@ export default function HeroSection() {
                 <span className="font-bold">TERM:</span> {PROFILE.graduation}
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Block 3: plain bio (max 60ch), tech stack line, and primary CTAs aligned to card bottom */}
+        <div className="lg:col-start-1 lg:row-start-2 self-end min-w-0 reveal">
+          <p className="font-mono text-sm sm:text-base text-gray-800 leading-relaxed max-w-[60ch] mb-3">
+            I design and build full-stack web applications and applied machine
+            learning tools focused on practical user problems.
+          </p>
+          <p className="font-mono font-bold text-xs uppercase tracking-wider text-[#111] mb-6">
+            REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              href="#projects"
+              className="bg-[#111] text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-green hover:text-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+            >
+              View Projects
+            </a>
+            <a
+              href={PROFILE.resumePath}
+              download="Ayush_Shukla_Resume.pdf"
+              className="bg-white text-[#111] border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
+            >
+              <i className="ri-download-line" aria-hidden="true" />
+              Download Resume
+            </a>
+            <a
+              href="#contact"
+              className="bg-neo-blue text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+            >
+              Contact Me
+            </a>
           </div>
         </div>
       </div>

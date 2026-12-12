@@ -8,7 +8,7 @@ function renderHighlightedLine(line, highlightWord) {
   return (
     <>
       {before}
-      <span className="bg-neo-yellow text-black px-1.5 py-0.5 border border-black font-bold inline-block leading-tight">
+      <span className="bg-neo-yellow text-[#111] px-1.5 py-0.5 border border-[#111] font-bold inline-block leading-tight">
         {highlightWord}
       </span>
       {after}
@@ -24,9 +24,9 @@ export default function AboutSection() {
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="pt-2 pb-14 md:pb-20 px-4 max-w-7xl mx-auto"
+        className="pt-4 pb-16 md:pb-20 px-8 max-w-[1400px] mx-auto"
       >
-        <div className="border-4 border-black bg-white shadow-hard-lg p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
+        <div className="border-2 border-[#111] bg-white shadow-[5px_5px_0_#111] p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
           {/* Left column: WHO AM I? heading and social profile links */}
           <div className="md:col-span-4 flex flex-col items-start">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
@@ -47,7 +47,7 @@ export default function AboutSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ayush Shukla on ${social.name}`}
-                  className="bg-white text-neo-black border-2 border-black px-3 py-1.5 font-mono text-xs font-bold shadow-hard-sm hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+                  className="bg-white text-[#111] border-2 border-[#111] px-3 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
                 >
                   {social.name}
                 </a>
@@ -57,7 +57,7 @@ export default function AboutSection() {
 
           {/* Right column: 3-line desktop intro with intuition highlight + quotes */}
           <div className="md:col-span-8 min-w-0">
-            <p className="font-mono text-sm sm:text-base xl:text-[15.5px] leading-relaxed text-neo-black mb-5">
+            <p className="font-mono text-sm sm:text-base xl:text-[15.5px] leading-relaxed text-[#111] mb-5">
               {PROFILE.aboutIntroLines.map((line, index) => (
                 <span
                   key={line}
@@ -79,7 +79,7 @@ export default function AboutSection() {
       </section>
 
       <div
-        className="border-t-4 border-black bg-neo-blue py-3 relative z-20 overflow-hidden"
+        className="border-t-2 border-[#111] bg-neo-blue py-3 relative z-20 overflow-hidden"
         aria-hidden="true"
       >
         <div className="marquee-container">
