@@ -18,16 +18,28 @@ function renderHighlightedLine(line, highlightWord) {
 
 const ABOUT_PROFILES = PROFILE.socials.filter((item) => item.name !== "Email");
 
+const PROFILE_BUTTON_STYLES = {
+  GitHub: "bg-black text-white hover:bg-[#1f1f1f]",
+  LinkedIn: "bg-[#2563EB] text-white hover:bg-[#1D4ED8]",
+  LeetCode: "bg-[#FFF04B] text-black hover:bg-[#facc15]",
+  CodeChef: "bg-[#4ADE80] text-black hover:bg-[#22c55e]",
+};
+
 export default function AboutSection() {
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="w-full h-3 bg-[#2563EB] border-y-2 border-black"
+      />
+
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="pt-4 pb-16 md:pb-20 px-8 max-w-[1400px] mx-auto"
+        className="pt-12 md:pt-16 pb-16 md:pb-20 px-8 max-w-[1400px] mx-auto"
       >
         <div className="border-2 border-[#111] bg-white shadow-[5px_5px_0_#111] p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
-          {/* Left column: WHO AM I? heading and social profile links */}
+          {/* Left column: WHO AM I ? heading and colorized profile links */}
           <div className="md:col-span-4 flex flex-col items-start">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
               {"/// ABOUT_ME"}
@@ -36,7 +48,7 @@ export default function AboutSection() {
               id="about-heading"
               className="text-4xl sm:text-5xl font-black uppercase tracking-tight leading-none mb-5"
             >
-              {PROFILE.aboutHeading}
+              WHO AM I<span className="inline-block ml-1.5">?</span>
             </h2>
 
             <div className="flex flex-wrap gap-2.5">
@@ -47,7 +59,7 @@ export default function AboutSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ayush Shukla on ${social.name}`}
-                  className="bg-white text-[#111] border-2 border-[#111] px-3 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+                  className={`${PROFILE_BUTTON_STYLES[social.name] ?? "bg-white text-black"} border-2 border-black px-3.5 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover`}
                 >
                   {social.name}
                 </a>
