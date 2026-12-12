@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `34` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark between Hero columns) |
-| **Total Verified Commits on `origin/main`** | `49` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `36` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark; `#50`–`#51` Final 4 Hero fixes: remove `BUILD`, `72px` pink corner circle, `items-stretch` card-to-badge/button alignment & `40px` blue square) |
+| **Total Verified Commits on `origin/main`** | `51` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -169,6 +169,13 @@
   - `#48` (`30d0392`): `style(hero): restore subtle BUILD watermark between headline stack and portrait card`
   - `#49` *(this commit)*: `docs: log BUILD watermark restoration between Hero columns in progress report and roadmap`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`1536×820`, `1920×1080`) verified `BUILD` positioned cleanly in open negative space between columns with `0` console errors.
+
+### Requirement #16 — Final 4 Hero Fixes (`BUILD` Removal, `72px` Pink Corner Circle, Stretched Portrait Alignment & `40px` Blue Square) *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Remove the `BUILD` watermark; restore the pulsing `72px` pink circle half outside the portrait card's bottom-right corner (`pointer-events-none`); set Hero grid to `items-stretch` and make the portrait image flex (`aspect-auto lg:flex-1 lg:min-h-0`, `lg:absolute lg:inset-0 object-cover object-top`) so card top aligns with the internship badge and card bottom aligns with CTA buttons; set the bouncing blue square to `40px` (`w-10 h-10`) at left edge `24px` above badge.
+- **Commits Added:**
+  - `#50` (`7cf4f08`): `style(hero): remove BUILD, restore 72px pink corner circle, stretch photo card to badge/buttons, and size blue square to 40px`
+  - `#51` *(this commit)*: `docs: log final 4 Hero fixes in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`1366×768`, `1920×1080`, plus `360×800`, `768×1024`) verified `badgeTop === photoTop` (`166`/`290`) and `ctasBottom === photoBottom` (`682`/`870`), `blueSize: 40`, `blueBelowNav: true`, `pinkSize: 72`, `pinkOverlapsFooterText: false`, `pinkOverlapsChatBtn: false`, `overflowX: false`, `REDUCED_MOTION: "none"`, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
