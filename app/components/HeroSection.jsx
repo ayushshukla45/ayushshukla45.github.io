@@ -101,7 +101,7 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="bg-white border-t-2 border-[#111] px-4 py-3 pr-10 lg:pr-12 font-mono text-xs sm:text-[13px] space-y-1 text-[#111]">
+            <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111]">
               <p>
                 <span className="font-bold">DEGREE:</span> {PROFILE.degreeShort}
               </p>
@@ -113,12 +113,6 @@ export default function HeroSection() {
                 <span className="font-bold">TERM:</span> {PROFILE.graduation}
               </p>
             </div>
-
-            {/* Pink circle: 72px desktop / 32px mobile, on photo card bottom-right corner, half outside */}
-            <div
-              aria-hidden="true"
-              className="hero-deco absolute -bottom-4 -right-4 lg:-bottom-9 lg:-right-9 w-8 h-8 lg:w-[72px] lg:h-[72px] bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none z-10"
-            />
           </div>
         </div>
       </div>
