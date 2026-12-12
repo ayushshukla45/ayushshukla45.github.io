@@ -14,8 +14,8 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `15` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card) |
-| **Total Verified Commits on `origin/main`** | `30` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `17` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#32` Hero visual polish) |
+| **Total Verified Commits on `origin/main`** | `32` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
 | **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
@@ -105,6 +105,13 @@
   - `#29` (`d505de3`): `feat(ui): redesign Hero as two-column editorial split with portrait card and streamline About card`
   - `#30` *(this commit)*: `docs: record Hero and About editorial layout update`
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks across `320px`, `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow, clean portrait rendering, no margin collision at `1280px`+, Hero + About framed together cleanly above the fold on desktop).
+
+### Requirement #7 — Hero Visual Cleanup, Intro Readability Box & CTA Polish *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Remove floating blue square, floating pink circle, and faint `BUILD` watermark from `HeroSection.jsx`; wrap Hero intro in a crisp white container (`px-4 py-3`, `border-l-4 border-neo-yellow`) containing the `REACT · TYPESCRIPT · PYTHON · SCIKIT-LEARN · MERN` uppercase monospace stack line; verify tactile hover/active states and `focus-visible` outlines on the 3 Hero CTAs and 4 `WHO AM I?` social buttons.
+- **Commits Added:**
+  - `#31` (`c9e335a`): `style(hero): remove visual clutter, box intro with yellow accent, and refine CTA tactile states`
+  - `#32` *(this commit)*: `docs: log Hero polish pass in progress report and roadmap`
+- **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge checks (`375px`, `1280px`, `1440px`) confirmed `decoCount: 0`, `hasBuildWatermark: false`, crisp yellow left border + solid white intro card, `outlineCheck: true` across all 3 Hero CTAs and 4 About buttons, `0` horizontal overflow, and `0` console errors.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
