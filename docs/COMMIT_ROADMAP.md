@@ -25,10 +25,11 @@
   - Redesigned `app/components/AboutSection.jsx` into a balanced two-column Neo-Brutalist layout: black/white/yellow academic portrait card on the left, `/// ABOUT_ME` + `WHO AM I?` 3-line desktop paragraph + yellow-highlighted `intuition` + purple-accented quotes on the right.
   - Verified with `npm run lint`, `npm run build`, and headless Edge viewport checks across `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow).
 
-- **Commits `#19`–`#22` (Pre-Day-2 Batch 2 — Skills Alignment, Contact Functionality & Assistant `ONLINE` Status, `2026-12-12` — Completed):**
+- **Commits `#19`–`#24` (Pre-Day-2 Batches 2 & 3 — Skills Alignment, Contact Functionality, Assistant `ONLINE` Status & Rentie Poster Update, `2026-12-12` — Completed):**
   - Fixed `SkillsSection.jsx` alignment (`md:min-h-[4.25rem]` consistent header divider + removed `mt-auto` bottom-anchoring gap across all 6 cards while keeping `LEARNING_TOPICS` coursework notice).
   - Rebuilt `ContactSection.jsx` validation, special-character `mailto:` encoding to `urayushshukla@gmail.com`, explicit draft fallback controls (`Open Email Draft →` & `Copy Draft`), honest delivery copy, and `COPY` button.
   - Updated `public/js/assistant-widget.js` status badge from `NO AI` to `ONLINE` with smooth green dot pulse and `prefers-reduced-motion: reduce` support.
+  - Replaced `rentie.png` with user-supplied `rentie.jpg` (`Rentie Summer 2026`, `1024×582`) and updated `app/data/portfolio.js`.
   - Verified with `npm run lint`, `npm run build`, and automated headless Edge interaction/viewport tests (`0` console errors, `0` overflow).
 
 ---

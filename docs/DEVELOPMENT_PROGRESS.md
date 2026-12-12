@@ -14,10 +14,10 @@
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
-| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `7` (`#16`–`#18` Portrait & About redesign; `#19`–`#22` Skills alignment, Contact validation/mailto fallback & Assistant `ONLINE` status) |
-| **Total Verified Commits on `origin/main`** | `22` |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `9` (`#16`–`#18` Portrait & About redesign; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster update) |
+| **Total Verified Commits on `origin/main`** | `24` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Stage Completed** | **DAY 1 + Pre-Day-2 Design & QA Batches 1–2** (`2026-12-12`) |
+| **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
 
 ---
 
@@ -75,8 +75,15 @@
   - `#19` (`845de98`): `fix(skills): align category headers, dividers, and tag grids in SkillsSection`
   - `#20` (`8ece027`): `fix(contact): harden validation, mailto encoding, and email draft fallbacks`
   - `#21` (`33f1d92`): `feat(assistant): replace NO AI badge with pulsing ONLINE indicator and reduced-motion rule`
-  - `#22` *(this commit)*: `docs: record Pre-Day-2 Skills, Contact, and Assistant updates`
+  - `#22` (`b84a09d`): `docs: record Pre-Day-2 Skills, Contact, and Assistant updates`
 - **Verification:** `npm run lint`, `npm run build`, and automated headless Edge CDP verification passed: uniform `68px` tablet/desktop header bars across all 6 skill cards (`0` overflow across `360px`/`768px`/`1440px`), invalid/empty Contact submissions blocked with focus & `aria-invalid`, valid trimmed/special-char submission generated accurate `mailto:urayushshukla@gmail.com` draft + `COPY` verification, `ONLINE` dot (`rgb(51, 255, 87)`, `8px×8px`, `assistant-online-pulse`) disabled under `prefers-reduced-motion: reduce`, and `0` console errors.
+
+### Requirement #3 — Rentie Poster Screenshot Replacement *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Replace `public/Assets/projects/rentie.png` with the user-supplied `Rentie Summer 2026` storefront poster (`1024×582`), update `app/data/portfolio.js` `image` and `imageAlt`, and remove the obsolete `rentie.png`.
+- **Commits Added:**
+  - `#23` (`8fbf511`): `chore(projects): replace Rentie poster image with Rentie Summer 2026 screenshot`
+  - `#24` *(this commit)*: `docs: log Rentie poster update in progress report and roadmap`
+- **Verification:** `npm run lint`, `npm run build`, static export check (`out/Assets/projects/rentie.jpg` present, `rentie.png` absent), and headless Edge verification (`complete: true`, `1024×582`) passed.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
