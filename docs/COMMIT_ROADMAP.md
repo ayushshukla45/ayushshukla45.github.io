@@ -18,14 +18,22 @@
 
 ---
 
-### DAY 2 — Hero Section, Navigation, Personal Branding & About Section *(Target: ~8–10 commits)*
-- Extract reusable Neo-Brutalist UI primitives (`SectionHeader`, `ActionButton`, `BadgePill`) where duplication exists across Hero/About/Navbar.
+### DAY 1.5 — Pre-Day-2 Dynamic Requirement: Personal Portrait & About Section Redesign *(2026-12-12 — Completed)*
+- **Commits `#16`–`#18` (added cleanly without modifying Day 1 history):**
+  - Added verified black-and-white illustrated portrait (`public/Assets/profile/ayush-portrait.jpg`, `1024x1024`).
+  - Updated `PROFILE` in `app/data/portfolio.js` with `WHO AM I?` 3-line intro, `intuition` highlight word, `degreeShort` (`B.Tech CSE`), and personalized quote statements.
+  - Redesigned `app/components/AboutSection.jsx` into a balanced two-column Neo-Brutalist layout: black/white/yellow academic portrait card on the left, `/// ABOUT_ME` + `WHO AM I?` 3-line desktop paragraph + yellow-highlighted `intuition` + purple-accented quotes on the right.
+  - Verified with `npm run lint`, `npm run build`, and headless Edge viewport checks across `360px`, `768px`, `1280px`, and `1440px` (`0` console errors, `0` horizontal overflow).
+
+---
+
+### DAY 2 — Hero Section, Navigation & Personal Branding *(Target: ~7–9 commits)*
+- Extract reusable Neo-Brutalist UI primitives (`SectionHeader`, `ActionButton`, `BadgePill`) where duplication exists across Hero/Navbar/Sections.
 - Improve active-section scroll-spy highlighting in desktop and mobile `Navbar` links.
 - Add accessible focus management (`Escape`, focus return to menu trigger, inert/focus trap) to the fullscreen mobile menu.
 - Refine `HeroSection` typography scaling, line-height balance (`320px`–`1440px`), and marquee `prefers-reduced-motion` static fallback.
-- Add copy-profile / quick-jump academic credentials card details in `AboutSection` (graduation timeline & verified focus areas).
 - Add keyboard-accessible resume preview/download feedback state and verify resume PDF MIME/headers in static export.
-- Review Hero & About heading hierarchy (`<h1>`/`<h2>`) and landmark roles.
+- Review Hero & overall landmark heading hierarchy (`<h1>`/`<h2>`) and navigation landmarks.
 
 ---
 

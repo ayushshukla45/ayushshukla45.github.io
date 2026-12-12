@@ -13,10 +13,11 @@
 | Metric | Count / Status |
 |---|---|
 | **Baseline Commit (`ebeaa7a`)** | `1` |
-| **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15` including this schedule alignment commit) |
-| **Total Verified Commits on `origin/main`** | `15` *(pending verification check on `#15`)* |
+| **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
+| **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `3` (`#16` through `#18` — Portrait & `AboutSection` redesign) |
+| **Total Verified Commits on `origin/main`** | `18` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Day Completed** | **DAY 1** (`2026-12-12`) |
+| **Active Stage Completed** | **DAY 1 + Portrait & About Redesign** (`2026-12-12`) |
 
 ---
 
@@ -49,7 +50,20 @@
 | 12 | `014b56e` | `feat(widgets): personalize search, onboarding hints, and rule-based assistant widgets` | Assistant facts updated; lint & build passed |
 | 13 | `9755414` | `feat(seo): configure Ayush Shukla metadata, JSON-LD schema, favicon, OG image, robots, and sitemap` | `npm run lint` & `npm run build` passed |
 | 14 | `9642280` | `docs: update README and add development progress and commit roadmap` | `npm run lint` & `npm run build` passed |
-| 15 | *(this commit)* | `docs: structure 10-day engineering roadmap and Day 1 completion log` | `npm run lint`, `npm run build` & `out/` asset verification |
+| 15 | `53e0bad` | `docs: structure 10-day engineering roadmap and Day 1 completion log` | `npm run lint`, `npm run build` & `out/` verified |
+
+---
+
+## Dynamic Requirements & Roadmap Updates
+
+### Requirement #1 — Personal Portrait & Complete About Section Redesign *(2026-12-12, Pre-Day-2)*
+- **Requested Scope:** Add black-and-white illustrated portrait (`1024x1024`), preserve pure B&W 1:1 aspect ratio inside black/white/yellow Neo-Brutalist academic card (`CGPA: 8.79`, `DEGREE: B.Tech CSE`, `INSTITUTE: SRM University, Andhra Pradesh`, `TERM: Aug 2024 – May 2028`), and rebuild right column to match `/// ABOUT_ME` + `WHO AM I?` with 3-line desktop intro, yellow-highlighted `intuition`, and 3 purple-accented statements.
+- **Affected Files:** `public/Assets/profile/ayush-portrait.jpg`, `app/data/portfolio.js`, `app/components/AboutSection.jsx`, `docs/COMMIT_ROADMAP.md`, `docs/DEVELOPMENT_PROGRESS.md`.
+- **Commits Added:**
+  - `#16` (`2eee0e6`): `chore(assets): add Ayush Shukla black-and-white illustrated portrait`
+  - `#17` (`1a35bfe`): `feat(about): redesign About section with B&W portrait and WHO AM I? layout`
+  - `#18` *(this commit)*: `docs: record About section redesign and update Day 2 roadmap`
+- **Verification:** `npm run lint` passed, `npm run build` passed, and headless Edge checks confirmed `0` console errors, `0` horizontal overflow (`scrollWidth <= innerWidth`), `1024x1024` 1:1 portrait rendering, and 3-line desktop intro alignment (`1280px` & `1440px`) plus responsive mobile (`360px`) & tablet (`768px`) wrapping.
 
 ### Pending / Remaining Days
 - **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
@@ -58,4 +72,4 @@
 ---
 
 ## Upcoming — DAY 2 Plan
-**Focus:** Hero section, navigation, personal branding, and About section refinements (UI primitive extraction, active scroll-spy navigation, mobile drawer focus management, marquee reduced-motion fallback, and About credential presentation).
+**Focus:** Hero section, navigation, and personal branding refinements (UI primitive extraction, active scroll-spy navigation, mobile drawer focus management, marquee reduced-motion fallback, and resume download feedback).
