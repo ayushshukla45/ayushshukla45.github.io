@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 
 const NAV_LINKS = [
@@ -24,6 +24,10 @@ const SECTION_IDS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
+  const menuRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const hamburgerRef = useRef(null);
+  const shouldRestoreFocusRef = useRef(false);
 
   useEffect(() => {
     let rafId = 0;
@@ -72,26 +76,89 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const backgroundNodes = [
+      document.getElementById("main-content"),
+      document.querySelector("footer"),
+      document.querySelector('nav[aria-label="Primary navigation"]'),
+    ].filter(Boolean);
+
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    backgroundNodes.forEach((node) => {
+      if (menuOpen) {
+        node.setAttribute("inert", "");
+        node.setAttribute("aria-hidden", "true");
+      } else {
+        node.removeAttribute("inert");
+        node.removeAttribute("aria-hidden");
+      }
+    });
+
+    if (menuOpen) {
+      shouldRestoreFocusRef.current = true;
+      window.requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
+    } else if (shouldRestoreFocusRef.current) {
+      shouldRestoreFocusRef.current = false;
+      hamburgerRef.current?.focus();
+    }
+
     return () => {
       document.body.style.overflow = "";
+      backgroundNodes.forEach((node) => {
+        node.removeAttribute("inert");
+        node.removeAttribute("aria-hidden");
+      });
     };
   }, [menuOpen]);
 
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
+    if (!menuOpen) return;
+
+    function onKeyDown(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        shouldRestoreFocusRef.current = true;
+        setMenuOpen(false);
+        return;
+      }
+
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const focusables = Array.from(
+        menuRef.current.querySelectorAll("a[href], button:not([disabled])")
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [menuOpen]);
 
-  const close = () => setMenuOpen(false);
+  const closeAndRestore = () => {
+    shouldRestoreFocusRef.current = true;
+    setMenuOpen(false);
+  };
+
+  const closeForNavigation = () => {
+    shouldRestoreFocusRef.current = false;
+    setMenuOpen(false);
+  };
 
   return (
     <>
       <div
         id="mobile-menu"
+        ref={menuRef}
         className={menuOpen ? "open" : ""}
         role="dialog"
         aria-modal="true"
@@ -106,7 +173,7 @@ export default function Navbar() {
               ? "text-neo-yellow underline decoration-2 underline-offset-4"
               : "text-white hover:text-neo-yellow"
           }`}
-          onClick={close}
+          onClick={closeForNavigation}
         >
           /HOME
         </a>
@@ -122,7 +189,7 @@ export default function Navbar() {
                   ? "text-neo-yellow underline decoration-2 underline-offset-4"
                   : "text-white hover:text-neo-yellow"
               }`}
-              onClick={close}
+              onClick={closeForNavigation}
             >
               {link.label}
             </a>
@@ -136,13 +203,14 @@ export default function Navbar() {
               ? "bg-neo-pink"
               : "bg-neo-yellow hover:bg-neo-pink"
           }`}
-          onClick={close}
+          onClick={closeForNavigation}
         >
           CONTACT ME
         </a>
         <button
+          ref={closeBtnRef}
           type="button"
-          onClick={close}
+          onClick={closeAndRestore}
           className="absolute top-6 right-6 text-white text-4xl font-black w-12 h-12 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-neo-yellow"
           aria-label="Close navigation menu"
         >
@@ -230,6 +298,7 @@ export default function Navbar() {
             </button>
             <button
               id="hamburger"
+              ref={hamburgerRef}
               type="button"
               className="flex flex-col gap-1.5 bg-neo-white border-2 border-[#111] p-3 shadow-[5px_5px_0_#111] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
               onClick={() => setMenuOpen((prev) => !prev)}
