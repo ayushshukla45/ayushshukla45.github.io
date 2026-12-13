@@ -81,10 +81,10 @@ export default function HeroSection() {
         {/* Right column: portrait card — sits after title below 1024px, stretches badge-top to buttons-bottom on desktop */}
         <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex flex-col relative z-10">
           <div className="relative isolate flex-1 flex flex-col">
-            {/* Pink circle: behind card, 110px, right -44px, bottom -44px, z-0 */}
+            {/* Pink circle: behind card, 68px desktop / 48px mobile, proportional corner accent */}
             <div
               aria-hidden="true"
-              className="hero-deco absolute -right-[44px] -bottom-[44px] w-[110px] h-[110px] z-0 bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none"
+              className="hero-deco absolute -right-5 -bottom-5 lg:-right-[26px] lg:-bottom-[26px] w-12 h-12 lg:w-[68px] lg:h-[68px] z-0 bg-neo-pink rounded-full border-2 border-[#111] shadow-[5px_5px_0_#111] animate-pulse motion-reduce:animate-none pointer-events-none"
             />
 
             <div className="relative z-[1] bg-white border-2 border-[#111] shadow-[5px_5px_0_#111] flex-1 flex flex-col">
@@ -98,15 +98,17 @@ export default function HeroSection() {
               </div>
 
               <div className="aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0 bg-white overflow-hidden relative">
-                <div className="w-full h-full lg:absolute lg:inset-0 flex items-center justify-center bg-white">
-                  <img
-                    src={PROFILE.portraitPath}
-                    alt={PROFILE.portraitAlt}
-                    width={1024}
-                    height={1024}
-                    loading="eager"
-                    className="w-full h-full lg:w-auto lg:h-full aspect-square object-contain object-bottom bg-white block grayscale scale-[1.06] [clip-path:inset(3.5%)]"
-                  />
+                <div className="w-full h-full lg:absolute lg:inset-0 flex items-end justify-center bg-white">
+                  <div className="w-full h-full lg:w-auto lg:h-full max-w-full aspect-square overflow-hidden">
+                    <img
+                      src={PROFILE.portraitPath}
+                      alt={PROFILE.portraitAlt}
+                      width={1024}
+                      height={1024}
+                      loading="eager"
+                      className="w-full h-full object-cover object-bottom bg-white block grayscale scale-[1.06]"
+                    />
+                  </div>
                 </div>
               </div>
 
