@@ -142,7 +142,11 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-16 md:py-24 px-4 max-w-5xl mx-auto">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="py-16 md:py-24 px-4 max-w-5xl mx-auto"
+    >
       <div className="bg-white border-4 border-black shadow-hard-xl p-6 md:p-8 lg:p-12 relative reveal mt-8">
         <div className="absolute -top-7 left-4 md:-left-6 bg-neo-yellow border-4 border-black px-4 md:px-6 py-2 shadow-hard rotate-[-3deg]">
           <span className="font-black text-base md:text-xl uppercase">
@@ -152,7 +156,10 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 contact-grid pt-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-4 leading-[0.95]">
+            <h2
+              id="contact-heading"
+              className="text-3xl sm:text-4xl md:text-5xl font-black uppercase mb-4 leading-[0.95]"
+            >
               Let&apos;s Connect.
             </h2>
             <p className="font-mono text-sm md:text-base mb-6 text-gray-700 leading-relaxed">

@@ -87,6 +87,7 @@ export default function CodingStatsSection() {
   return (
     <section
       id="coding-stats"
+      aria-labelledby="coding-stats-heading"
       className="py-16 md:py-20 bg-neo-black text-white border-y-4 border-black relative overflow-hidden"
     >
       <div
@@ -105,7 +106,10 @@ export default function CodingStatsSection() {
             <p className="font-mono text-xs text-neo-green font-bold uppercase tracking-[0.2em] mb-1">
               {"/// DEVELOPER_PROFILES"}
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-white tracking-tight">
+            <h2
+              id="coding-stats-heading"
+              className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-white tracking-tight"
+            >
               CODING<span className="text-neo-green">_PROFILES</span>
             </h2>
           </div>

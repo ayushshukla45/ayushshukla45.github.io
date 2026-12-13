@@ -5,6 +5,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
+      aria-labelledby="skills-heading"
       className="py-16 md:py-24 bg-neo-black text-neo-white border-y-4 border-black relative overflow-hidden"
     >
       <div
@@ -23,7 +24,10 @@ export default function SkillsSection() {
             <SectionEyebrow className="text-neo-green">
               {"/// TECHNICAL_CAPABILITIES"}
             </SectionEyebrow>
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-white tracking-tighter">
+            <h2
+              id="skills-heading"
+              className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-white tracking-tighter"
+            >
               TECH<span className="text-neo-green">_STACK</span>
             </h2>
           </div>

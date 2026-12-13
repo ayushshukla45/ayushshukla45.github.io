@@ -158,6 +158,19 @@ p {
   }
   .marquee-content {
     animation: none !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+  .marquee-content.ticker-line {
+    white-space: normal !important;
+    text-align: center;
+  }
+  .marquee-primary {
+    white-space: normal !important;
+    padding: 0 1.5rem !important;
+  }
+  .marquee-duplicate {
+    display: none !important;
   }
   .animate-bounce,
   .animate-pulse {

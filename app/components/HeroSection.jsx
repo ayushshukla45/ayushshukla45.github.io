@@ -5,6 +5,7 @@ export default function HeroSection() {
   return (
     <section
       id="top"
+      aria-labelledby="hero-heading"
       className="mt-20 min-h-[calc(100vh-80px)] py-8 pt-16 lg:pt-8 px-8 flex items-center relative overflow-x-clip scroll-mt-20"
     >
       <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_520px] gap-8 lg:gap-16 items-stretch relative z-10">
@@ -31,7 +32,10 @@ export default function HeroSection() {
               {PROFILE.name}
             </p>
 
-            <h1 className="hero-title leading-[0.95] font-black uppercase tracking-tighter text-[#111]">
+            <h1
+              id="hero-heading"
+              className="hero-title leading-[0.95] font-black uppercase tracking-tighter text-[#111]"
+            >
               {PROFILE.headlineTop}
               <br />
               <span

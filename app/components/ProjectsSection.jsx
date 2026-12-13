@@ -79,6 +79,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
+      aria-labelledby="projects-heading"
       className="py-16 md:py-24 bg-neo-yellow border-t-4 border-black px-4 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
@@ -88,6 +89,7 @@ export default function ProjectsSection() {
               {"/// SELECTED_ENGINEERING_WORK"}
             </SectionEyebrow>
             <h2
+              id="projects-heading"
               className="font-black uppercase tracking-tighter text-white drop-shadow-[4px_4px_0_rgba(0,0,0,1)] leading-[0.9]"
               style={{
                 fontSize: "clamp(2.5rem, 8vw, 6.5rem)",

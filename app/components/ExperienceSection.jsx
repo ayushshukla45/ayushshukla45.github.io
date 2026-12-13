@@ -5,13 +5,17 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
+      aria-labelledby="experience-heading"
       className="py-16 md:py-24 px-4 max-w-7xl mx-auto"
     >
       <div className="text-center mb-12 md:mb-16">
         <SectionEyebrow className="text-neo-red">
           {"/// INTERNSHIPS & LEADERSHIP"}
         </SectionEyebrow>
-        <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter">
+        <h2
+          id="experience-heading"
+          className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter"
+        >
           Experience<span className="text-neo-red">_Log</span>
         </h2>
       </div>

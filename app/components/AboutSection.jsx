@@ -37,10 +37,16 @@ export default function AboutSection() {
       >
         <div className="marquee-container">
           <div className="marquee-content ticker-line font-mono font-bold text-base md:text-xl text-white">
-            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
+            <span
+              className="marquee-primary"
+              style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}
+            >
               {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
             </span>
-            <span style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}>
+            <span
+              className="marquee-duplicate"
+              style={{ whiteSpace: "nowrap", paddingRight: "4rem" }}
+            >
               {"/// FULL-STACK DEVELOPMENT /// APPLIED MACHINE LEARNING /// REACT & TYPESCRIPT /// DATA SCIENCE /// PROBLEM SOLVING /// OPEN TO INTERNSHIPS ///"}
             </span>
           </div>
