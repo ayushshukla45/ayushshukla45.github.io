@@ -106,18 +106,14 @@ export default function HeroSection() {
               </div>
 
               <div className="aspect-square lg:aspect-auto lg:flex-1 lg:min-h-0 bg-white overflow-hidden relative">
-                <div className="w-full h-full lg:absolute lg:inset-0 flex items-end justify-center bg-white">
-                  <div className="w-full h-full lg:w-auto lg:h-full max-w-full aspect-square overflow-hidden">
-                    <img
-                      src={PROFILE.portraitPath}
-                      alt={PROFILE.portraitAlt}
-                      width={1024}
-                      height={1024}
-                      loading="eager"
-                      className="w-full h-full object-cover object-bottom bg-white block grayscale scale-[1.06]"
-                    />
-                  </div>
-                </div>
+                <img
+                  src={PROFILE.portraitPath}
+                  alt={PROFILE.portraitAlt}
+                  width={963}
+                  height={963}
+                  loading="eager"
+                  className="w-full h-full lg:absolute lg:inset-0 object-cover object-top block grayscale"
+                />
               </div>
 
               <div className="bg-white border-t-2 border-[#111] px-4 py-3 font-mono text-xs sm:text-[13px] space-y-1 text-[#111] shrink-0">
