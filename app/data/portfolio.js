@@ -19,8 +19,6 @@ export const PROFILE = {
   githubUsername: "ayushshukla45",
   leetcodeUsername: "Ayushshukla67",
   codechefUsername: "ayush_shukla9",
-  codechefCertUrl:
-    "https://drive.google.com/file/d/1lNpzAZRhfWkaWI7S7cmZb0yyFQTQzZ1Y/view",
   socials: [
     {
       name: "GitHub",

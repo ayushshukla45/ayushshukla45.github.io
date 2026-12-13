@@ -318,17 +318,6 @@ export default function CodingStatsSection() {
                 Consistent competitive programming practice in C++ covering
                 greedy algorithms, number theory, and contest problem solving.
               </p>
-              {CODING_PROFILES.codechef && (
-                <a
-                  href="https://drive.google.com/file/d/1lNpzAZRhfWkaWI7S7cmZb0yyFQTQzZ1Y/view"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-neo-yellow underline hover:text-white pt-1"
-                >
-                  View Bronze Badge Certificate
-                  <i className="ri-external-link-line" aria-hidden="true" />
-                </a>
-              )}
             </div>
 
             <a
