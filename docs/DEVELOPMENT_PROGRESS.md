@@ -15,9 +15,10 @@
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
 | **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `44` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark; `#50`–`#51` Final 4 Hero fixes; `#52`–`#53` Pink circle behind card via `isolation: isolate` & full-shoulder portrait; `#54`–`#55` Proportional `68px` pink corner circle & borderless `1:1` portrait crop; `#56`–`#57` Timed/hover onboarding hint popups & behind-card `CODE` word; `#58`–`#59` Cropped `963×963` borderless portrait asset & full-card `object-cover object-top`) |
-| **Total Verified Commits on `origin/main`** | `59` |
+| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` Day 2 docs & verification closure) |
+| **Total Verified Commits on `origin/main`** | `66` |
 | **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Stage Completed** | **DAY 1 + Pre-Day-2 Dynamic Requirements** (`2026-12-12`) |
+| **Active Stage Completed** | **DAY 2 — Hero, Navigation, Personal Branding & Accessibility** (`2026-12-13`) |
 
 ---
 
@@ -206,10 +207,22 @@
 - **Verification:** `npm run lint` (`exit 0`), `npm run build` (`exit 0`), and headless Edge screenshots at `1366×768` and `1920×1080` verified zero side/edge lines, intact curls & natural shoulders filling full card width, and `CONSOLE_ERRORS: []`.
 
 ### Pending / Remaining Days
-- **Days 2–9:** Progressive UI polish, project architecture drawers, coding-stats resilience, accessibility (`WCAG AA`, focus traps), responsiveness across `320px–1440px`, custom font ESLint cleanup, asset compression, automated verification, and security QA (see `docs/COMMIT_ROADMAP.md`).
+- **Days 3–9:** Experience & CCC artifact breakdowns, domain filtering, interactive project architecture drawers, coding-stats resilience, full WCAG AA audit & `320px–1920px` responsiveness, custom font ESLint cleanup, asset compression, security QA (see `docs/COMMIT_ROADMAP.md`).
 - **Day 10 / Blocker:** `.github/workflows/deploy.yml` stays untracked locally until the GitHub CLI / PAT token includes the `workflow` OAuth scope (`gh auth refresh -s workflow`). When enabling Pages CI/CD, also configure `NEXT_PUBLIC_WEB3FORMS_KEY` in GitHub Repository Variables/Secrets so Web3Forms works in the GitHub Actions static export.
 
 ---
 
-## Upcoming — DAY 2 Plan
-**Focus:** Hero section, navigation, and personal branding refinements (UI primitive extraction, active scroll-spy navigation, mobile drawer focus management, marquee reduced-motion fallback, and resume download feedback).
+## Completed — DAY 2 Report (`2026-12-13`, Commits `#60`–`#66`)
+**Focus:** Hero section, navigation, personal branding, shared UI primitives, keyboard accessibility, and verification.
+- **`#60` (`b703ef8`):** Extracted shared Neo-Brutalist `NeoActionLink` and `SectionEyebrow` UI primitives (`app/components/ui/`) and adopted them cleanly across Hero, About, Skills, Experience, and Projects after resolving three IDE save conflicts (`SectionEyebrow.jsx`, `NeoActionLink.jsx`, `ProjectsSection.jsx`) without losing prior features.
+- **`#61` (`387f198`):** Implemented `requestAnimationFrame`-throttled scroll-spy tracking in `Navbar.jsx` with active `aria-current="location"` indicators across desktop and mobile navigation links.
+- **`#62` (`d840782`):** Added fullscreen mobile menu (`#mobile-menu`) keyboard focus trapping (`Tab`/`Shift+Tab`), initial focus placement, `Escape`/close focus restoration to `#hamburger`, and background `inert` + `aria-hidden="true"` isolation.
+- **`#63` (`269477e`):** Extracted `HeroActions.jsx` with `aria-live="polite"` resume download announcement and added `scripts/verify_resume.mjs` (`public/` & `out/` byte-identical `218,383 B` PDF check).
+- **`#64` (`d8b9ab4`):** Added semantic `<section aria-labelledby>` + `<h2>` IDs across sections and single-track wrapping marquee fallback (`.marquee-duplicate` hidden, `.marquee-primary` `white-space: normal`) under `prefers-reduced-motion: reduce`.
+- **`#65` (`f9dfc80`):** Replaced static cursor DOM listener queries with delegated `pointerover`/`pointerout` detection across dynamic Search/Chat/Hint widgets and disabled custom cursor tracking under `prefers-reduced-motion`.
+- **Verification:** `npm run lint` (`0` errors, pre-existing line 105 font warning in `app/layout.js`), `npm run build` (`4/4` static pages exported), `node scripts/verify_resume.mjs` (`RESUME_CHECK_OK: public=218383B, out=218383B, referenced=true`), and headless Chrome CDP checks at `1440×900`, `375×812`, and `prefers-reduced-motion: reduce` (`overflowX: false`, `badgeTop === cardTop === 226`, `ctasBottom === cardBottom === 754`, scroll-spy `#about` / `#projects` verified, mobile focus trap + `Escape` restoration verified, `0` console errors).
+
+---
+
+## Upcoming — DAY 3 Plan
+**Focus:** Education context, CCC Software Engineering Internship workflow & endpoint breakdown, and technical skills domain filtering (see `docs/COMMIT_ROADMAP.md`).

@@ -38,13 +38,13 @@
 
 ---
 
-### DAY 2 — Hero Section, Navigation & Personal Branding *(Target: ~7–9 commits)*
-- Extract reusable Neo-Brutalist UI primitives (`SectionHeader`, `ActionButton`, `BadgePill`) where duplication exists across Hero/Navbar/Sections.
-- Improve active-section scroll-spy highlighting in desktop and mobile `Navbar` links.
-- Add accessible focus management (`Escape`, focus return to menu trigger, inert/focus trap) to the fullscreen mobile menu.
-- Refine `HeroSection` typography scaling, line-height balance (`320px`–`1440px`), and marquee `prefers-reduced-motion` static fallback.
-- Add keyboard-accessible resume preview/download feedback state and verify resume PDF MIME/headers in static export.
-- Review Hero & overall landmark heading hierarchy (`<h1>`/`<h2>`) and navigation landmarks.
+### DAY 2 — Hero Section, Navigation & Personal Branding *(Completed — `7` commits `#60`–`#66`)*
+- [x] Extract reusable Neo-Brutalist UI primitives (`NeoActionLink`, `SectionEyebrow`, `HeroActions`) where duplication exists across Hero/Sections (`b703ef8`, `269477e`).
+- [x] Improve active-section scroll-spy highlighting (`aria-current="location"`) in desktop and mobile `Navbar` links (`387f198`).
+- [x] Add accessible focus management (`Escape`, focus return to `#hamburger`, `inert` background & `Tab`/`Shift+Tab` focus trap) to the fullscreen mobile menu (`d840782`).
+- [x] Add marquee `prefers-reduced-motion` single-track static fallback and delegated custom-cursor reduced-motion guard (`d8b9ab4`, `f9dfc80`).
+- [x] Add `aria-live="polite"` resume download feedback and `scripts/verify_resume.mjs` static PDF integrity check (`269477e`).
+- [x] Audit Hero & page `<section aria-labelledby>` / `<h2>` landmark hierarchy (`d8b9ab4`).
 
 ---
 
