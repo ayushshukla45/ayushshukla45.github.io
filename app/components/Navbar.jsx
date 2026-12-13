@@ -4,15 +4,72 @@ import { useEffect, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 
 const NAV_LINKS = [
-  { href: "#about", label: "/ABOUT" },
-  { href: "#skills", label: "/SKILLS" },
-  { href: "#experience", label: "/EXPERIENCE" },
-  { href: "#projects", label: "/PROJECTS" },
-  { href: "#coding-stats", label: "/STATS" },
+  { href: "#about", id: "about", label: "/ABOUT" },
+  { href: "#skills", id: "skills", label: "/SKILLS" },
+  { href: "#experience", id: "experience", label: "/EXPERIENCE" },
+  { href: "#projects", id: "projects", label: "/PROJECTS" },
+  { href: "#coding-stats", id: "coding-stats", label: "/STATS" },
+];
+
+const SECTION_IDS = [
+  "top",
+  "about",
+  "skills",
+  "experience",
+  "projects",
+  "coding-stats",
+  "contact",
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+
+  useEffect(() => {
+    let rafId = 0;
+
+    function updateActiveSection() {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > 0 && scrollBottom >= docHeight - 40) {
+        setActiveSection("contact");
+        return;
+      }
+
+      if (window.scrollY < 100) {
+        setActiveSection("top");
+        return;
+      }
+
+      let current = "top";
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 140) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    }
+
+    function onScroll() {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveSection();
+      });
+    }
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -43,24 +100,42 @@ export default function Navbar() {
       >
         <a
           href="#top"
-          className="text-white text-2xl sm:text-3xl font-black font-mono hover:text-neo-yellow transition-colors"
+          aria-current={activeSection === "top" ? "location" : undefined}
+          className={`text-2xl sm:text-3xl font-black font-mono transition-colors ${
+            activeSection === "top"
+              ? "text-neo-yellow underline decoration-2 underline-offset-4"
+              : "text-white hover:text-neo-yellow"
+          }`}
           onClick={close}
         >
           /HOME
         </a>
-        {NAV_LINKS.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className="text-white text-2xl sm:text-3xl font-black font-mono hover:text-neo-yellow transition-colors"
-            onClick={close}
-          >
-            {link.label}
-          </a>
-        ))}
+        {NAV_LINKS.map((link) => {
+          const isActive = activeSection === link.id;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={isActive ? "location" : undefined}
+              className={`text-2xl sm:text-3xl font-black font-mono transition-colors ${
+                isActive
+                  ? "text-neo-yellow underline decoration-2 underline-offset-4"
+                  : "text-white hover:text-neo-yellow"
+              }`}
+              onClick={close}
+            >
+              {link.label}
+            </a>
+          );
+        })}
         <a
           href="#contact"
-          className="bg-neo-yellow text-[#111] border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono hover:bg-neo-pink transition-colors"
+          aria-current={activeSection === "contact" ? "location" : undefined}
+          className={`text-[#111] border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono transition-colors ${
+            activeSection === "contact"
+              ? "bg-neo-pink"
+              : "bg-neo-yellow hover:bg-neo-pink"
+          }`}
           onClick={close}
         >
           CONTACT ME
@@ -88,15 +163,23 @@ export default function Navbar() {
           </a>
 
           <div className="hidden lg:flex items-center gap-2 lg:gap-3 bg-white border-2 border-[#111] p-1.5 shadow-[5px_5px_0_#111]">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3 py-1 font-mono font-bold text-xs lg:text-sm hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`px-3 py-1 font-mono font-bold text-xs lg:text-sm transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover ${
+                    isActive
+                      ? "bg-[#111] text-white"
+                      : "hover:bg-[#111] hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => window.PortfolioSearch?.open?.()}
@@ -117,7 +200,12 @@ export default function Navbar() {
             </button>
             <a
               href="#contact"
-              className="px-3 py-1 font-mono font-bold text-xs lg:text-sm bg-neo-yellow border-2 border-[#111] hover:bg-neo-pink transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
+              aria-current={activeSection === "contact" ? "location" : undefined}
+              className={`px-3 py-1 font-mono font-bold text-xs lg:text-sm border-2 border-[#111] transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover ${
+                activeSection === "contact"
+                  ? "bg-neo-pink text-[#111]"
+                  : "bg-neo-yellow hover:bg-neo-pink"
+              }`}
             >
               CONTACT
             </a>
