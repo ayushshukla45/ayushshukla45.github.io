@@ -1,4 +1,5 @@
 import { ACHIEVEMENTS, EXPERIENCES } from "../data/portfolio";
+import SectionEyebrow from "./ui/SectionEyebrow";
 
 export default function ExperienceSection() {
   return (
@@ -7,9 +8,9 @@ export default function ExperienceSection() {
       className="py-16 md:py-24 px-4 max-w-7xl mx-auto"
     >
       <div className="text-center mb-12 md:mb-16">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-red mb-2">
+        <SectionEyebrow className="text-neo-red">
           {"/// INTERNSHIPS & LEADERSHIP"}
-        </p>
+        </SectionEyebrow>
         <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter">
           Experience<span className="text-neo-red">_Log</span>
         </h2>

@@ -1,4 +1,5 @@
 import { PROFILE } from "../data/portfolio";
+import NeoActionLink from "./ui/NeoActionLink";
 
 export default function HeroSection() {
   return (
@@ -54,26 +55,29 @@ export default function HeroSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <a
+              <NeoActionLink
+                variant="dark"
                 href="#projects"
-                className="bg-[#111] text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-green hover:text-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase"
               >
                 View Projects
-              </a>
-              <a
+              </NeoActionLink>
+              <NeoActionLink
+                variant="light"
                 href={PROFILE.resumePath}
                 download="Ayush_Shukla_Resume.pdf"
-                className="bg-white text-[#111] border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-neo-yellow hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover inline-flex items-center gap-2"
+                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase inline-flex items-center gap-2"
               >
                 <i className="ri-download-line" aria-hidden="true" />
                 Download Resume
-              </a>
-              <a
+              </NeoActionLink>
+              <NeoActionLink
+                variant="blue"
                 href="#contact"
-                className="bg-neo-blue text-white border-2 border-[#111] px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase shadow-[5px_5px_0_#111] hover:bg-[#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover"
+                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase"
               >
                 Contact Me
-              </a>
+              </NeoActionLink>
             </div>
           </div>
         </div>

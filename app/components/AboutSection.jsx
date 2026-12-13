@@ -1,4 +1,6 @@
 import { PROFILE } from "../data/portfolio";
+import NeoActionLink from "./ui/NeoActionLink";
+import SectionEyebrow from "./ui/SectionEyebrow";
 
 function renderHighlightedLine(line, highlightWord) {
   const idx = line.indexOf(highlightWord);
@@ -18,11 +20,11 @@ function renderHighlightedLine(line, highlightWord) {
 
 const ABOUT_PROFILES = PROFILE.socials.filter((item) => item.name !== "Email");
 
-const PROFILE_BUTTON_STYLES = {
-  GitHub: "bg-black text-white hover:bg-[#1f1f1f]",
-  LinkedIn: "bg-[#2563EB] text-white hover:bg-[#1D4ED8]",
-  LeetCode: "bg-[#FFF04B] text-black hover:bg-[#facc15]",
-  CodeChef: "bg-[#4ADE80] text-black hover:bg-[#22c55e]",
+const PROFILE_BUTTON_VARIANTS = {
+  GitHub: "black",
+  LinkedIn: "linkedIn",
+  LeetCode: "yellow",
+  CodeChef: "green",
 };
 
 export default function AboutSection() {
@@ -53,9 +55,9 @@ export default function AboutSection() {
         <div className="max-w-[1400px] mx-auto border-2 border-[#111] bg-white shadow-[5px_5px_0_#111] p-6 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
           {/* Left column: WHO AM I ? heading and colorized profile links */}
           <div className="md:col-span-4 flex flex-col items-start">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
+            <SectionEyebrow className="text-neo-purple">
               {"/// ABOUT_ME"}
-            </p>
+            </SectionEyebrow>
             <h2
               id="about-heading"
               className="text-4xl sm:text-5xl font-black uppercase tracking-tight leading-none mb-5"
@@ -65,16 +67,17 @@ export default function AboutSection() {
 
             <div className="flex flex-wrap gap-2.5">
               {ABOUT_PROFILES.map((social) => (
-                <a
+                <NeoActionLink
                   key={social.name}
+                  variant={PROFILE_BUTTON_VARIANTS[social.name] ?? "light"}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ayush Shukla on ${social.name}`}
-                  className={`${PROFILE_BUTTON_STYLES[social.name] ?? "bg-white text-black"} border-2 border-[#111] px-3.5 py-1.5 font-mono text-xs font-bold shadow-[5px_5px_0_#111] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 transition-all cursor-hover`}
+                  className="px-3.5 py-1.5 font-mono text-xs font-bold"
                 >
                   {social.name}
-                </a>
+                </NeoActionLink>
               ))}
             </div>
           </div>

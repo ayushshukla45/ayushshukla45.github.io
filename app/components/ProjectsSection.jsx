@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ADDITIONAL_PROJECTS, FEATURED_PROJECTS } from "../data/portfolio";
+import SectionEyebrow from "./ui/SectionEyebrow";
 
 function ProjectCard({ project, featured = false }) {
   return (
@@ -83,9 +84,9 @@ export default function ProjectsSection() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 md:mb-14 gap-4">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-black mb-2">
+            <SectionEyebrow className="text-black">
               {"/// SELECTED_ENGINEERING_WORK"}
-            </p>
+            </SectionEyebrow>
             <h2
               className="font-black uppercase tracking-tighter text-white drop-shadow-[4px_4px_0_rgba(0,0,0,1)] leading-[0.9]"
               style={{
@@ -144,9 +145,8 @@ export default function ProjectsSection() {
           </div>
 
           <div
-            className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 ${
-              showMore ? "" : "hidden"
-            }`}
+            className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 ${showMore ? "" : "hidden"
+              }`}
           >
             {ADDITIONAL_PROJECTS.map((project) => (
               <div key={project.id} className="extra-project-card">
