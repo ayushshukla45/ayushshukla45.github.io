@@ -251,8 +251,8 @@ export const ACHIEVEMENTS = [
     year: "2025",
     detail:
       "Designed and pitched a rapid prototype under timed hackathon constraints.",
-    accent: "border-white",
-    tagBg: "bg-white text-black",
+    accent: "border-neo-red",
+    tagBg: "bg-neo-red text-black",
   },
   {
     title: "UIMO & NSTSE National Olympiads",
