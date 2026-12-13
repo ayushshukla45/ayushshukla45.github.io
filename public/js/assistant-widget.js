@@ -478,10 +478,10 @@
     },
     {
       id: "achievements",
-      test: (q) => /\b(achieve|award|cert|flipkart|grid|mongodb|gssoc|open source)\b/.test(q),
+      test: (q) => /\b(achieve|award|cert|flipkart|grid|mongodb|gssoc|open source|product matters|guwahati)\b/.test(q),
       run: () =>
         addBotMessage(
-          "Verified highlights include CCC Digital India Certificate of Merit (Top 18 of 95 interns), Flipkart GRiD 8.0 Data Science Track (National Semi-Finalist), MongoDB Certified Developer Associate, Google Gemini Student Ambassador Program, GSSoC 2025, and Open Source Connect India 2025.",
+          "Verified highlights include CCC Digital India Certificate of Merit (Top 18 of 95 interns), Flipkart GRiD 8.0 Data Science Track (National Semi-Finalist), MongoDB Certified Developer Associate, Product Matters 5.0 (E-Cell, IIT Guwahati), Google Gemini Student Ambassador Program, GSSoC 2025, and OSCI 2025.",
           [{ label: "View Achievements", action: () => scrollToSection("achievements") }]
         ),
     },

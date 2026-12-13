@@ -228,13 +228,22 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-blue text-white",
   },
   {
+    title: "Product Matters 5.0 — E-Cell, IIT Guwahati",
+    level: "Certificate of Completion",
+    year: "May 2025",
+    detail:
+      "Completed the 4-week product management bootcamp conducted by E-Cell, IIT Guwahati with Product Space (Credential ID: cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0).",
+    accent: "border-neo-pink",
+    tagBg: "bg-neo-pink text-black",
+  },
+  {
     title: "GirlScript Summer of Code (GSSoC)",
     level: "Open Source Contributor",
     year: "2025",
     detail:
       "Contributed code fixes, UI refinements, and collaborative pull requests across community repositories.",
-    accent: "border-neo-pink",
-    tagBg: "bg-neo-pink text-black",
+    accent: "border-neo-orange",
+    tagBg: "bg-neo-orange text-black",
   },
   {
     title: "Open Source Connect India (OSCI)",
@@ -242,8 +251,8 @@ export const ACHIEVEMENTS = [
     year: "2025",
     detail:
       "Participated in open-source feature development, issue triage, and Git/GitHub peer workflows.",
-    accent: "border-neo-orange",
-    tagBg: "bg-neo-orange text-black",
+    accent: "border-neo-purple",
+    tagBg: "bg-neo-purple text-white",
   },
   {
     title: "HACKX — Microsoft Student Community",
