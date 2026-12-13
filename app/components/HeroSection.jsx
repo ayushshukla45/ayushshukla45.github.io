@@ -81,6 +81,14 @@ export default function HeroSection() {
         {/* Right column: portrait card — sits after title below 1024px, stretches badge-top to buttons-bottom on desktop */}
         <div className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 w-full max-w-[420px] lg:max-w-none mx-auto lg:mx-0 flex flex-col relative z-10">
           <div className="relative isolate flex-1 flex flex-col">
+            {/* Background CODE word behind card: "CO" left of card, "DE" top half above top card edge */}
+            <span
+              aria-hidden="true"
+              className="hidden lg:block font-display font-black uppercase text-[160px] leading-none tracking-tighter text-[#EFEBE0] select-none pointer-events-none absolute -top-[74px] -left-[186px] z-0"
+            >
+              CODE
+            </span>
+
             {/* Pink circle: behind card, 68px desktop / 48px mobile, proportional corner accent */}
             <div
               aria-hidden="true"
