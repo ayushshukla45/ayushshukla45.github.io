@@ -205,7 +205,8 @@ export const ACHIEVEMENTS = [
     level: "Certificate of Merit · Top 18 / 95",
     year: "Jul 2026",
     detail:
-      "Recognized among the top 18 of 95 interns with a Certificate of Merit and individual performance reward (Ref: INT-05260726-367).",
+      "Recognized among the top 18 of 95 interns with a Certificate of Merit and individual performance reward.",
+    credential: "Ref: INT-05260726-367",
     accent: "border-neo-purple",
     tagBg: "bg-neo-purple text-white",
   },
@@ -228,11 +229,12 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-blue text-white",
   },
   {
-    title: "Product Matters 5.0 — E-Cell, IIT Guwahati",
-    level: "Certificate of Completion",
+    title: "Product Matters 5.0 Bootcamp",
+    level: "IIT Guwahati · E-Cell",
     year: "May 2025",
     detail:
-      "Completed the 4-week product management bootcamp conducted by E-Cell, IIT Guwahati with Product Space (Credential ID: cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0).",
+      "Completed the 4-week product management bootcamp with Product Space, focused on problem-solving and product strategy.",
+    credential: "Credential ID: cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0",
     accent: "border-neo-pink",
     tagBg: "bg-neo-pink text-black",
   },
@@ -256,12 +258,12 @@ export const ACHIEVEMENTS = [
   },
   {
     title: "HACKX — Microsoft Student Community",
-    level: "Hackathon Participant",
+    level: "Hackathon",
     year: "2025",
     detail:
       "Designed and pitched a rapid prototype under timed hackathon constraints.",
-    accent: "border-neo-red",
-    tagBg: "bg-neo-red text-black",
+    accent: "border-[#A5F3FC]",
+    tagBg: "bg-[#A5F3FC] text-black",
   },
   {
     title: "UIMO & NSTSE National Olympiads",

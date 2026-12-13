@@ -108,6 +108,11 @@ export default function ExperienceSection() {
                   {item.detail}
                 </p>
               </div>
+              {item.credential && (
+                <p className="mt-4 pt-2.5 border-t border-dashed border-gray-300 font-mono text-[10px] sm:text-[11px] font-bold text-gray-500 break-all">
+                  {item.credential}
+                </p>
+              )}
             </article>
           ))}
         </div>
