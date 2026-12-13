@@ -50,43 +50,49 @@ export default function Home() {
     }
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Custom cursor (desktop with fine pointer only)
-    const isFinePointer = window.matchMedia(
-      "(min-width: 1024px) and (pointer: fine)"
-    ).matches;
+    // Custom cursor (desktop with fine pointer and motion enabled only)
+    const isFinePointer =
+      !prefersReducedMotion &&
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
     const cursor = document.getElementById("cursor");
-    const hoverEls = isFinePointer
-      ? document.querySelectorAll(".cursor-hover,a,button,input,textarea")
-      : [];
+    const interactiveSelector = ".cursor-hover,a,button,input,textarea";
 
     function onMouseMove(e) {
       if (!cursor) return;
       cursor.style.left = `${e.clientX}px`;
       cursor.style.top = `${e.clientY}px`;
     }
-    function onEnter() {
+    function setCursorExpanded(expanded) {
       if (!cursor) return;
-      cursor.style.width = "48px";
-      cursor.style.height = "48px";
-      cursor.style.backgroundColor = "#FBFF48";
-      cursor.style.mixBlendMode = "normal";
-      cursor.style.border = "2px solid black";
+      if (expanded) {
+        cursor.style.width = "48px";
+        cursor.style.height = "48px";
+        cursor.style.backgroundColor = "#FBFF48";
+        cursor.style.mixBlendMode = "normal";
+        cursor.style.border = "2px solid black";
+      } else {
+        cursor.style.width = "20px";
+        cursor.style.height = "20px";
+        cursor.style.backgroundColor = "#fff";
+        cursor.style.mixBlendMode = "difference";
+        cursor.style.border = "none";
+      }
     }
-    function onLeave() {
-      if (!cursor) return;
-      cursor.style.width = "20px";
-      cursor.style.height = "20px";
-      cursor.style.backgroundColor = "#fff";
-      cursor.style.mixBlendMode = "difference";
-      cursor.style.border = "none";
+    function onPointerOver(e) {
+      const target = e.target?.closest?.(interactiveSelector);
+      if (target) setCursorExpanded(true);
+    }
+    function onPointerOut(e) {
+      const fromTarget = e.target?.closest?.(interactiveSelector);
+      if (!fromTarget) return;
+      const toTarget = e.relatedTarget?.closest?.(interactiveSelector);
+      if (!toTarget) setCursorExpanded(false);
     }
 
     if (isFinePointer && cursor) {
       document.addEventListener("mousemove", onMouseMove, { passive: true });
-      hoverEls.forEach((el) => {
-        el.addEventListener("mouseenter", onEnter);
-        el.addEventListener("mouseleave", onLeave);
-      });
+      document.addEventListener("pointerover", onPointerOver, { passive: true });
+      document.addEventListener("pointerout", onPointerOut, { passive: true });
     }
 
     return () => {
@@ -94,10 +100,8 @@ export default function Home() {
       window.removeEventListener("scroll", onScroll);
       if (isFinePointer && cursor) {
         document.removeEventListener("mousemove", onMouseMove);
-        hoverEls.forEach((el) => {
-          el.removeEventListener("mouseenter", onEnter);
-          el.removeEventListener("mouseleave", onLeave);
-        });
+        document.removeEventListener("pointerover", onPointerOver);
+        document.removeEventListener("pointerout", onPointerOut);
       }
     };
   }, []);
