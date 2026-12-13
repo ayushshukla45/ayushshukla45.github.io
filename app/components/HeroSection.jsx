@@ -1,5 +1,5 @@
 import { PROFILE } from "../data/portfolio";
-import NeoActionLink from "./ui/NeoActionLink";
+import HeroActions from "./HeroActions";
 
 export default function HeroSection() {
   return (
@@ -54,31 +54,7 @@ export default function HeroSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <NeoActionLink
-                variant="dark"
-                href="#projects"
-                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase"
-              >
-                View Projects
-              </NeoActionLink>
-              <NeoActionLink
-                variant="light"
-                href={PROFILE.resumePath}
-                download="Ayush_Shukla_Resume.pdf"
-                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase inline-flex items-center gap-2"
-              >
-                <i className="ri-download-line" aria-hidden="true" />
-                Download Resume
-              </NeoActionLink>
-              <NeoActionLink
-                variant="blue"
-                href="#contact"
-                className="px-5 sm:px-6 py-3 text-xs sm:text-sm font-black uppercase"
-              >
-                Contact Me
-              </NeoActionLink>
-            </div>
+            <HeroActions />
           </div>
         </div>
 
