@@ -472,7 +472,7 @@
       test: (q) => /\b(experience|intern|ccc|google|next tech|ambassador|job)\b/.test(q),
       run: () =>
         addBotMessage(
-          "Ayush interned at CCC Digital India Pvt. Ltd. (May–Jul 2026, Experiential AI Product Development Program — React, TypeScript, Recharts & TanStack Query), served as a Google Student Ambassador, and was a Frontend Developer Associate at Next Tech Labs.",
+          "Ayush interned at CCC Digital India Pvt. Ltd. (May–Jul 2026, Experiential AI Product Development Program — React, TypeScript, Recharts & TanStack Query, recognized in the top 18 of 95 interns with a Certificate of Merit), served as a Google Student Ambassador, and was a Frontend Developer Associate at Next Tech Labs.",
           [{ label: "View Experience", action: () => scrollToSection("experience") }]
         ),
     },
@@ -481,7 +481,7 @@
       test: (q) => /\b(achieve|award|cert|flipkart|grid|mongodb|gssoc|open source)\b/.test(q),
       run: () =>
         addBotMessage(
-          "Verified highlights include Flipkart GRiD 8.0 Data Science Track (National Semi-Finalist), MongoDB Certified Developer Associate, Google Gemini Student Ambassador Program, GSSoC 2025, and Open Source Connect India 2025.",
+          "Verified highlights include CCC Digital India Certificate of Merit (Top 18 of 95 interns), Flipkart GRiD 8.0 Data Science Track (National Semi-Finalist), MongoDB Certified Developer Associate, Google Gemini Student Ambassador Program, GSSoC 2025, and Open Source Connect India 2025.",
           [{ label: "View Achievements", action: () => scrollToSection("achievements") }]
         ),
     },

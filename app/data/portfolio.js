@@ -151,8 +151,9 @@ export const EXPERIENCES = [
     period: "May 2026 – July 2026",
     location: "Hyderabad, Telangana",
     accent: "bg-neo-yellow",
-    badge: "CERTIFICATE INT-05260726-367 · 2026",
+    badge: "CERTIFICATE INT-05260726-367 · TOP 18 / 95 MERIT · 2026",
     highlights: [
+      "Earned a Certificate of Merit recognizing placement among the top 18 of 95 interns, along with an individual performance reward.",
       "Built Student and Instructor authentication workflows and guarded routes for the Student Readiness Score Engine using React, TypeScript, TanStack Router, and Better Auth Client.",
       "Implemented interactive analytics visualizations (grade distribution donut, topic performance bar chart, and score trend line charts) with Recharts, Tailwind CSS, and shadcn/ui.",
       "Wired TanStack Query hooks to 7 documented REST endpoints (/api/users/profile, assessment, and auth routes) with mock-first API contracts, plus OTP sign-in and chatbot interface routes.",
@@ -200,6 +201,15 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-yellow text-black",
   },
   {
+    title: "CCC Digital India — Experiential AI Internship",
+    level: "Certificate of Merit · Top 18 / 95",
+    year: "Jul 2026",
+    detail:
+      "Recognized among the top 18 of 95 interns with a Certificate of Merit and individual performance reward (Ref: INT-05260726-367).",
+    accent: "border-neo-purple",
+    tagBg: "bg-neo-purple text-white",
+  },
+  {
     title: "Google Gemini — Student Ambassador Program",
     level: "Certificate of Participation",
     year: "Dec 2025",
@@ -232,8 +242,8 @@ export const ACHIEVEMENTS = [
     year: "2025",
     detail:
       "Participated in open-source feature development, issue triage, and Git/GitHub peer workflows.",
-    accent: "border-neo-purple",
-    tagBg: "bg-neo-purple text-white",
+    accent: "border-neo-orange",
+    tagBg: "bg-neo-orange text-black",
   },
   {
     title: "HACKX — Microsoft Student Community",
@@ -241,8 +251,8 @@ export const ACHIEVEMENTS = [
     year: "2025",
     detail:
       "Designed and pitched a rapid prototype under timed hackathon constraints.",
-    accent: "border-neo-orange",
-    tagBg: "bg-neo-orange text-black",
+    accent: "border-white",
+    tagBg: "bg-white text-black",
   },
   {
     title: "UIMO & NSTSE National Olympiads",
@@ -250,8 +260,8 @@ export const ACHIEVEMENTS = [
     year: "2021",
     detail:
       "Ranked among top national performers in mathematics and science olympiad examinations.",
-    accent: "border-white",
-    tagBg: "bg-white text-black",
+    accent: "border-neo-yellow",
+    tagBg: "bg-neo-yellow text-black",
   },
 ];
 
