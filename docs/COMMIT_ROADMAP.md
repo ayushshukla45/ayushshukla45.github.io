@@ -48,12 +48,12 @@
 
 ---
 
-### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Target: ~8–10 commits)*
-- Enrich `EXPERIENCES` schema & `ExperienceSection` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from community participation (`certificate.pdf`) and resume-reported roles.
-- Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints).
-- Add clear academic coursework & semester context (`SRM University AP`, B.Tech CSE `2024–2028`, verified `CGPA 8.79`) without cluttering `AboutSection`.
-- Improve `SkillsSection` interactive domain filtering (filter pills cleanly highlighting active category or stack focus) and clear disclaimer badge on *GenAI & Agentic AI* learning topics.
-- Audit mobile timeline alignment (`border-l-4` dot alignment across `320px`, `375px`, `768px`).
+### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Completed — `6` commits `#72`–`#77`)*
+- [x] Enrich `EXPERIENCES` schema & `ExperienceSection` / `ExperienceCard` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from participation certificates and resume-reported campus roles (`7f49c9e`, `e7bfb89`).
+- [x] Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints) (`7f49c9e`, `e7bfb89`).
+- [x] Add clear academic coursework & semester context (`SRM University AP`, B.Tech CSE `2024–2028`, verified `CGPA 8.79`) below `WHO AM I ?` in `AboutSection` (`d8c24b7`).
+- [x] Improve `SkillsSection` interactive domain filtering (`All Domains`, `Web & Backend`, `Languages & Core CS`, `ML & GenAI Study`) and explicit `STUDY ONLY` disclaimer badge on *GenAI & Agentic AI* (`de3014f`).
+- [x] Audit and fix mobile timeline alignment (`border-l-4` dot alignment centered at `0px` offset across `320px`, `375px`, `768px`, and `1440px`) (`c011b59`).
 
 ---
 
