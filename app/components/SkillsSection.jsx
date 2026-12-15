@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { SKILL_CATEGORIES } from "../data/portfolio";
 import SectionEyebrow from "./ui/SectionEyebrow";
 
@@ -25,6 +25,7 @@ const DOMAIN_FILTERS = [
 
 export default function SkillsSection() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const filterBtnRefs = useRef([]);
 
   const activeConfig =
     DOMAIN_FILTERS.find((item) => item.id === activeFilter) || DOMAIN_FILTERS[0];
@@ -33,6 +34,20 @@ export default function SkillsSection() {
         activeConfig.categories.includes(cat.id)
       ).length
     : SKILL_CATEGORIES.length;
+
+  function handleFilterKeyDown(e, index) {
+    let nextIndex = null;
+    if (e.key === "ArrowRight") nextIndex = (index + 1) % DOMAIN_FILTERS.length;
+    else if (e.key === "ArrowLeft")
+      nextIndex = (index - 1 + DOMAIN_FILTERS.length) % DOMAIN_FILTERS.length;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = DOMAIN_FILTERS.length - 1;
+
+    if (nextIndex !== null) {
+      e.preventDefault();
+      filterBtnRefs.current[nextIndex]?.focus();
+    }
+  }
 
   return (
     <section
@@ -75,14 +90,18 @@ export default function SkillsSection() {
             aria-label="Filter skills by engineering domain"
             className="flex flex-wrap gap-2.5"
           >
-            {DOMAIN_FILTERS.map((filter) => {
+            {DOMAIN_FILTERS.map((filter, index) => {
               const isSelected = activeFilter === filter.id;
               return (
                 <button
                   key={filter.id}
+                  ref={(el) => {
+                    filterBtnRefs.current[index] = el;
+                  }}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(filter.id)}
+                  onKeyDown={(e) => handleFilterKeyDown(e, index)}
                   className={`font-mono text-xs font-bold uppercase px-3.5 py-2 border-2 transition-all cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 ${
                     isSelected
                       ? "bg-neo-green text-black border-white shadow-[3px_3px_0_0_#FFF]"
@@ -93,6 +112,18 @@ export default function SkillsSection() {
                 </button>
               );
             })}
+            {activeFilter !== "all" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveFilter("all");
+                  filterBtnRefs.current[0]?.focus();
+                }}
+                className="font-mono text-xs font-bold uppercase px-3 py-2 border-2 border-neo-yellow text-neo-yellow bg-black hover:bg-neo-yellow hover:text-black transition-colors cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+              >
+                Reset
+              </button>
+            )}
           </div>
           <p
             aria-live="polite"
@@ -149,6 +180,10 @@ export default function SkillsSection() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-auto pt-4 font-mono text-[11px] text-gray-400 uppercase tracking-wider">
+                  {category.items.length}{" "}
+                  {category.id === "genai-learning" ? "study topics" : "items"}
+                </p>
               </article>
             );
           })}
