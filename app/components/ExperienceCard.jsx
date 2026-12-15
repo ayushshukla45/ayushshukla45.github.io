@@ -8,7 +8,7 @@ export default function ExperienceCard({ exp }) {
   const panelId = `experience-breakdown-${exp.id}`;
 
   return (
-    <article className="reveal relative pl-6 sm:pl-10 md:pl-14 timeline-entry">
+    <article className="reveal relative pl-7 sm:pl-10 md:pl-14 timeline-entry">
       <div
         aria-hidden="true"
         className={`timeline-dot absolute -left-[14px] top-6 w-6 h-6 ${exp.accent} border-4 border-black`}
