@@ -58,6 +58,15 @@ export const PROFILE = {
     "Full-stack development with React, TypeScript & MERN.",
     "Competitive programming and problem-solving.",
   ],
+  academicFocus:
+    "Focused on strong CS fundamentals alongside practical full-stack and applied ML engineering.",
+  coreCoursework: [
+    "Data Structures & Algorithms",
+    "Object-Oriented Programming",
+    "Database Management Systems",
+    "Applied Machine Learning",
+    "Web Application Engineering",
+  ],
 };
 
 export const SKILL_CATEGORIES = [
