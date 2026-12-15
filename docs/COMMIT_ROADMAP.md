@@ -48,12 +48,12 @@
 
 ---
 
-### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Completed — `6` commits `#72`–`#77`)*
-- [x] Enrich `EXPERIENCES` schema & `ExperienceSection` / `ExperienceCard` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from participation certificates and resume-reported campus roles (`7f49c9e`, `e7bfb89`).
-- [x] Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints) (`7f49c9e`, `e7bfb89`).
+### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Completed — `10` commits `#72`–`#81`)*
+- [x] Enrich `EXPERIENCES` schema & `ExperienceSection` / `ExperienceCard` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from participation certificates and resume-reported campus roles (`7f49c9e`, `e7bfb89`, `7e77c6d`).
+- [x] Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints) with `Escape` collapse (`7f49c9e`, `e7bfb89`, `bd32512`).
 - [x] Add clear academic coursework & semester context (`SRM University AP`, B.Tech CSE `2024–2028`, verified `CGPA 8.79`) below `WHO AM I ?` in `AboutSection` (`d8c24b7`).
-- [x] Improve `SkillsSection` interactive domain filtering (`All Domains`, `Web & Backend`, `Languages & Core CS`, `ML & GenAI Study`) and explicit `STUDY ONLY` disclaimer badge on *GenAI & Agentic AI* (`de3014f`).
-- [x] Audit and fix mobile timeline alignment (`border-l-4` dot alignment centered at `0px` offset across `320px`, `375px`, `768px`, and `1440px`) (`c011b59`).
+- [x] Improve `SkillsSection` interactive domain filtering (`All Domains`, `Web & Backend`, `Languages & Core CS`, `ML & GenAI Study`), `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard focus, `Reset` control, item counts, and explicit `STUDY ONLY` disclaimer badge on *GenAI & Agentic AI* (`de3014f`, `46f9b92`).
+- [x] Audit and fix mobile timeline alignment (`border-l-4` dot alignment centered at `0px` offset across `320px`, `375px`, `768px`, `1440px`) + section `scroll-margin-top` offsets + automated `scripts/verify_day3.mjs` smoke script (`c011b59`, `bd32512`).
 
 ---
 
