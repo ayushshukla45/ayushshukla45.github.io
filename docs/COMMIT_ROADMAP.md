@@ -48,18 +48,19 @@
 
 ---
 
-### DAY 3 — Non-Visual Engineering, Accessibility & Verification Restart on `deployment` *(Completed — `7` commits)*
+### DAY 3 — Non-Visual Engineering, Accessibility & Verification Restart on `deployment` *(Completed — `8` commits)*
 - [x] Fix mobile timeline dot centering across `320px–1440px` without visual layout regressions (`695a14b`).
 - [x] Add `scroll-margin-top: 5.5rem` clearance on below-fold anchors while preserving `#top` `scroll-mt-20` (`6a6990e`).
 - [x] Add deterministic unique `id` fields across `EXPERIENCES` & `ACHIEVEMENTS` for stable React keys (`b70737e`).
 - [x] Strengthen non-visual semantic HTML / ARIA landmark & `aria-labelledby` associations across `AboutSection`, `SkillsSection`, and `ExperienceSection` (`a9c7a27`).
 - [x] Add automated portfolio data integrity & Design Freeze invariant script `scripts/verify_portfolio_data.mjs` (`77dc855`).
 - [x] Add multi-viewport headless Chrome CDP regression check `scripts/verify_day3.mjs` covering `320px–1440px` and `prefers-reduced-motion` (`1952d3d`).
+- [x] Complete Day 3 closure diff audit, `axe-core` WCAG 2.1 audit (`40` passes, `0` structural/ARIA violations; `2` pre-existing baseline contrast notes deferred under Design Freeze), and branch parity verification (`1e89a51` + closure docs).
 - *(Previous UI additions `#72`, `#73`, `#74`, `#75`, `#78`, `#79` remain excluded per strict Design Freeze.)*
 
 ---
 
-### DAY 4 — Project Showcases: Rentie, FinDash, Academic Predictor & Verified Extras *(Target: ~9–11 commits)*
+### DAY 4 — Project Engineering, Data Schemas, Accessibility & Tests on `deployment` *(Strict Design Freeze — Non-Visual Only Unless Approved)*
 - Add category/stack filtering tabs (`All`, `Full-Stack`, `Machine Learning`, `Systems`) inside `ProjectsSection`.
 - Upgrade `ProjectCard` into a structured showcase with explicit team-role vs. solo-author attribution pills and repo status notes.
 - Create expandable project architecture modals/drawers (problem, core workflows, stack choices, repository structure) backed by verified repo facts.
