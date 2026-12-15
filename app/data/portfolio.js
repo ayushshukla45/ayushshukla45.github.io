@@ -160,6 +160,7 @@ export const EXPERIENCES = [
     location: "Hyderabad, Telangana",
     accent: "bg-neo-yellow",
     badge: "REF: INT-05260726-367 · TOP 18 / 95 MERIT · 2026",
+    credentialCode: "INT-05260726-367",
     credentialTier: "VERIFIED INTERNSHIP CERT",
     tierStyle: "bg-neo-yellow text-black",
     highlights: [

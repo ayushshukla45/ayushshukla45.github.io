@@ -4,8 +4,20 @@ import { useState } from "react";
 
 export default function ExperienceCard({ exp }) {
   const [expanded, setExpanded] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
   const breakdown = exp.technicalBreakdown;
   const panelId = `experience-breakdown-${exp.id}`;
+
+  async function handleCopyCredential() {
+    if (!exp.credentialCode) return;
+    try {
+      await navigator.clipboard.writeText(exp.credentialCode);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2500);
+    } catch {
+      setCopiedCode(false);
+    }
+  }
 
   return (
     <article className="reveal relative pl-7 sm:pl-10 md:pl-14 timeline-entry">
@@ -27,6 +39,27 @@ export default function ExperienceCard({ exp }) {
               <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold bg-neo-white text-[#111] border border-black px-2 py-0.5">
                 {exp.badge}
               </span>
+              {exp.credentialCode && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleCopyCredential}
+                    aria-label={`Copy certificate reference ${exp.credentialCode}`}
+                    className="inline-flex items-center gap-1 font-mono text-[10px] sm:text-[11px] font-bold bg-white text-[#111] hover:bg-neo-green border border-black px-2 py-0.5 uppercase transition-colors cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2"
+                  >
+                    <i
+                      className={copiedCode ? "ri-check-line" : "ri-file-copy-line"}
+                      aria-hidden="true"
+                    />
+                    <span>{copiedCode ? "Copied Ref" : "Copy Ref"}</span>
+                  </button>
+                  <span className="sr-only" aria-live="polite">
+                    {copiedCode
+                      ? `Certificate reference ${exp.credentialCode} copied to clipboard.`
+                      : ""}
+                  </span>
+                </>
+              )}
             </div>
 
             <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight">
