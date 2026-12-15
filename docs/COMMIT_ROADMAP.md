@@ -48,12 +48,14 @@
 
 ---
 
-### DAY 3 — Education, CCC Internship Experience & Technical Skills *(Target: ~8–10 commits)*
-- Enrich `EXPERIENCES` schema & `ExperienceSection` to cleanly distinguish formal internship certificates (`INT-05260726-367`) from community participation (`certificate.pdf`) and resume-reported roles.
-- Add expandable technical artifact/stack breakdowns for CCC *Student Readiness Score Engine* (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `shadcn/ui`, `Better Auth Client`, 7 API endpoints).
-- Add clear academic coursework & semester context (`SRM University AP`, B.Tech CSE `2024–2028`, verified `CGPA 8.79`) without cluttering `AboutSection`.
-- Improve `SkillsSection` interactive domain filtering (filter pills cleanly highlighting active category or stack focus) and clear disclaimer badge on *GenAI & Agentic AI* learning topics.
-- Audit mobile timeline alignment (`border-l-4` dot alignment across `320px`, `375px`, `768px`).
+### DAY 3 — Non-Visual Engineering, Accessibility & Verification Restart on `deployment` *(Completed — `7` commits)*
+- [x] Fix mobile timeline dot centering across `320px–1440px` without visual layout regressions (`695a14b`).
+- [x] Add `scroll-margin-top: 5.5rem` clearance on below-fold anchors while preserving `#top` `scroll-mt-20` (`6a6990e`).
+- [x] Add deterministic unique `id` fields across `EXPERIENCES` & `ACHIEVEMENTS` for stable React keys (`b70737e`).
+- [x] Strengthen non-visual semantic HTML / ARIA landmark & `aria-labelledby` associations across `AboutSection`, `SkillsSection`, and `ExperienceSection` (`a9c7a27`).
+- [x] Add automated portfolio data integrity & Design Freeze invariant script `scripts/verify_portfolio_data.mjs` (`77dc855`).
+- [x] Add multi-viewport headless Chrome CDP regression check `scripts/verify_day3.mjs` covering `320px–1440px` and `prefers-reduced-motion` (`1952d3d`).
+- *(Previous UI additions `#72`, `#73`, `#74`, `#75`, `#78`, `#79` remain excluded per strict Design Freeze.)*
 
 ---
 

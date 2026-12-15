@@ -2,9 +2,9 @@
 
 **Owner:** Ayush Shukla (`ayushshukla45`)  
 **Repository:** `https://github.com/ayushshukla45/ayushshukla45.github.io`  
-**Target Site:** `https://ayushshukla45.github.io`  
-**Branch:** `main`  
-**Last Updated:** 2026-12-12
+**Target Site:** `https://ayushshukla45-github-io.vercel.app` (`main` production, frozen at `a9430c5` snapshot) / `https://ayushshukla45-github-io-git-deployment-ayush-02df.vercel.app` (`deployment` preview)  
+**Active Development Branch:** `deployment` (`main` untouched at `df5468c`)  
+**Last Updated:** 2026-12-15
 
 ---
 
@@ -15,10 +15,13 @@
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
 | **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `44` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark; `#50`–`#51` Final 4 Hero fixes; `#52`–`#53` Pink circle behind card via `isolation: isolate` & full-shoulder portrait; `#54`–`#55` Proportional `68px` pink corner circle & borderless `1:1` portrait crop; `#56`–`#57` Timed/hover onboarding hint popups & behind-card `CODE` word; `#58`–`#59` Cropped `963×963` borderless portrait asset & full-card `object-cover object-top`) |
-| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` Day 2 docs & verification closure) |
-| **Total Verified Commits on `origin/main`** | `66` |
-| **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Stage Completed** | **DAY 2 — Hero, Navigation, Personal Branding & Accessibility** (`2026-12-13`) |
+| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` `05fb378` Day 2 docs & verification closure) |
+| **Post-Day-2 Independent Website Changes (`2026-12-13`–`14`, excluded from ~100 target)** | `5` (`#67` `a957b07` CCC Top 18/95 Certificate of Merit; `#68` `2b733d4` Neo-Red HACKX badge contrast fix; `#69` `c5c8dd8` Product Matters 5.0 IIT Guwahati certification 3×3 grid; `#70` `59e9369` Sky-cyan HACKX tint, IIT Guwahati pill & dashed credential footer; `#71` `a9430c5` Remove external CodeChef badge certificate link) |
+| **Day 3 Restart Commits on `deployment` (`2026-12-15`, strict Design Freeze)** | `7` (`695a14b` Mobile timeline dot axis alignment; `6a6990e` Below-fold anchor scroll-margin clearance; `b70737e` Deterministic `EXPERIENCES`/`ACHIEVEMENTS` IDs; `a9c7a27` Non-visual ARIA landmark/heading/list semantics; `77dc855` `verify_portfolio_data.mjs` schema/asset/Design-Freeze invariants; `1952d3d` `verify_day3.mjs` multi-viewport CDP regression suite; Day 3 docs & branch isolation closure) |
+| **Core 10-Day Roadmap Progress (`Days 1–3`)** | **`28` / `~100`** (`14` Day 1 + `7` Day 2 + `7` Day 3 on `deployment`) |
+| **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
+| **Total Commits on `deployment`** | `78` (`1` baseline + `28` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 3 Restart — Strictly Non-Visual Engineering, Accessibility & Verification (`deployment`)** (`2026-12-15`) |
 
 ---
 
@@ -224,5 +227,23 @@
 
 ---
 
-## Upcoming — DAY 3 Plan
-**Focus:** Education context, CCC Software Engineering Internship workflow & endpoint breakdown, and technical skills domain filtering (see `docs/COMMIT_ROADMAP.md`).
+## Post-Day-2 Independent Production Updates (`2026-12-13`–`2026-12-14`, Commits `#67`–`#71`)
+- Verified automatic production deployments on Vercel (`https://ayushshukla45-github-io.vercel.app/`, `main` branch) with `NEXT_PUBLIC_WEB3FORMS_KEY` configured as a Vercel `Config` variable (`HAS_KEY=True`).
+- Added **CCC Digital India Certificate of Merit (Top 18 / 95 interns, Ref `INT-05260726-367`)** (`#67` `a957b07`), **Product Matters 5.0 Bootcamp (IIT Guwahati · E-Cell, Credential ID `cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0`)** (`#69` `c5c8dd8`, `#70` `59e9369`), softened HACKX badge styling (`#68` `2b733d4`, `#70` `59e9369`), and removed the external CodeChef Drive certificate link (`#71` `a9430c5`).
+
+---
+
+## Completed — DAY 3 Restart on `deployment` (`2026-12-15`, `7` Commits, Strict Design Freeze)
+**Branch Strategy & Safety:** Production `main` was safely restored via forward snapshot commit `df5468cb80671d971bd08cef9156b93645f16a07` to exact `a9430c5` (excluding earlier unapproved Day 3 UI changes), and `deployment` was branched directly from `a9430c5` (`0` visual/UI/content changes permitted without explicit approval).
+- **`695a14b`:** Removed the `< 400px` `.timeline-dot { left: -12px !important; }` CSS bug in `app/globals.css` and aligned `ExperienceSection.jsx` mobile spacing so dots sit centered (`0px` offset) over the `4px` timeline border across `320px+`.
+- **`6a6990e`:** Added `section[id]:not(#top), #achievements { scroll-margin-top: 5.5rem; }` in `app/globals.css` so anchor and search jumps clear the fixed navbar while keeping Hero `#top` at `scroll-mt-20` (`80px`).
+- **`b70737e`:** Added deterministic unique `id` fields across `EXPERIENCES` and `ACHIEVEMENTS` in `app/data/portfolio.js` and updated `ExperienceSection.jsx` React list keys without changing rendered badges or text.
+- **`a9c7a27`:** Added non-visual semantic ARIA associations (`role="group"` + `aria-label` in `AboutSection.jsx`, `aria-labelledby` + `aria-label` lists in `SkillsSection.jsx`, and `role="region"` + `aria-labelledby` + contribution list labels in `ExperienceSection.jsx`).
+- **`77dc855`:** Added `scripts/verify_portfolio_data.mjs` validating asset paths in `public/`, external link formats, unique IDs, removal of `codechefCertUrl`, and Design Freeze baseline counts (`6` skills, `3` experiences, `9` achievements, `5` projects).
+- **`1952d3d`:** Added `scripts/verify_day3.mjs` testing `out/` across `320×640`, `375×812`, `768×1024`, `1440×900`, and `prefers-reduced-motion: reduce` (`overflowX: false`, `dotOffsets: [0, 0, 0]`, `scrollMarginTop` `80px`/`88px`, `aria-labelledby` resolution, Design Freeze absence assertions for excluded Day 3 UI items, and `0` console errors).
+- **Verification & Preview:** `npm run lint` (`0` errors, pre-existing line 105 font warning in `app/layout.js`), `npm run build` (`4/4` static pages), `node scripts/verify_portfolio_data.mjs`, `node scripts/verify_resume.mjs`, and `node scripts/verify_day3.mjs` all passed cleanly. Vercel Preview deployments trigger automatically on `deployment` (`https://ayushshukla45-github-io-git-deployment-ayush-02df.vercel.app/`).
+
+---
+
+## Upcoming — DAY 4 Plan (`deployment` branch, Design Freeze Applied)
+**Focus:** Engineering-only quality, accessibility, data validation, internal cleanup, and regression testing for Projects & Project Cards on `deployment` without altering approved visual UI or interactions unless explicitly approved (see `docs/COMMIT_ROADMAP.md`).
