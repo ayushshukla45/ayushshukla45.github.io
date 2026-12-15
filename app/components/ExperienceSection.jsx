@@ -20,11 +20,11 @@ export default function ExperienceSection() {
         </h2>
       </div>
 
-      <div className="relative border-l-4 border-black ml-3 sm:ml-6 md:ml-10 space-y-8 md:space-y-10">
+      <div className="relative border-l-4 border-black ml-4 sm:ml-6 md:ml-10 space-y-8 md:space-y-10">
         {EXPERIENCES.map((exp) => (
           <article
             key={exp.organization + exp.period}
-            className="reveal relative pl-6 sm:pl-10 md:pl-14 timeline-entry"
+            className="reveal relative pl-7 sm:pl-10 md:pl-14 timeline-entry"
           >
             <div
               aria-hidden="true"
