@@ -152,13 +152,16 @@ export const SKILL_CATEGORIES = [
 
 export const EXPERIENCES = [
   {
+    id: "ccc-internship",
     role: "Intern — Product Engineering with AI",
     organization: "CCC Digital India Private Limited",
     program: "Experiential AI Product Development Program 2026",
     period: "May 2026 – July 2026",
     location: "Hyderabad, Telangana",
     accent: "bg-neo-yellow",
-    badge: "CERTIFICATE INT-05260726-367 · TOP 18 / 95 MERIT · 2026",
+    badge: "REF: INT-05260726-367 · TOP 18 / 95 MERIT · 2026",
+    credentialTier: "VERIFIED INTERNSHIP CERT",
+    tierStyle: "bg-neo-yellow text-black",
     highlights: [
       "Earned a Certificate of Merit recognizing placement among the top 18 of 95 interns, along with an individual performance reward.",
       "Built Student and Instructor authentication workflows and guarded routes for the Student Readiness Score Engine using React, TypeScript, TanStack Router, and Better Auth Client.",
@@ -166,15 +169,53 @@ export const EXPERIENCES = [
       "Wired TanStack Query hooks to 7 documented REST endpoints (/api/users/profile, assessment, and auth routes) with mock-first API contracts, plus OTP sign-in and chatbot interface routes.",
       "Collaborated in team Git/GitHub sprint workflows across 91 commits and 9 merged pull requests, performing cross-browser and light/dark theme UI testing.",
     ],
+    technicalBreakdown: {
+      projectTitle: "Student Readiness Score Engine",
+      stack: [
+        "React",
+        "TypeScript",
+        "TanStack Router",
+        "TanStack Query",
+        "Recharts",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Better Auth Client",
+      ],
+      metrics: [
+        "Top 18 / 95 Cohort Merit",
+        "7 REST API Endpoints",
+        "91 Commits · 9 Merged PRs",
+      ],
+      modules: [
+        {
+          area: "Auth & Role Routing",
+          detail:
+            "Student and Instructor login workflows, guarded routes with TanStack Router + Better Auth Client, and animated OTP sign-in.",
+        },
+        {
+          area: "Analytics & UI",
+          detail:
+            "Recharts visualizations (grade donut, topic bar, score trend), AI chatbot interface routes, and dual-theme UI audits.",
+        },
+        {
+          area: "API Contracts & Sprints",
+          detail:
+            "TanStack Query hooks across 7 documented REST endpoints (/api/users/profile, assessment, auth) in GitHub PR sprint workflows.",
+        },
+      ],
+    },
   },
   {
+    id: "google-ambassador",
     role: "Google Student Ambassador",
     organization: "Google Gemini Program",
     program: "Campus Developer Outreach",
     period: "Aug 2025 – Feb 2026",
     location: "SRM University, AP",
     accent: "bg-neo-blue",
-    badge: "CERTIFICATE OF PARTICIPATION · DEC 2025",
+    badge: "PARTICIPATION CERTIFICATE · DEC 2025",
+    credentialTier: "COMMUNITY OUTREACH CERT",
+    tierStyle: "bg-neo-blue text-white",
     highlights: [
       "Led AI adoption through developer tool sessions reaching 300+ students on campus.",
       "Organized 5+ technical sessions and hands-on workshops covering Google technologies.",
@@ -182,13 +223,16 @@ export const EXPERIENCES = [
     ],
   },
   {
+    id: "next-tech-labs",
     role: "Frontend Developer Associate",
     organization: "Next Tech Labs",
     program: "Student Research & Product Lab",
     period: "Sep 2024 – Feb 2025",
     location: "SRM University, AP",
     accent: "bg-neo-green",
-    badge: "FRONTEND ENGINEERING",
+    badge: "FRONTEND ENGINEERING · RESUME",
+    credentialTier: "CAMPUS LAB ROLE",
+    tierStyle: "bg-neo-green text-black",
     highlights: [
       "Crafted a responsive coupon distribution web interface for 100+ users, improving usability across desktop and mobile.",
       "Built 10+ reusable React components using HTML, CSS, JavaScript, and React.js.",
