@@ -1,12 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function ExperienceCard({ exp }) {
   const [expanded, setExpanded] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const toggleBtnRef = useRef(null);
   const breakdown = exp.technicalBreakdown;
   const panelId = `experience-breakdown-${exp.id}`;
+
+  function handleBreakdownKeyDown(e) {
+    if (e.key === "Escape" && expanded) {
+      e.stopPropagation();
+      setExpanded(false);
+      toggleBtnRef.current?.focus();
+    }
+  }
 
   async function handleCopyCredential() {
     if (!exp.credentialCode) return;
@@ -92,8 +101,12 @@ export default function ExperienceCard({ exp }) {
         </ul>
 
         {breakdown && (
-          <div className="mt-5 pt-4 border-t-2 border-dashed border-gray-300">
+          <div
+            className="mt-5 pt-4 border-t-2 border-dashed border-gray-300"
+            onKeyDown={handleBreakdownKeyDown}
+          >
             <button
+              ref={toggleBtnRef}
               type="button"
               aria-expanded={expanded}
               aria-controls={panelId}
