@@ -24,6 +24,7 @@ export default function ExperienceSection() {
         {EXPERIENCES.map((exp) => (
           <article
             key={exp.id}
+            aria-labelledby={`exp-heading-${exp.id}`}
             className="reveal relative pl-7 sm:pl-10 md:pl-14 timeline-entry"
           >
             <div
@@ -36,7 +37,10 @@ export default function ExperienceSection() {
                   <span className="inline-block font-mono text-[11px] font-bold bg-neo-yellow text-black border border-black px-2 py-0.5 mb-2">
                     {exp.badge}
                   </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight">
+                  <h3
+                    id={`exp-heading-${exp.id}`}
+                    className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight"
+                  >
                     {exp.role}
                   </h3>
                   <p className="font-mono text-base md:text-lg font-bold text-neo-blue mt-1">
@@ -58,7 +62,10 @@ export default function ExperienceSection() {
                 </div>
               </div>
 
-              <ul className="list-disc pl-5 font-mono text-sm md:text-base text-gray-800 space-y-2 leading-relaxed">
+              <ul
+                aria-label={`${exp.organization} key contributions`}
+                className="list-disc pl-5 font-mono text-sm md:text-base text-gray-800 space-y-2 leading-relaxed"
+              >
                 {exp.highlights.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
@@ -69,13 +76,21 @@ export default function ExperienceSection() {
       </div>
 
       {/* Achievements & Certifications */}
-      <div id="achievements" className="mt-20 md:mt-24 pt-12 border-t-4 border-black">
+      <div
+        id="achievements"
+        role="region"
+        aria-labelledby="achievements-heading"
+        className="mt-20 md:mt-24 pt-12 border-t-4 border-black"
+      >
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 gap-3">
           <div>
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neo-purple mb-2">
               {"/// RECOGNITION & CREDENTIALS"}
             </p>
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight">
+            <h3
+              id="achievements-heading"
+              className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight"
+            >
               Achievements &amp; Certifications
             </h3>
           </div>
@@ -88,6 +103,7 @@ export default function ExperienceSection() {
           {ACHIEVEMENTS.map((item) => (
             <article
               key={item.id}
+              aria-labelledby={`ach-heading-${item.id}`}
               className="reveal bg-white border-4 border-black p-5 shadow-hard hover:-translate-y-1 transition-transform flex flex-col justify-between"
             >
               <div>
@@ -101,7 +117,10 @@ export default function ExperienceSection() {
                     {item.year}
                   </span>
                 </div>
-                <h4 className="text-lg font-black uppercase leading-snug mb-2">
+                <h4
+                  id={`ach-heading-${item.id}`}
+                  className="text-lg font-black uppercase leading-snug mb-2"
+                >
                   {item.title}
                 </h4>
                 <p className="font-mono text-xs sm:text-sm text-gray-700 leading-relaxed">

@@ -71,7 +71,11 @@ export default function AboutSection() {
               WHO AM I<span className="inline-block ml-1.5">?</span>
             </h2>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div
+              role="group"
+              aria-label="Developer and coding profile links"
+              className="flex flex-wrap gap-2.5"
+            >
               {ABOUT_PROFILES.map((social) => (
                 <NeoActionLink
                   key={social.name}
@@ -102,7 +106,10 @@ export default function AboutSection() {
               ))}
             </p>
 
-            <ul className="font-mono text-sm sm:text-base text-gray-800 border-l-4 border-neo-purple pl-4 py-0.5 space-y-1.5">
+            <ul
+              aria-label="Primary engineering focus areas"
+              className="font-mono text-sm sm:text-base text-gray-800 border-l-4 border-neo-purple pl-4 py-0.5 space-y-1.5"
+            >
               {PROFILE.aboutBullets.map((item) => (
                 <li key={item}>&gt; {item}</li>
               ))}

@@ -41,10 +41,14 @@ export default function SkillsSection() {
           {SKILL_CATEGORIES.map((category) => (
             <article
               key={category.id}
+              aria-labelledby={`skill-heading-${category.id}`}
               className="reveal skill-category-card border-4 border-white bg-[#171717] p-6 shadow-[6px_6px_0_0_#33FF57] hover:-translate-y-1 transition-transform flex flex-col h-full"
             >
               <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b-2 border-white/20 min-h-[3.75rem] md:min-h-[4.25rem]">
-                <h3 className="text-xl font-black uppercase text-white tracking-tight leading-tight">
+                <h3
+                  id={`skill-heading-${category.id}`}
+                  className="text-xl font-black uppercase text-white tracking-tight leading-tight"
+                >
                   {category.title}
                 </h3>
                 <span
@@ -60,7 +64,10 @@ export default function SkillsSection() {
                 </p>
               )}
 
-              <ul className="flex flex-wrap gap-2 content-start">
+              <ul
+                aria-label={`${category.title} skills`}
+                className="flex flex-wrap gap-2 content-start"
+              >
                 {category.items.map((skill) => (
                   <li
                     key={skill}
