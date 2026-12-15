@@ -143,6 +143,7 @@ export const SKILL_CATEGORIES = [
 
 export const EXPERIENCES = [
   {
+    id: "ccc-internship",
     role: "Intern — Product Engineering with AI",
     organization: "CCC Digital India Private Limited",
     program: "Experiential AI Product Development Program 2026",
@@ -159,6 +160,7 @@ export const EXPERIENCES = [
     ],
   },
   {
+    id: "google-ambassador",
     role: "Google Student Ambassador",
     organization: "Google Gemini Program",
     program: "Campus Developer Outreach",
@@ -173,6 +175,7 @@ export const EXPERIENCES = [
     ],
   },
   {
+    id: "next-tech-labs",
     role: "Frontend Developer Associate",
     organization: "Next Tech Labs",
     program: "Student Research & Product Lab",
@@ -190,6 +193,7 @@ export const EXPERIENCES = [
 
 export const ACHIEVEMENTS = [
   {
+    id: "flipkart-grid",
     title: "Flipkart GRiD 8.0 — Data Science Track",
     level: "National Semi-Finalist",
     year: "2026",
@@ -199,6 +203,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-yellow text-black",
   },
   {
+    id: "ccc-merit",
     title: "CCC Digital India — Experiential AI Internship",
     level: "Certificate of Merit · Top 18 / 95",
     year: "Jul 2026",
@@ -209,6 +214,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-purple text-white",
   },
   {
+    id: "google-gemini",
     title: "Google Gemini — Student Ambassador Program",
     level: "Certificate of Participation",
     year: "Dec 2025",
@@ -218,6 +224,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-green text-black",
   },
   {
+    id: "mongodb-associate",
     title: "MongoDB Certified Developer Associate",
     level: "Certification",
     year: "Apr 2026",
@@ -227,6 +234,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-blue text-white",
   },
   {
+    id: "iitg-product-matters",
     title: "Product Matters 5.0 Bootcamp",
     level: "IIT Guwahati · E-Cell",
     year: "May 2025",
@@ -237,6 +245,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-pink text-black",
   },
   {
+    id: "gssoc",
     title: "GirlScript Summer of Code (GSSoC)",
     level: "Open Source Contributor",
     year: "2025",
@@ -246,6 +255,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-orange text-black",
   },
   {
+    id: "osci",
     title: "Open Source Connect India (OSCI)",
     level: "Open Source Contributor",
     year: "2025",
@@ -255,6 +265,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-purple text-white",
   },
   {
+    id: "hackx",
     title: "HACKX — Microsoft Student Community",
     level: "Hackathon",
     year: "2025",
@@ -264,6 +275,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-[#A5F3FC] text-black",
   },
   {
+    id: "uimo-nstse",
     title: "UIMO & NSTSE National Olympiads",
     level: "AIR 843 (UIMO) · AIR 1948 (NSTSE)",
     year: "2021",

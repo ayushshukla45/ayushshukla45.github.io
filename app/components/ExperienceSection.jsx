@@ -23,7 +23,7 @@ export default function ExperienceSection() {
       <div className="relative border-l-4 border-black ml-4 sm:ml-6 md:ml-10 space-y-8 md:space-y-10">
         {EXPERIENCES.map((exp) => (
           <article
-            key={exp.organization + exp.period}
+            key={exp.id}
             className="reveal relative pl-7 sm:pl-10 md:pl-14 timeline-entry"
           >
             <div
@@ -87,7 +87,7 @@ export default function ExperienceSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {ACHIEVEMENTS.map((item) => (
             <article
-              key={item.title}
+              key={item.id}
               className="reveal bg-white border-4 border-black p-5 shadow-hard hover:-translate-y-1 transition-transform flex flex-col justify-between"
             >
               <div>
