@@ -1,5 +1,4 @@
 import { ACHIEVEMENTS, EXPERIENCES } from "../data/portfolio";
-import ExperienceCard from "./ExperienceCard";
 import SectionEyebrow from "./ui/SectionEyebrow";
 
 export default function ExperienceSection() {
@@ -21,9 +20,51 @@ export default function ExperienceSection() {
         </h2>
       </div>
 
-      <div className="relative border-l-4 border-black ml-4 sm:ml-6 md:ml-10 space-y-8 md:space-y-10">
+      <div className="relative border-l-4 border-black ml-3 sm:ml-6 md:ml-10 space-y-8 md:space-y-10">
         {EXPERIENCES.map((exp) => (
-          <ExperienceCard key={exp.id || exp.organization} exp={exp} />
+          <article
+            key={exp.organization + exp.period}
+            className="reveal relative pl-6 sm:pl-10 md:pl-14 timeline-entry"
+          >
+            <div
+              aria-hidden="true"
+              className={`timeline-dot absolute -left-[14px] top-6 w-6 h-6 ${exp.accent} border-4 border-black`}
+            />
+            <div className="bg-white border-4 border-black p-5 sm:p-6 md:p-8 shadow-hard hover:shadow-hard-xl transition-all">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-dashed border-gray-300 pb-4 mb-4">
+                <div>
+                  <span className="inline-block font-mono text-[11px] font-bold bg-neo-yellow text-black border border-black px-2 py-0.5 mb-2">
+                    {exp.badge}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight">
+                    {exp.role}
+                  </h3>
+                  <p className="font-mono text-base md:text-lg font-bold text-neo-blue mt-1">
+                    @ {exp.organization}
+                  </p>
+                  {exp.program && (
+                    <p className="font-mono text-xs text-gray-600 mt-0.5">
+                      {exp.program}
+                    </p>
+                  )}
+                </div>
+                <div className="flex flex-col sm:items-end gap-1 shrink-0">
+                  <span className="font-mono font-bold bg-neo-black text-white px-3 py-1 text-xs sm:text-sm whitespace-nowrap self-start sm:self-auto">
+                    {exp.period}
+                  </span>
+                  <span className="font-mono text-xs text-gray-600">
+                    {exp.location}
+                  </span>
+                </div>
+              </div>
+
+              <ul className="list-disc pl-5 font-mono text-sm md:text-base text-gray-800 space-y-2 leading-relaxed">
+                {exp.highlights.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
         ))}
       </div>
 

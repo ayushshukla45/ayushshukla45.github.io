@@ -31,11 +31,6 @@ body {
   box-sizing: border-box;
 }
 
-section[id],
-#achievements {
-  scroll-margin-top: 5.5rem;
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -140,6 +135,15 @@ p {
   .hero-title {
     font-size: clamp(64px, 7.5vw, 136px);
     line-height: 0.95;
+  }
+}
+
+@media (max-width: 400px) {
+  .timeline-entry {
+    padding-left: 1.75rem !important;
+  }
+  .timeline-dot {
+    left: -12px !important;
   }
 }
 

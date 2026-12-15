@@ -109,47 +109,6 @@ export default function AboutSection() {
             </ul>
           </div>
         </div>
-
-        {/* Academic Foundation & Core Coursework Strip */}
-        <div className="max-w-[1400px] mx-auto mt-6 border-2 border-[#111] bg-neo-white shadow-[5px_5px_0_#111] p-5 sm:p-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center reveal">
-          <div className="lg:col-span-5 border-b-2 lg:border-b-0 lg:border-r-2 border-dashed border-[#111]/25 pb-4 lg:pb-0 lg:pr-6">
-            <SectionEyebrow className="text-neo-blue mb-1.5">
-              {"/// ACADEMIC_RECORD"}
-            </SectionEyebrow>
-            <h3 className="font-display text-lg sm:text-xl font-black uppercase tracking-tight text-[#111]">
-              {PROFILE.degree}
-            </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-gray-800">
-              <span className="font-bold text-[#111]">
-                {PROFILE.university}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{PROFILE.graduation}</span>
-              <span className="bg-neo-yellow text-[#111] border border-[#111] px-2 py-0.5 font-bold">
-                CGPA: {PROFILE.cgpa}
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 min-w-0">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-neo-purple mb-2">
-              {"/// CORE_COURSEWORK & FOCUS"}
-            </p>
-            <ul className="flex flex-wrap gap-2 mb-2.5">
-              {PROFILE.coreCoursework.map((course) => (
-                <li
-                  key={course}
-                  className="font-mono text-xs font-bold bg-white text-[#111] border border-[#111] px-2.5 py-1"
-                >
-                  {course}
-                </li>
-              ))}
-            </ul>
-            <p className="font-mono text-xs text-gray-700 leading-relaxed">
-              {PROFILE.academicFocus}
-            </p>
-          </div>
-        </div>
       </section>
     </>
   );

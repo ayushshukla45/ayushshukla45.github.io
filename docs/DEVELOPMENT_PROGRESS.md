@@ -2,9 +2,9 @@
 
 **Owner:** Ayush Shukla (`ayushshukla45`)  
 **Repository:** `https://github.com/ayushshukla45/ayushshukla45.github.io`  
-**Target Site:** `https://ayushshukla45-github-io.vercel.app` (Vercel `main` production) / `https://ayushshukla45.github.io`  
+**Target Site:** `https://ayushshukla45.github.io`  
 **Branch:** `main`  
-**Last Updated:** 2026-12-15
+**Last Updated:** 2026-12-12
 
 ---
 
@@ -15,13 +15,10 @@
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
 | **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `44` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark; `#50`–`#51` Final 4 Hero fixes; `#52`–`#53` Pink circle behind card via `isolation: isolate` & full-shoulder portrait; `#54`–`#55` Proportional `68px` pink corner circle & borderless `1:1` portrait crop; `#56`–`#57` Timed/hover onboarding hint popups & behind-card `CODE` word; `#58`–`#59` Cropped `963×963` borderless portrait asset & full-card `object-cover object-top`) |
-| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` `05fb378` Day 2 docs & verification closure) |
-| **Post-Day-2 Production & Credential Refinements (`2026-12-13`–`14`)** | `5` (`#67` `a957b07` CCC Top 18/95 Certificate of Merit; `#68` `2b733d4` Neo-Red HACKX badge contrast fix; `#69` `c5c8dd8` Product Matters 5.0 IIT Guwahati certification 3×3 grid; `#70` `59e9369` Sky-cyan HACKX tint, IIT Guwahati pill & dashed credential footer; `#71` `a9430c5` Remove external CodeChef badge certificate link) |
-| **Day 3 Commits (`2026-12-15`)** | `10` (`#72` `d8c24b7` Academic Record & Core Coursework strip in About; `#73` `7f49c9e` `EXPERIENCES` credential tiers & CCC breakdown data; `#74` `e7bfb89` `ExperienceCard` verification pills & breakdown toggle; `#75` `de3014f` `SkillsSection` domain filters & GenAI study disclaimer; `#76` `c011b59` Mobile timeline dot axis alignment across `320px+`; `#77` `b87ec4f` Mid-day Day 3 checkpoint; `#78` `7e77c6d` Copyable CCC reference `INT-05260726-367` action; `#79` `46f9b92` Skills arrow-key navigation, `Reset` control & item counts; `#80` `bd32512` Section `scroll-margin-top` offsets & `Escape` breakdown collapse; `#81` `scripts/verify_day3.mjs` & separated roadmap tracking closure) |
-| **Core 10-Day Roadmap Commits (`Days 1–3`)** | **`31` / `~100`** (`14` Day 1 + `7` Day 2 + `10` Day 3) |
-| **Ad-Hoc User-Requested Changes *(excluded from 100-commit roadmap target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Verified Commits on `origin/main`** | `81` (`1` baseline + `31` roadmap + `49` ad-hoc) |
-| **Active Stage Completed** | **DAY 3 — Education, CCC Experience Breakdown & Technical Skills** (`2026-12-15`) |
+| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` Day 2 docs & verification closure) |
+| **Total Verified Commits on `origin/main`** | `66` |
+| **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
+| **Active Stage Completed** | **DAY 2 — Hero, Navigation, Personal Branding & Accessibility** (`2026-12-13`) |
 
 ---
 
@@ -227,28 +224,5 @@
 
 ---
 
-## Post-Day-2 Production & Credential Updates (`2026-12-13`–`2026-12-14`, Commits `#67`–`#71`)
-- Verified automatic production deployments on Vercel (`https://ayushshukla45-github-io.vercel.app/`, connected to `main`) with `NEXT_PUBLIC_WEB3FORMS_KEY` configured as a Vercel Config variable (`HAS_KEY=True`).
-- Added **CCC Digital India Certificate of Merit (Top 18 / 95 interns, Ref `INT-05260726-367`)** (`#67` `a957b07`) and **Product Matters 5.0 Bootcamp (IIT Guwahati · E-Cell, Credential ID `cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0`)** (`#69` `c5c8dd8`, `#70` `59e9369`) to balance Achievements into a 3×3 grid with a dashed credential metadata footer and light sky-cyan `Hackathon` badge on HACKX (`#68` `2b733d4`, `#70` `59e9369`).
-- Removed the external CodeChef Drive certificate link from `CodingStatsSection.jsx` (`#71` `a9430c5`).
-
----
-
-## Completed — DAY 3 Report (`2026-12-15`, Commits `#72`–`#81` — `10` Roadmap Commits)
-**Focus:** Education context, CCC Software Engineering Internship workflow & endpoint breakdown, interactive technical skills domain filtering, accessibility refinements, and mobile timeline alignment.
-- **`#72` (`d8c24b7`):** Added `coreCoursework` and `academicFocus` in `app/data/portfolio.js` and rendered a compact **Academic Record & Core Coursework** strip (`SRM University, Andhra Pradesh · Aug 2024 – May 2028 · CGPA: 8.79` + 5 verified coursework/focus tags) inside `AboutSection.jsx`.
-- **`#73` (`7f49c9e`):** Enriched `EXPERIENCES` in `app/data/portfolio.js` with `credentialTier` / `tierStyle` badges distinguishing verified internship certificates from participation certificates and campus lab roles, plus verified `technicalBreakdown` data for the CCC *Student Readiness Score Engine*.
-- **`#74` (`e7bfb89`):** Created `app/components/ExperienceCard.jsx` (`"use client"`) and integrated it into `ExperienceSection.jsx`, adding an accessible `aria-expanded` / `aria-controls` toggle for the CCC *Student Readiness Score Engine* stack (`React`, `TypeScript`, `TanStack Router`, `TanStack Query`, `Recharts`, `Tailwind CSS`, `shadcn/ui`, `Better Auth Client`, 7 REST endpoints, 91 commits / 9 merged PRs).
-- **`#75` (`de3014f`):** Converted `SkillsSection.jsx` to support interactive domain filtering (`All Domains (6)`, `Web & Backend`, `Languages & Core CS`, `ML & GenAI Study`) with `aria-pressed`, `aria-live="polite"` count status, DOM preservation for Search indexing, and an explicit `STUDY ONLY` non-production coursework disclaimer banner on *GenAI & Agentic AI*.
-- **`#76` (`c011b59`):** Removed the `< 400px` `-12px` `.timeline-dot` override in `app/globals.css` and aligned `ExperienceCard.jsx` (`pl-7`) & `ExperienceSection.jsx` (`ml-4`) spacing so `.timeline-dot` centers cleanly (`0px` offset) over the `4px` timeline border across all viewports.
-- **`#77` (`b87ec4f`):** Logged initial Day 3 verification and Vercel live deployment check in `docs/`.
-- **`#78` (`7e77c6d`):** Added `credentialCode: "INT-05260726-367"` in `app/data/portfolio.js` and an accessible one-click `Copy Ref` clipboard action with `aria-live="polite"` confirmation in `ExperienceCard.jsx`.
-- **`#79` (`46f9b92`):** Added `ArrowLeft` / `ArrowRight` / `Home` / `End` roving keyboard focus navigation, explicit `Reset` filter control, and per-category item/study counts in `SkillsSection.jsx`.
-- **`#80` (`bd32512`):** Added uniform `scroll-margin-top: 5.5rem` across `section[id], #achievements` in `app/globals.css` so anchor links clear the fixed navbar, plus `Escape` key collapse and focus restoration in `ExperienceCard.jsx`.
-- **`#81` *(this commit)*:** Added persistent automated headless browser verification script `scripts/verify_day3.mjs` and separated Core 10-Day Roadmap commit tracking (`31 / ~100` across Days 1–3) from ad-hoc user-requested change commits (`49`).
-- **Verification:** `npm run lint` (`0` errors, pre-existing line 105 font warning in `app/layout.js`), `npm run build` (`4/4` static pages exported), `node scripts/verify_resume.mjs`, and `node scripts/verify_day3.mjs` across `320×640`, `375×812`, `768×1024`, and `1440×900` (`overflowX: false`, `dotOffsetsFromLineCenterPx: [0, 0, 0]`, copyable `INT-05260726-367` action, breakdown `Escape` restore, Skills `ArrowRight` + `ML & GenAI Study` + `Reset`, `0` console errors).
-
----
-
-## Upcoming — DAY 4 Plan
-**Focus:** Project showcases (*Rentie*, *FinDash*, *Academic Performance Prediction System*, *Diabetes Risk Prediction*, *SrmMail*) — category filters, team-role vs. solo attribution pills, verified architecture drawers, and clean no-demo fallback UI (see `docs/COMMIT_ROADMAP.md`).
+## Upcoming — DAY 3 Plan
+**Focus:** Education context, CCC Software Engineering Internship workflow & endpoint breakdown, and technical skills domain filtering (see `docs/COMMIT_ROADMAP.md`).
