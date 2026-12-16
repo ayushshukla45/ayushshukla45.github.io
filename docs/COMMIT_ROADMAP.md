@@ -60,12 +60,13 @@
 
 ---
 
-### DAY 4 — Project Engineering, Data Schemas, Accessibility & Tests on `deployment` *(Strict Design Freeze — Non-Visual Only Unless Approved)*
-- Add category/stack filtering tabs (`All`, `Full-Stack`, `Machine Learning`, `Systems`) inside `ProjectsSection`.
-- Upgrade `ProjectCard` into a structured showcase with explicit team-role vs. solo-author attribution pills and repo status notes.
-- Create expandable project architecture modals/drawers (problem, core workflows, stack choices, repository structure) backed by verified repo facts.
-- Add clean fallback UI for projects without a live demo (`Student Performance Predictor`, `SrmMail`) explaining dataset/CLI usage rather than hiding status.
-- Refine FinDash, Rentie, Diabetes Prediction, and SrmMail card imagery sizing/captions and responsive grid layout.
+### DAY 4 — Project Engineering, Data Schemas, Accessibility & Tests on `deployment` *(Completed — `6` commits, Strict Design Freeze)*
+- [x] Add verified intrinsic `imageWidth`/`imageHeight` dimensions (`1024×582`, `1280×800`, `800×450`, `1918×874`) to project schemas in `app/data/portfolio.js` (`1c1c37c`).
+- [x] Extract pure `app/components/ProjectCard.jsx` component out of `ProjectsSection.jsx` (`77577a7`).
+- [x] Add `aria-controls="additional-projects-panel"`, `aria-live="polite"` status text, `revealed` `.reveal.active` safety, `decoding="async"` + `width`/`height`, semantic `<ul>/<li><span>` tech lists, and `role="group"` link groups (`29b2d4e`).
+- [x] Extend `scripts/verify_portfolio_data.mjs` to validate disk image headers, `tech` uniqueness, non-demo invariants (`student-predictor`, `srm-mail`), and factual bounds (`00208cf`).
+- [x] Add `scripts/verify_day4.mjs` covering `320px–1440px` overflow/aspect/target checks, lazy image load on expand, Ctrl+K Search `"Doubly Linked Lists"` auto-expand, and `#projects` `axe-core` structural/ARIA rules (`d71a551`).
+- *(Visible UI additions such as filter tabs, attribution pills, modals, or new fallback cards remain excluded per strict Design Freeze.)*
 
 ---
 
