@@ -66,17 +66,58 @@ assertUniqueIds(ACHIEVEMENTS, "ACHIEVEMENTS");
 assert.ok(ACHIEVEMENTS.some((a) => a.id === "ccc-merit" && a.credential?.includes("INT-05260726-367")));
 assert.ok(ACHIEVEMENTS.some((a) => a.id === "iitg-product-matters" && a.credential?.includes("cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0")));
 
+function readImageDimensions(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase();
+  if (ext === ".png") {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  if (ext === ".jpg" || ext === ".jpeg") {
+    let i = 2;
+    while (i < buf.length) {
+      if (buf[i] !== 0xff) break;
+      const marker = buf[i + 1];
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+        return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+      }
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+  if (ext === ".svg") {
+    const svgText = buf.toString("utf8");
+    const vb = svgText.match(/viewBox=["']\s*[\d.]+\s+[\d.]+\s+([\d.]+)\s+([\d.]+)/);
+    if (vb) return { width: Math.round(Number(vb[1])), height: Math.round(Number(vb[2])) };
+  }
+  throw new Error(`Unable to read image dimensions: ${filePath}`);
+}
+
 const allProjects = [...FEATURED_PROJECTS, ...ADDITIONAL_PROJECTS];
 assert.equal(FEATURED_PROJECTS.length, 3, "Expected 3 featured projects");
 assert.equal(ADDITIONAL_PROJECTS.length, 2, "Expected 2 additional projects");
 assertUniqueIds(allProjects, "PROJECTS");
 for (const project of allProjects) {
   assertPublicAssetExists(project.image, `project:${project.id}:image`);
+  const imgFile = path.join(PUBLIC_DIR, project.image.slice(1));
+  const dims = readImageDimensions(imgFile);
+  assert.equal(project.imageWidth, dims.width, `project:${project.id}:imageWidth mismatch`);
+  assert.equal(project.imageHeight, dims.height, `project:${project.id}:imageHeight mismatch`);
+
+  assert.ok(typeof project.problem === "string" && project.problem.trim().length > 15, `project:${project.id}:problem empty`);
+  assert.ok(typeof project.description === "string" && project.description.trim().length > 20, `project:${project.id}:description empty`);
+  assert.ok(typeof project.imageAlt === "string" && project.imageAlt.trim().length > 10, `project:${project.id}:imageAlt empty`);
+  assert.ok(Array.isArray(project.tech) && project.tech.length >= 4, `project:${project.id}:tech insufficient`);
+  assert.equal(new Set(project.tech).size, project.tech.length, `project:${project.id}:duplicate tech tags`);
+
   assertValidUrl(project.github, `project:${project.id}:github`);
   if (project.demo !== null) {
     assertValidUrl(project.demo, `project:${project.id}:demo`);
   }
 }
+
+const byId = Object.fromEntries(allProjects.map((p) => [p.id, p]));
+assert.equal(byId["student-predictor"].demo, null, "student-predictor demo should remain null");
+assert.equal(byId["srm-mail"].demo, null, "srm-mail demo should remain null");
+assert.ok(!byId.rentie.description.toLowerCase().includes("jwt"), "rentie should not claim unverified JWT");
 
 for (const [key, profile] of Object.entries(CODING_PROFILES)) {
   assertValidUrl(profile.url, `CODING_PROFILES.${key}.url`);
