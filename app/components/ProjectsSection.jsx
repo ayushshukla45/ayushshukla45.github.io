@@ -72,19 +72,28 @@ export default function ProjectsSection() {
               type="button"
               onClick={() => setShowMore((prev) => !prev)}
               aria-expanded={showMore}
+              aria-controls="additional-projects-panel"
               className="bg-neo-black text-white px-6 py-3 font-bold font-mono text-sm sm:text-base hover:bg-white hover:text-black border-2 border-black transition-all shadow-hard hover:shadow-none cursor-hover"
             >
               {showMore ? "HIDE ADDITIONAL ▲" : "SHOW MORE PROJECTS ▼"}
             </button>
           </div>
 
+          <p className="sr-only" aria-live="polite">
+            {showMore
+              ? `${ADDITIONAL_PROJECTS.length} additional engineering projects expanded.`
+              : ""}
+          </p>
+
           <div
+            id="additional-projects-panel"
+            aria-hidden={!showMore}
             className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 ${showMore ? "" : "hidden"
               }`}
           >
             {ADDITIONAL_PROJECTS.map((project) => (
               <div key={project.id} className="extra-project-card">
-                <ProjectCard project={project} />
+                <ProjectCard project={project} revealed={showMore} />
               </div>
             ))}
           </div>
