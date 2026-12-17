@@ -44,6 +44,12 @@ assert.equal(PROFILE.cgpa, "8.79");
 assert.equal(PROFILE.codechefCertUrl, undefined, "Stale codechefCertUrl should stay removed");
 assertPublicAssetExists(PROFILE.portraitPath, "portraitPath");
 assertPublicAssetExists(PROFILE.resumePath, "resumePath");
+assert.equal(PROFILE.resumePath, "/Assets/Resume/Ayush_Shukla_Resume.pdf", "Unexpected resumePath");
+{
+  const resumeBytes = fs.readFileSync(path.join(PUBLIC_DIR, PROFILE.resumePath.slice(1)));
+  assert.ok(resumeBytes.length > 10240, `Resume PDF unexpectedly small (${resumeBytes.length} bytes)`);
+  assert.ok(resumeBytes.subarray(0, 5).toString("ascii").startsWith("%PDF-"), "Resume asset missing %PDF- header");
+}
 
 for (const social of PROFILE.socials) {
   assertValidUrl(social.url, `social:${social.name}`);
@@ -63,8 +69,20 @@ for (const exp of EXPERIENCES) {
 
 assert.equal(ACHIEVEMENTS.length, 9, "Design freeze expects 9 achievement cards (3x3 grid)");
 assertUniqueIds(ACHIEVEMENTS, "ACHIEVEMENTS");
-assert.ok(ACHIEVEMENTS.some((a) => a.id === "ccc-merit" && a.credential?.includes("INT-05260726-367")));
-assert.ok(ACHIEVEMENTS.some((a) => a.id === "iitg-product-matters" && a.credential?.includes("cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0")));
+for (const achievement of ACHIEVEMENTS) {
+  for (const field of ["title", "level", "year", "detail", "tagBg"]) {
+    assert.ok(
+      typeof achievement[field] === "string" && achievement[field].trim().length > 0,
+      `ACHIEVEMENTS.${achievement.id} missing non-empty ${field}`
+    );
+  }
+  assert.ok(!achievement.tagBg.includes("bg-white"), `ACHIEVEMENTS.${achievement.id} badge must not regress to bg-white`);
+}
+const achievementsById = Object.fromEntries(ACHIEVEMENTS.map((a) => [a.id, a]));
+assert.equal(achievementsById["flipkart-grid"]?.level, "National Semi-Finalist");
+assert.ok(achievementsById["ccc-merit"]?.credential?.includes("INT-05260726-367"));
+assert.ok(achievementsById["iitg-product-matters"]?.credential?.includes("cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0"));
+assert.equal(achievementsById["hackx"]?.tagBg, "bg-[#A5F3FC] text-black");
 
 function readImageDimensions(filePath) {
   const buf = fs.readFileSync(filePath);
@@ -121,7 +139,19 @@ assert.ok(!byId.rentie.description.toLowerCase().includes("jwt"), "rentie should
 
 for (const [key, profile] of Object.entries(CODING_PROFILES)) {
   assertValidUrl(profile.url, `CODING_PROFILES.${key}.url`);
+  assert.ok(typeof profile.handle === "string" && profile.handle.trim().length > 0, `CODING_PROFILES.${key}.handle empty`);
 }
+assert.equal(CODING_PROFILES.github.handle, "ayushshukla45");
+assert.equal(CODING_PROFILES.github.url, "https://github.com/ayushshukla45");
+assert.equal(CODING_PROFILES.github.fallbackRepos, "13+");
+assert.equal(CODING_PROFILES.leetcode.handle, "Ayushshukla67");
+assert.equal(CODING_PROFILES.leetcode.url, "https://leetcode.com/u/Ayushshukla67/");
+assert.equal(CODING_PROFILES.leetcode.solved, "200+");
+assert.equal(CODING_PROFILES.leetcode.focus?.length, 3);
+assert.equal(CODING_PROFILES.codechef.handle, "ayush_shukla9");
+assert.equal(CODING_PROFILES.codechef.url, "https://www.codechef.com/users/ayush_shukla9");
+assert.equal(CODING_PROFILES.codechef.solved, "200+");
+assert.equal(CODING_PROFILES.codechef.badge, "Bronze Badge");
 
 console.log(
   `PORTFOLIO_DATA_OK: skills=${SKILL_CATEGORIES.length}, experiences=${EXPERIENCES.length}, achievements=${ACHIEVEMENTS.length}, projects=${allProjects.length}`
