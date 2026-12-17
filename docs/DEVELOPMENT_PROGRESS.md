@@ -19,10 +19,11 @@
 | **Post-Day-2 Independent Website Changes (`2026-12-13`–`14`, excluded from ~100 target)** | `5` (`#67` `a957b07` CCC Top 18/95 Certificate of Merit; `#68` `2b733d4` Neo-Red HACKX badge contrast fix; `#69` `c5c8dd8` Product Matters 5.0 IIT Guwahati certification 3×3 grid; `#70` `59e9369` Sky-cyan HACKX tint, IIT Guwahati pill & dashed credential footer; `#71` `a9430c5` Remove external CodeChef badge certificate link) |
 | **Day 3 Restart Commits on `deployment` (`2026-12-15`, strict Design Freeze)** | `8` (`695a14b` Mobile timeline dot axis alignment; `6a6990e` Below-fold anchor scroll-margin clearance; `b70737e` Deterministic `EXPERIENCES`/`ACHIEVEMENTS` IDs; `a9c7a27` Non-visual ARIA landmark/heading/list semantics; `77dc855` `verify_portfolio_data.mjs` schema/asset/Design-Freeze invariants; `1952d3d` `verify_day3.mjs` multi-viewport CDP regression suite; `1e89a51` Day 3 restart tracking; `ecd6f1e` Day 3 closure `axe-core` & parity audit log) |
 | **Day 4 Commits on `deployment` (`2026-12-16`, strict Design Freeze)** | `6` (`1c1c37c` Intrinsic project image dimensions; `77577a7` Pure `ProjectCard` extraction; `29b2d4e` `aria-controls`, semantic `<ul>/<li><span>` tech lists, `decoding="async"`, and reveal-active safety; `00208cf` Disk image header & project invariant assertions; `d71a551` `verify_day4.mjs` multi-viewport, Search auto-expand & `#projects` `axe-core` suite; Day 4 docs closure) |
-| **Core 10-Day Roadmap Progress (`Days 1–4`)** | **`35` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 on `deployment`) |
+| **Day 5 Commits on `deployment` (`2026-12-17`, strict Design Freeze)** | `5` (`8c41208` GitHub API/heatmap `7000ms` timeout, abort cleanup & 5-min `sessionStorage` cache; `f1fc832` CodingStats `aria-labelledby`/`aria-live`/`role="img"`/`role="status"` & Hero CTA `role="group"`; `1cd58c1` `verify_portfolio_data.mjs` Achievement/Profile/Resume `%PDF-` checks; `1a68a8a` `verify_day5.mjs` headless CDP cache/fallback/`axe-core`/resume suite; Day 5 docs closure) |
+| **Core 10-Day Roadmap Progress (`Days 1–5`)** | **`40` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 on `deployment`) |
 | **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Commits on `deployment`** | `85` (`1` baseline + `35` roadmap + `49` independent) |
-| **Active Stage Completed** | **DAY 4 — Strictly Non-Visual Projects Engineering, Extraction, Data Checks & Verification (`deployment`)** (`2026-12-16`) |
+| **Total Commits on `deployment`** | `90` (`1` baseline + `40` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 5 — Strictly Non-Visual Achievements, Coding Profiles & Resume Resilience (`deployment`)** (`2026-12-17`) |
 
 ---
 
@@ -258,5 +259,15 @@
 
 ---
 
-## Upcoming — DAY 5 Plan (`deployment` branch, Strict Design Freeze)
-**Focus:** Non-visual reliability, API error/retry resilience, schema invariants, keyboard accessibility, and regression verification for Achievements, Coding Profiles (`GitHub` / `LeetCode` / `CodeChef`), and Resume integration on `deployment` without changing approved UI/content unless explicitly approved (see `docs/COMMIT_ROADMAP.md`).
+## Completed — DAY 5 Report on `deployment` (`2026-12-17`, `5` Commits, Strict Design Freeze)
+**Focus:** Non-visual network resilience, client caching, ARIA live/landmark semantics, strict schema/PDF invariants, and CDP headless verification for Achievements, Coding Profiles, and Resume integration.
+- **`8c41208`:** Added `fetchJsonWithTimeout` (`7000ms` via `AbortController`), unmount abort cleanup, and 5-minute `sessionStorage` caching (`portfolio_gh_cache_v1_profile` / `portfolio_gh_cache_v1_heatmap`) in `app/components/CodingStatsSection.jsx`.
+- **`f1fc832`:** Added `aria-labelledby` (`coding-github-heading`, `coding-leetcode-heading`, `coding-codechef-heading`) on profile `<article>` cards, `sr-only` `aria-live="polite"` GitHub state announcement, `role="img"` + `aria-label` on live heatmap, `role="status" aria-live="polite"` fallback message, `aria-label` on LeetCode focus list, and `role="group" aria-label="Primary hero actions"` in `app/components/HeroActions.jsx`.
+- **`1cd58c1`:** Expanded `scripts/verify_portfolio_data.mjs` to enforce non-empty achievement fields, zero `bg-white` badge regressions, exact `CODING_PROFILES` handles/snapshots, and `PROFILE.resumePath` `%PDF-` magic header + size checks.
+- **`1a68a8a`:** Added `scripts/verify_day5.mjs` testing built `out/` across `375×812` & `1440×900` (`overflowX: false`), mocked `200 OK` GitHub API + `365`-cell heatmap + reload `sessionStorage` cache hit (`0` redundant API calls), `403` rate-limit degradation (`SNAPSHOT`, `13+`, `Active`, `aria-live`/`role="status"`), `9` achievement cards (`HACKX` non-white computed `rgb(165, 243, 252)`), Hero `Download Resume` `aria-live` feedback + HTTP `200`/`%PDF-`, and `0` structural/ARIA `axe-core` violations inside `#achievements` and `#coding-stats`.
+- **Verification & Branch Parity:** `npm run lint`, `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, `verify_day3.mjs`, `verify_day4.mjs`, and `verify_day5.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Upcoming — DAY 6 Plan (`deployment` branch, Strict Design Freeze)
+**Focus:** Non-visual form/widget reliability, keyboard trapping/navigation in search/assistant widgets (`public/js/`), Contact Web3Forms honeypot/validation/error-focus verification, and Footer accessibility on `deployment` without changing approved UI/content unless explicitly approved.

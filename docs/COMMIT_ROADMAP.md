@@ -70,11 +70,12 @@
 
 ---
 
-### DAY 5 — Achievements, Certifications, Coding Profiles & Resume Integration *(Target: ~8–10 commits)*
-- Add direct verification links on supported achievements (`Credly` URL for MongoDB Associate Developer, CodeChef certificate Drive URL) opened safely with `rel="noopener noreferrer"`.
-- Improve `CodingStatsSection` fallback resilience: clearly distinguish live GitHub API/heatmap data from verified static snapshot numbers (`LeetCode 200+`, `CodeChef 200+ / Bronze Badge`) with explicit `aria-live` loading states.
-- Add graceful retry / rate-limit fallback handling on GitHub contributions heatmap fetch and keyboard-scrollable heatmap container.
-- Enhance `Ayush_Shukla_Resume.pdf` integration (dedicated resume summary modal or clean metadata badge showing resume edition/size).
+### DAY 5 — Achievements, Coding Profiles & Resume Integration *(2026-12-17 — Completed on `deployment` under strict Design Freeze, `5` Commits)*
+- [x] Add `7000ms` `AbortController` fetch timeout, unmount abort cleanup, and 5-minute `sessionStorage` cache for GitHub API & contributions heatmap in `CodingStatsSection.jsx` (`8c41208`).
+- [x] Add non-visual accessibility semantics: card `aria-labelledby` headings, `aria-live="polite"` GitHub status announcement, `role="img"` heatmap label, `role="status"` fallback, LeetCode focus list label, and Hero CTA `role="group"` (`f1fc832`).
+- [x] Expand `scripts/verify_portfolio_data.mjs` with Achievement metadata/tagBg invariants, `CODING_PROFILES` exact handle/snapshot assertions, and `PROFILE.resumePath` `%PDF-` binary verification (`1cd58c1`).
+- [x] Add `scripts/verify_day5.mjs` testing `out/` across `375px` & `1440px` with mocked live GitHub + cache reuse, `403` rate-limit snapshot fallback, 9 Achievements, `Download Resume` live feedback + HTTP `200`/`%PDF-`, and `#achievements` + `#coding-stats` `axe-core` audit (`1a68a8a`).
+- *(Visible UI additions such as Credly/CodeChef verification links, Retry buttons, or Resume metadata modals remain excluded per strict Design Freeze.)*
 
 ---
 
