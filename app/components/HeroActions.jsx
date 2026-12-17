@@ -21,7 +21,11 @@ export default function HeroActions() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+    <div
+      role="group"
+      aria-label="Primary hero actions"
+      className="flex flex-wrap items-center gap-3 sm:gap-4"
+    >
       <NeoActionLink
         variant="dark"
         href="#projects"

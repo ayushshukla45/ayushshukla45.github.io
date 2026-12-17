@@ -190,14 +190,20 @@ export default function CodingStatsSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {/* GitHub */}
-          <article className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#33FF57]">
+          <article
+            aria-labelledby="coding-github-heading"
+            className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#33FF57]"
+          >
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/15">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-neo-green border-2 border-white flex items-center justify-center">
                   <i className="ri-github-fill text-xl text-black" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white uppercase">
+                  <h3
+                    id="coding-github-heading"
+                    className="text-lg font-black text-white uppercase"
+                  >
                     GitHub
                   </h3>
                   <p className="text-xs font-mono text-neo-green">
@@ -209,6 +215,13 @@ export default function CodingStatsSection() {
                 {ghStats.status === "live" ? "LIVE" : "SNAPSHOT"}
               </span>
             </div>
+            <p className="sr-only" aria-live="polite">
+              {ghStats.status === "live"
+                ? `GitHub live stats loaded: ${ghStats.repos} public repositories.`
+                : ghStats.status === "snapshot"
+                  ? `Showing verified GitHub fallback snapshot: ${ghStats.repos} public repositories.`
+                  : "Loading GitHub profile statistics."}
+            </p>
 
             <div className="grid grid-cols-3 gap-2.5 mb-5">
               <div className="border-2 border-neo-green/30 bg-neo-black p-3">
@@ -243,12 +256,13 @@ export default function CodingStatsSection() {
               </p>
               {heatmapStatus === "live" ? (
                 <div
+                  role="img"
+                  aria-label="GitHub contribution heatmap for the past year"
                   className="grid grid-rows-7 gap-[2px] w-full"
                   style={{
                     gridTemplateColumns: `repeat(${weeks}, 1fr)`,
                     aspectRatio: `${weeks} / 7`,
                   }}
-                  aria-label="GitHub contribution heatmap for the past year"
                 >
                   {heatmapDays.map((d, i) => {
                     const dow = (firstDow + i) % 7;
@@ -270,7 +284,11 @@ export default function CodingStatsSection() {
                   })}
                 </div>
               ) : (
-                <p className="text-xs font-mono text-gray-400">
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="text-xs font-mono text-gray-400"
+                >
                   {heatmapStatus === "loading"
                     ? "Loading recent GitHub activity..."
                     : "Active repositories across MERN, TypeScript, and Python ML."}
@@ -289,14 +307,20 @@ export default function CodingStatsSection() {
           </article>
 
           {/* LeetCode */}
-          <article className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#FF9F1C]">
+          <article
+            aria-labelledby="coding-leetcode-heading"
+            className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#FF9F1C]"
+          >
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/15">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-neo-orange border-2 border-white flex items-center justify-center">
                   <i className="ri-code-box-fill text-xl text-black" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white uppercase">
+                  <h3
+                    id="coding-leetcode-heading"
+                    className="text-lg font-black text-white uppercase"
+                  >
                     LeetCode
                   </h3>
                   <p className="text-xs font-mono text-neo-orange">
@@ -325,7 +349,10 @@ export default function CodingStatsSection() {
               <p className="font-mono text-xs text-gray-400 uppercase mb-2">
                 Core Problem-Solving Areas
               </p>
-              <ul className="space-y-2 font-mono text-xs text-gray-200">
+              <ul
+                aria-label="LeetCode core problem-solving areas"
+                className="space-y-2 font-mono text-xs text-gray-200"
+              >
                 {CODING_PROFILES.leetcode.focus.map((topic) => (
                   <li
                     key={topic}
@@ -348,7 +375,10 @@ export default function CodingStatsSection() {
           </article>
 
           {/* CodeChef */}
-          <article className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#A855F7]">
+          <article
+            aria-labelledby="coding-codechef-heading"
+            className="reveal flex flex-col border-4 border-white/25 p-5 md:p-6 bg-black shadow-[6px_6px_0_0_#A855F7]"
+          >
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/15">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 bg-neo-purple border-2 border-white flex items-center justify-center">
@@ -358,7 +388,10 @@ export default function CodingStatsSection() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white uppercase">
+                  <h3
+                    id="coding-codechef-heading"
+                    className="text-lg font-black text-white uppercase"
+                  >
                     CodeChef
                   </h3>
                   <p className="text-xs font-mono text-neo-purple">
