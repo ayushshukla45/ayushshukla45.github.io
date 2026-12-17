@@ -3,6 +3,59 @@
 import { useEffect, useState } from "react";
 import { CODING_PROFILES } from "../data/portfolio";
 
+const GH_LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const FETCH_TIMEOUT_MS = 7000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_KEY_PREFIX = "portfolio_gh_cache_v1_";
+
+function readCache(key) {
+  try {
+    const raw = window.sessionStorage.getItem(CACHE_KEY_PREFIX + key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.ts !== "number") return null;
+    if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(key, data) {
+  try {
+    window.sessionStorage.setItem(
+      CACHE_KEY_PREFIX + key,
+      JSON.stringify({ ts: Date.now(), data })
+    );
+  } catch {
+    // Ignore storage quota / privacy mode restrictions
+  }
+}
+
+async function fetchJsonWithTimeout(url, options, parentSignal) {
+  const timeoutCtrl = new AbortController();
+  const onParentAbort = () => timeoutCtrl.abort();
+  if (parentSignal) {
+    if (parentSignal.aborted) {
+      timeoutCtrl.abort();
+    } else {
+      parentSignal.addEventListener("abort", onParentAbort, { once: true });
+    }
+  }
+  const timer = setTimeout(() => timeoutCtrl.abort(), FETCH_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(url, { ...options, signal: timeoutCtrl.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+    if (parentSignal) {
+      parentSignal.removeEventListener("abort", onParentAbort);
+    }
+  }
+}
+
 export default function CodingStatsSection() {
   const [ghStats, setGhStats] = useState({
     repos: CODING_PROFILES.github.fallbackRepos,
@@ -14,17 +67,22 @@ export default function CodingStatsSection() {
   const [heatmapStatus, setHeatmapStatus] = useState("loading");
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
 
     async function loadGitHub() {
+      const cached = readCache("profile");
+      if (cached && cached.repos) {
+        setGhStats({ ...cached, status: "live" });
+        return;
+      }
+
       try {
-        const res = await fetch(
+        const data = await fetchJsonWithTimeout(
           `https://api.github.com/users/${CODING_PROFILES.github.handle}`,
-          { headers: { Accept: "application/vnd.github.v3+json" } }
+          { headers: { Accept: "application/vnd.github.v3+json" } },
+          controller.signal
         );
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (!active) return;
+        if (controller.signal.aborted) return;
 
         const joined = data.created_at
           ? new Date(data.created_at).toLocaleDateString("en-US", {
@@ -33,14 +91,17 @@ export default function CodingStatsSection() {
             })
           : "2024";
 
-        setGhStats({
-          repos: String(data.public_repos ?? CODING_PROFILES.github.fallbackRepos),
+        const nextStats = {
+          repos: String(
+            data.public_repos ?? CODING_PROFILES.github.fallbackRepos
+          ),
           followers: String(data.followers ?? "0"),
           joined,
-          status: "live",
-        });
+        };
+        writeCache("profile", nextStats);
+        setGhStats({ ...nextStats, status: "live" });
       } catch {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setGhStats({
           repos: CODING_PROFILES.github.fallbackRepos,
           followers: "Active",
@@ -51,19 +112,29 @@ export default function CodingStatsSection() {
     }
 
     async function loadHeatmap() {
+      const cached = readCache("heatmap");
+      if (Array.isArray(cached) && cached.length > 0) {
+        setHeatmapDays(cached);
+        setHeatmapStatus("live");
+        return;
+      }
+
       try {
-        const res = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${CODING_PROFILES.github.handle}?y=last`
+        const data = await fetchJsonWithTimeout(
+          `https://github-contributions-api.jogruber.de/v4/${CODING_PROFILES.github.handle}?y=last`,
+          {},
+          controller.signal
         );
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (!active) return;
-        const days = data.contributions || [];
+        if (controller.signal.aborted) return;
+        const days = Array.isArray(data?.contributions)
+          ? data.contributions
+          : [];
         if (!days.length) throw new Error("empty");
+        writeCache("heatmap", days);
         setHeatmapDays(days);
         setHeatmapStatus("live");
       } catch {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setHeatmapStatus("unavailable");
       }
     }
@@ -72,11 +143,10 @@ export default function CodingStatsSection() {
     loadHeatmap();
 
     return () => {
-      active = false;
+      controller.abort();
     };
   }, []);
 
-  const GH_LEVELS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
   const firstDow = heatmapDays.length
     ? new Date(heatmapDays[0].date + "T00:00:00Z").getUTCDay()
     : 0;
