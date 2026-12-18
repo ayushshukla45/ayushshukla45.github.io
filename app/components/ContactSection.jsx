@@ -1,16 +1,18 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PROFILE } from "../data/portfolio";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "").trim();
+const SUBMIT_TIMEOUT_MS = 10000;
 
 export default function ContactSection() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [copied, setCopied] = useState(false);
   const [fallbackCopied, setFallbackCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,12 +23,24 @@ export default function ContactSection() {
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const messageRef = useRef(null);
+  const submitAbortRef = useRef(null);
+  const copyTimerRef = useRef(null);
+  const fallbackTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitAbortRef.current) submitAbortRef.current.abort();
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+    };
+  }, []);
 
   async function handleCopyEmail() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
     } catch {
       setErrorMsg(`Copy email manually: ${PROFILE.email}`);
     }
@@ -36,7 +50,11 @@ export default function ContactSection() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setFallbackCopied(true);
-      setTimeout(() => setFallbackCopied(false), 2500);
+      if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = setTimeout(
+        () => setFallbackCopied(false),
+        2500
+      );
     } catch {
       setErrorMsg(
         `Unable to access clipboard. Please email ${PROFILE.email} directly.`
@@ -94,12 +112,27 @@ export default function ContactSection() {
     setEmail(trimmedEmail);
     setMessage(trimmedMessage);
 
+    if (botcheck) {
+      return;
+    }
+
     if (!WEB3FORMS_KEY) {
       setErrorMsg(
         `Contact form service key is not configured. Please email ${PROFILE.email} directly.`
       );
       return;
     }
+
+    if (submitAbortRef.current) {
+      submitAbortRef.current.abort();
+    }
+    const controller = new AbortController();
+    submitAbortRef.current = controller;
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, SUBMIT_TIMEOUT_MS);
 
     setIsSubmitting(true);
     try {
@@ -109,8 +142,10 @@ export default function ContactSection() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: controller.signal,
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
+          botcheck: "",
           name: trimmedName,
           email: trimmedEmail,
           message: trimmedMessage,
@@ -132,11 +167,20 @@ export default function ContactSection() {
             `Could not submit your message right now. Please copy ${PROFILE.email} and email directly.`
         );
       }
-    } catch {
+    } catch (err) {
+      if (err?.name === "AbortError" && !timedOut) {
+        return;
+      }
       setErrorMsg(
-        `Network error while sending your message. Please copy ${PROFILE.email} and email directly.`
+        timedOut
+          ? `Request timed out while sending your message. Please copy ${PROFILE.email} and email directly.`
+          : `Network error while sending your message. Please copy ${PROFILE.email} and email directly.`
       );
     } finally {
+      clearTimeout(timeoutId);
+      if (submitAbortRef.current === controller) {
+        submitAbortRef.current = null;
+      }
       setIsSubmitting(false);
     }
   }
@@ -184,11 +228,21 @@ export default function ContactSection() {
                 <button
                   id="contact-copy-email-btn"
                   type="button"
+                  aria-label={
+                    copied
+                      ? `Copied ${PROFILE.email}`
+                      : `Copy ${PROFILE.email}`
+                  }
                   onClick={handleCopyEmail}
                   className="bg-neo-white border-2 border-black px-3 py-1.5 font-mono text-xs font-bold hover:bg-neo-green transition-colors shadow-hard-sm cursor-hover"
                 >
                   {copied ? "COPIED!" : "COPY"}
                 </button>
+                <span className="sr-only" aria-live="polite">
+                  {copied || fallbackCopied
+                    ? `${PROFILE.email} copied to clipboard.`
+                    : ""}
+                </span>
               </div>
 
               <div className="flex items-center gap-3">
@@ -227,6 +281,16 @@ export default function ContactSection() {
             noValidate
             className="space-y-4 bg-gray-50 p-4 sm:p-6 border-2 border-black"
           >
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              tabIndex={-1}
+              aria-hidden="true"
+              autoComplete="off"
+              className="hidden"
+            />
             <div className="flex flex-col">
               <label
                 htmlFor="contact-name"
@@ -239,6 +303,7 @@ export default function ContactSection() {
                 id="contact-name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
@@ -266,6 +331,7 @@ export default function ContactSection() {
                 id="contact-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -332,6 +398,7 @@ export default function ContactSection() {
               <p
                 id="contact-status-box"
                 role="status"
+                aria-live="polite"
                 className="font-mono text-xs font-bold text-black bg-neo-green/30 border-2 border-black p-3"
               >
                 {statusMsg}
