@@ -29,6 +29,7 @@ export default function Home() {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("active");
+              revealObs?.unobserve(entry.target);
             }
           });
         },
@@ -37,8 +38,10 @@ export default function Home() {
       revealEls.forEach((el) => revealObs.observe(el));
     }
 
-    // Scroll progress bar
-    function onScroll() {
+    // Scroll progress bar (rAF-throttled + initial mount sync)
+    let scrollRafId = null;
+    function updateProgressBar() {
+      scrollRafId = null;
       const s = document.body.scrollTop || document.documentElement.scrollTop;
       const h =
         document.documentElement.scrollHeight -
@@ -48,6 +51,11 @@ export default function Home() {
         bar.style.width = `${Math.min(100, (s / h) * 100)}%`;
       }
     }
+    function onScroll() {
+      if (scrollRafId !== null) return;
+      scrollRafId = window.requestAnimationFrame(updateProgressBar);
+    }
+    updateProgressBar();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Custom cursor (desktop with fine pointer and motion enabled only)
@@ -97,6 +105,7 @@ export default function Home() {
 
     return () => {
       if (revealObs) revealObs.disconnect();
+      if (scrollRafId !== null) window.cancelAnimationFrame(scrollRafId);
       window.removeEventListener("scroll", onScroll);
       if (isFinePointer && cursor) {
         document.removeEventListener("mousemove", onMouseMove);
