@@ -79,11 +79,13 @@
 
 ---
 
-### DAY 6 — Footer, Interactive Widgets & Animations *(Target: ~6–8 commits)*
-- Verify `ContactSection` Web3Forms honeypot/spam protection and accessible status focus announcements alongside existing error/copy fallback.
-- Refactor `public/js/search-widget.js` with arrow-key navigation (`ArrowUp`/`ArrowDown`/`Enter`), `aria-activedescendant`, and focus trap.
-- Refactor `public/js/assistant-widget.js` keyboard handling, `Escape` close + focus return, and accurate project/experience prompt shortcuts.
-- Polish `Footer.jsx` layout balance, touch targets, and scroll-reveal / progress-bar behavior in `app/page.js`.
+### DAY 6 — Footer, Interactive Widgets & Animations *(2026-12-18 — Completed on `deployment` under strict Design Freeze, `6` Commits)*
+- [x] Harden `ContactSection.jsx` with `10000ms` `AbortController` Web3Forms timeout + unmount timer cleanup, hidden `botcheck` honeypot guard, `autoComplete`, `aria-live="polite"` status/copy feedback (`15e6230`).
+- [x] Improve `Footer.jsx` and `app/page.js`: `aria-label="Site footer"`, `<nav aria-labelledby="footer-nav-heading">`, WCAG Label-in-Name social `aria-label`s, initial rAF-throttled `#progressBar` sync, and `revealObs.unobserve()` on revealed elements (`291b392`).
+- [x] Upgrade `public/js/search-widget.js` with `combobox`/`listbox`/`option`/`aria-activedescendant`, live result count status, `Tab`/`Shift+Tab` dialog focus trap, focus restoration, and `@media (prefers-reduced-motion: reduce)` guards (`5cf2715`).
+- [x] Upgrade `public/js/assistant-widget.js` with `aria-expanded` trigger state, `Escape` close + focus return, `role="log" aria-live="polite"` transcript, and reduced-motion scroll guard (`72feea4`).
+- [x] Add `scripts/verify_day6.mjs` testing `out/` across `375px` & `1440px` for validation focus, Web3Forms honeypot block & mocked `200`/`500` flows, Search focus trap/`ArrowDown`/`Escape`, Assistant query/`Escape`, Footer landmarks, `#progressBar`, and `axe-core` audit (`e3ead32`).
+- *(Visible UI layout, touch-target padding, or copy changes remain excluded per strict Design Freeze.)*
 
 ---
 

@@ -20,10 +20,11 @@
 | **Day 3 Restart Commits on `deployment` (`2026-12-15`, strict Design Freeze)** | `8` (`695a14b` Mobile timeline dot axis alignment; `6a6990e` Below-fold anchor scroll-margin clearance; `b70737e` Deterministic `EXPERIENCES`/`ACHIEVEMENTS` IDs; `a9c7a27` Non-visual ARIA landmark/heading/list semantics; `77dc855` `verify_portfolio_data.mjs` schema/asset/Design-Freeze invariants; `1952d3d` `verify_day3.mjs` multi-viewport CDP regression suite; `1e89a51` Day 3 restart tracking; `ecd6f1e` Day 3 closure `axe-core` & parity audit log) |
 | **Day 4 Commits on `deployment` (`2026-12-16`, strict Design Freeze)** | `6` (`1c1c37c` Intrinsic project image dimensions; `77577a7` Pure `ProjectCard` extraction; `29b2d4e` `aria-controls`, semantic `<ul>/<li><span>` tech lists, `decoding="async"`, and reveal-active safety; `00208cf` Disk image header & project invariant assertions; `d71a551` `verify_day4.mjs` multi-viewport, Search auto-expand & `#projects` `axe-core` suite; Day 4 docs closure) |
 | **Day 5 Commits on `deployment` (`2026-12-17`, strict Design Freeze)** | `5` (`8c41208` GitHub API/heatmap `7000ms` timeout, abort cleanup & 5-min `sessionStorage` cache; `f1fc832` CodingStats `aria-labelledby`/`aria-live`/`role="img"`/`role="status"` & Hero CTA `role="group"`; `1cd58c1` `verify_portfolio_data.mjs` Achievement/Profile/Resume `%PDF-` checks; `1a68a8a` `verify_day5.mjs` headless CDP cache/fallback/`axe-core`/resume suite; Day 5 docs closure) |
-| **Core 10-Day Roadmap Progress (`Days 1–5`)** | **`40` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 on `deployment`) |
+| **Day 6 Commits on `deployment` (`2026-12-18`, strict Design Freeze)** | `6` (`15e6230` Contact Web3Forms `10s` timeout, honeypot & copy ARIA; `291b392` Footer nav/profile ARIA & rAF scroll/reveal unobserve; `5cf2715` Search combobox/listbox, focus trap & return; `72feea4` Assistant `Escape` close, `aria-expanded` & `role="log"`; `e3ead32` `verify_day6.mjs` headless CDP suite; Day 6 docs closure) |
+| **Core 10-Day Roadmap Progress (`Days 1–6`)** | **`46` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 on `deployment`) |
 | **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Commits on `deployment`** | `90` (`1` baseline + `40` roadmap + `49` independent) |
-| **Active Stage Completed** | **DAY 5 — Strictly Non-Visual Achievements, Coding Profiles & Resume Resilience (`deployment`)** (`2026-12-17`) |
+| **Total Commits on `deployment`** | `96` (`1` baseline + `46` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 6 — Strictly Non-Visual Footer, Interactive Widgets, Contact & Scroll Resilience (`deployment`)** (`2026-12-18`) |
 
 ---
 
@@ -269,5 +270,16 @@
 
 ---
 
-## Upcoming — DAY 6 Plan (`deployment` branch, Strict Design Freeze)
-**Focus:** Non-visual form/widget reliability, keyboard trapping/navigation in search/assistant widgets (`public/js/`), Contact Web3Forms honeypot/validation/error-focus verification, and Footer accessibility on `deployment` without changing approved UI/content unless explicitly approved.
+## Completed — DAY 6 Report on `deployment` (`2026-12-18`, `6` Commits, Strict Design Freeze)
+**Focus:** Non-visual form/widget reliability, WAI-ARIA combobox/dialog keyboard trapping & focus restoration, Contact Web3Forms timeout/honeypot protection, Footer landmark semantics, and scroll-observer efficiency.
+- **`15e6230`:** Added `10000ms` `AbortController` timeout + unmount timer/abort cleanup, hidden `botcheck` honeypot check, `autoComplete="name"`/`"email"`, label-aligned copy `aria-label`, and `aria-live="polite"` copy/status feedback in `app/components/ContactSection.jsx`.
+- **`291b392`:** Added `<footer aria-label="Site footer">`, `<nav aria-labelledby="footer-nav-heading">`, Label-in-Name profile `aria-label`s in `app/components/Footer.jsx`, plus initial rAF-throttled `#progressBar` sync and `revealObs.unobserve()` in `app/page.js`.
+- **`5cf2715`:** Added `aria-haspopup`/`aria-controls`/`aria-expanded` on `#search-trigger-btn`, `role="combobox"`/`aria-controls`/`aria-activedescendant` + `role="listbox"`/`role="option"`/`aria-selected` + live result counts, `Tab`/`Shift+Tab` dialog focus trap, previous-focus return, and `@media (prefers-reduced-motion: reduce)` CSS/scroll guards in `public/js/search-widget.js`.
+- **`72feea4`:** Added `aria-haspopup`/`aria-controls`/`aria-expanded`, `aria-hidden` panel toggling, `Escape` key handler restoring trigger focus, `role="log" aria-live="polite"` transcript, input `aria-label`, and reduced-motion scroll guard in `public/js/assistant-widget.js`.
+- **`e3ead32`:** Added `scripts/verify_day6.mjs` verifying `out/` at `375×812` & `1440×900` (`overflowX: false`, Footer landmarks/links, `progressWidth >= 85%`, empty validation focus, honeypot blocking fetch, Web3Forms mocked `200`/`500`, Search `ArrowDown`/`Shift+Tab`/`Escape` focus return, Assistant query/`Escape` focus return, and `0` structural/ARIA `axe-core` violations inside `#contact` and `footer`).
+- **Verification & Branch Parity:** `npm run lint`, `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, `verify_day3.mjs`, `verify_day4.mjs`, `verify_day5.mjs`, and `verify_day6.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Upcoming — DAY 7 Plan (`deployment` branch, Strict Design Freeze)
+**Focus:** Non-visual responsive layout verification across viewports (`320px–1440px`), semantic landmark & contrast/touch-target audit reporting, custom static `404` review (with explicit user approval needed for any visible UI changes), and end-to-end keyboard focus verification on `deployment`.
