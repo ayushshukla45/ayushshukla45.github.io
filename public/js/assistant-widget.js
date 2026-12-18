@@ -120,9 +120,18 @@
         animation: none !important;
       }
       #assistant-panel,
-      .assistant-msg-row {
+      .assistant-msg-row,
+      .assistant-chip,
+      #assistant-trigger-btn {
         animation: none !important;
+        transition: none !important;
       }
+    }
+    #assistant-close:focus-visible,
+    .assistant-chip:focus-visible,
+    #assistant-send:focus-visible {
+      outline: 3px solid #3B82F6;
+      outline-offset: 2px;
     }
     #assistant-close {
       background: #FF2A2A;
@@ -250,6 +259,16 @@
   `;
   document.head.appendChild(style);
 
+  function prefersReducedMotion() {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  let lastFocusedEl = null;
+
   function buildUI() {
     if (document.getElementById("assistant-trigger-btn")) return;
 
@@ -257,6 +276,9 @@
     btn.id = "assistant-trigger-btn";
     btn.type = "button";
     btn.setAttribute("aria-label", "Open portfolio guide");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-controls", "assistant-panel");
+    btn.setAttribute("aria-expanded", "false");
     btn.title = "Quick Portfolio Guide";
     btn.className =
       "hidden min-[1440px]:flex fixed bottom-4 right-1 min-[1520px]:right-4 z-[9998] w-12 h-12 p-2.5 rounded-full bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-all items-center justify-center cursor-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2";
@@ -269,6 +291,8 @@
     const panel = document.createElement("div");
     panel.id = "assistant-panel";
     panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "false");
+    panel.setAttribute("aria-hidden", "true");
     panel.setAttribute("aria-label", "Portfolio quick guide");
     panel.innerHTML = `
       <div id="assistant-header">
@@ -281,11 +305,12 @@
         </div>
         <button id="assistant-close" type="button" aria-label="Close guide">&times;</button>
       </div>
-      <div id="assistant-messages"></div>
+      <div id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Portfolio guide conversation"></div>
       <div id="assistant-input-row">
         <input
           id="assistant-input"
           type="text"
+          aria-label="Ask about Ayush's portfolio"
           placeholder="Ask about projects, skills, resume..."
           autocomplete="off"
           spellcheck="false"
@@ -296,13 +321,24 @@
     document.body.appendChild(panel);
 
     btn.addEventListener("click", toggleAssistant);
-    document.getElementById("assistant-close").addEventListener("click", closeAssistant);
-    document.getElementById("assistant-send").addEventListener("click", handleSend);
+    document
+      .getElementById("assistant-close")
+      .addEventListener("click", () => closeAssistant({ restoreFocus: true }));
+    document
+      .getElementById("assistant-send")
+      .addEventListener("click", handleSend);
 
     document.addEventListener("click", (e) => {
       if (!panel.classList.contains("open")) return;
       if (!panel.contains(e.target) && !btn.contains(e.target)) {
-        closeAssistant();
+        closeAssistant({ restoreFocus: false });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel.classList.contains("open")) {
+        e.preventDefault();
+        closeAssistant({ restoreFocus: true });
       }
     });
 
@@ -313,14 +349,26 @@
 
   function toggleAssistant() {
     const panel = document.getElementById("assistant-panel");
-    if (panel.classList.contains("open")) closeAssistant();
-    else openAssistant();
+    if (panel.classList.contains("open")) {
+      closeAssistant({ restoreFocus: true });
+    } else {
+      openAssistant();
+    }
   }
 
   let greeted = false;
   function openAssistant() {
     const panel = document.getElementById("assistant-panel");
+    const trigger = document.getElementById("assistant-trigger-btn");
+    if (!panel.classList.contains("open")) {
+      lastFocusedEl =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    }
     panel.classList.add("open");
+    panel.setAttribute("aria-hidden", "false");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
     const dot = document.getElementById("assistant-trigger-dot");
     if (dot) dot.remove();
     if (!greeted) {
@@ -330,11 +378,30 @@
         defaultChips()
       );
     }
-    setTimeout(() => document.getElementById("assistant-input").focus(), 80);
+    setTimeout(() => document.getElementById("assistant-input")?.focus(), 80);
   }
 
-  function closeAssistant() {
-    document.getElementById("assistant-panel").classList.remove("open");
+  function closeAssistant(options) {
+    const panel = document.getElementById("assistant-panel");
+    const trigger = document.getElementById("assistant-trigger-btn");
+    const wasOpen = panel.classList.contains("open");
+    const restoreFocus =
+      !options || options.restoreFocus !== false;
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden", "true");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    if (
+      wasOpen &&
+      restoreFocus &&
+      lastFocusedEl &&
+      document.contains(lastFocusedEl) &&
+      typeof lastFocusedEl.focus === "function"
+    ) {
+      lastFocusedEl.focus();
+    } else if (wasOpen && restoreFocus && trigger) {
+      trigger.focus();
+    }
+    lastFocusedEl = null;
   }
 
   function scrollToBottom() {
@@ -384,19 +451,29 @@
   }
 
   function jumpTo(item) {
-    closeAssistant();
+    closeAssistant({ restoreFocus: false });
     if (window.PortfolioSearch && window.PortfolioSearch.jumpToResult) {
       window.PortfolioSearch.jumpToResult(item);
     } else if (item && item.sectionId) {
       const el = document.getElementById(item.sectionId);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) {
+        el.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+      }
     }
   }
 
   function scrollToSection(id) {
-    closeAssistant();
+    closeAssistant({ restoreFocus: false });
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      el.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+    }
   }
 
   function itemsBySection(sectionName, limit) {
@@ -493,7 +570,7 @@
           {
             label: "Download Resume PDF",
             action: () => {
-              closeAssistant();
+              closeAssistant({ restoreFocus: false });
               window.open("/Assets/Resume/Ayush_Shukla_Resume.pdf", "_blank");
             },
           },
