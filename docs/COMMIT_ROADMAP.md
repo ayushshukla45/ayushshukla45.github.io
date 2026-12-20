@@ -115,8 +115,9 @@
 
 ---
 
-### DAY 10 — GitHub Pages Deployment, Final QA, Verification & Documentation *(Target: ~6–8 commits)*
-- Verify `workflow` OAuth scope with owner, pass `NEXT_PUBLIC_WEB3FORMS_KEY` in GitHub Actions build env, and push `.github/workflows/deploy.yml` cleanly.
-- Verify GitHub Pages workflow run (`actions/upload-pages-artifact`, `actions/deploy-pages`) builds and deploys `out/` cleanly to `https://ayushshukla45.github.io`.
-- Run post-deploy live URL checks (HTML metadata, OG tags, favicon, `robots.txt`, `sitemap.xml`, Resume PDF download, responsive layout, zero console errors).
-- Finalize `README.md`, `docs/DEVELOPMENT_PROGRESS.md`, `docs/COMMIT_ROADMAP.md`, and tag production release milestone.
+### DAY 10 — Final QA, Live Verification, Release Decision & Documentation *(2026-12-20 — Completed on `deployment` under strict Design Freeze, `5` Commits)*
+- [x] Add `scripts/verify_live.mjs` and `npm run verify:live` verifying live HTTPS assets (`/`, `/robots.txt`, `/sitemap.xml`, `/og-image.png`, `/favicon.svg`, `/Assets/Resume/Ayush_Shukla_Resume.pdf` `%PDF-`), zero console errors, `375px`/`1440px` rendering, and Vercel Preview SSO detection (`ecd8d83`).
+- [x] Update `README.md` with local `.env.local` / `NEXT_PUBLIC_WEB3FORMS_KEY` setup, full `npm run verify*` suite docs, and `main` vs `deployment` branch governance (`4a73f72`).
+- [x] Add `docs/DAY10_RELEASE_DECISION.md` documenting exact `main` (`df5468c` / `a9430c5`) vs `deployment` comparison, `git merge -s ours` ancestry/tree/contribution/Vercel technical analysis, and `.github/workflows/deploy.yml` prerequisites (`ceac71b`).
+- [x] Eliminate React hydration timing race in `scripts/verify_day7.mjs` and pass full end-to-end `npm run verify` + `npm run verify:links` + `npm run verify:live` suite cleanly (`b2f6e41`).
+- *(Deferred awaiting explicit owner decision: merging `deployment` into `main` (standard vs `-s ours`), and pushing `.github/workflows/deploy.yml` with `workflow` OAuth scope + `NEXT_PUBLIC_WEB3FORMS_KEY` GitHub Actions secret/variable.)*

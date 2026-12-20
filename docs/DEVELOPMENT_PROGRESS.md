@@ -23,11 +23,12 @@
 | **Day 6 Commits on `deployment` (`2026-12-18`, strict Design Freeze)** | `6` (`15e6230` Contact Web3Forms `10s` timeout, honeypot & copy ARIA; `291b392` Footer nav/profile ARIA & rAF scroll/reveal unobserve; `5cf2715` Search combobox/listbox, focus trap & return; `72feea4` Assistant `Escape` close, `aria-expanded` & `role="log"`; `e3ead32` `verify_day6.mjs` headless CDP suite; Day 6 docs closure) |
 | **Day 8 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `6` (`aa5c27f` Self-hosted `next/font/google` & zero lint warnings; `2490f3f` Person+WebSite JSON-LD `@graph`, `robots`/OG tags & `sitemap.xml` `lastmod`; `3692765` Hero portrait `preload`, `decoding="sync"` & `fetchPriority="high"`; `d86484c` `verify_portfolio_data.mjs` OG/favicon/robots/sitemap checks; `c56c4b0` `verify_day8.mjs` headless SEO/WOFF2/CLS suite; `1483f60` Day 8 docs closure) |
 | **Day 7 Non-Visual Commits on `deployment` (`2026-12-20`, strict Design Freeze; caught up after Day 8 per `day 7 start we missed`)** | `4` (`3c585f5` `<header>` landmark, mobile/tablet dialog ARIA & yellow mobile-menu focus rings; `cc9260a` Broad `:focus-visible` selectors & `#mobile-menu` scroll containment; `17392f3` `verify_day7.mjs` 9-viewport, landmark, mobile-menu trap & full-document `axe-core` suite; `0585205` Day 7 docs closure) |
-| **Day 9 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `4` (`b0cf577` Widget `noopener,noreferrer` `window.open` & entity-safe `escapeHtml` search hardening; `5110f21` Live `13`-URL `verify_links.mjs` & `npm run verify*` scripts; `5a4a902` `verify_day9.mjs` secret/map/hash-link/XSS/security suite; Day 9 docs closure) |
-| **Core 10-Day Roadmap Progress (`Days 1–9`)** | **`60` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 + `4` Day 9 on `deployment`) |
+| **Day 9 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `4` (`b0cf577` Widget `noopener,noreferrer` `window.open` & entity-safe `escapeHtml` search hardening; `5110f21` Live `13`-URL `verify_links.mjs` & `npm run verify*` scripts; `5a4a902` `verify_day9.mjs` secret/map/hash-link/XSS/security suite; `03ad585` Day 9 docs closure) |
+| **Day 10 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `5` (`ecd8d83` Live HTTPS QA script `verify_live.mjs` & `verify:live`; `4a73f72` `README.md` setup, QA commands & branch guide; `ceac71b` `DAY10_RELEASE_DECISION.md` comparison & `ours` strategy analysis; `b2f6e41` `verify_day7.mjs` deterministic hydration wait; Day 10 closure docs) |
+| **Core 10-Day Roadmap Progress (`Days 1–10`)** | **`65` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 + `4` Day 9 + `5` Day 10 on `deployment`) |
 | **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Commits on `deployment`** | `110` (`1` baseline + `60` roadmap + `49` independent) |
-| **Active Stage Completed** | **DAY 9 — Strictly Non-Visual Security, Link Integrity, `npm` Verification Scripts & Static Audit (`deployment`)** (`2026-12-20`) |
+| **Total Commits on `deployment`** | `115` (`1` baseline + `65` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 10 — Final QA, Live Verification, Documentation & Branch Release Decision Ready (`deployment`; `main` Untouched)** (`2026-12-20`) |
 
 ---
 
@@ -316,9 +317,15 @@
 - **Advisory Findings (`no unapproved UI/major-upgrade changes`):**
   - `npm audit --omit=dev`: `3` advisories (`next@14.2.35`, `postcss`, `source-map-js`; `npm audit fix --force` requires breaking `next@16` jump); static `output: "export"` deployment has no Next.js server/Image Optimizer/Server Actions runtime exposed.
   - External Demo Note: `diabetes-prediction` Streamlit Cloud URL returns HTTP `303` to `share.streamlit.io/-/auth/` (owner may optionally verify/wake app before Day 10 release).
-- **Verification & Branch Parity:** `npm run verify` (`lint` + `build` + `verify:data` + `verify_day3..day9`) and `npm run verify:links` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+- **`03ad585`:** Recorded Day 9 verification and security findings.
 
 ---
 
-## Upcoming — DAY 10 Plan (`deployment` branch, Strict Design Freeze)
-**Focus:** Final QA checklist, deployment workflow review (`.github/workflows/deploy.yml` stays untracked unless explicitly authorized with `workflow` OAuth scope), Vercel preview verification, and side-by-side `main` vs `deployment` comparison summary for owner decision.
+## Completed — DAY 10 Report on `deployment` (`2026-12-20`, `5` Commits, Strict Design Freeze)
+**Focus:** End-to-end live verification tooling, repository documentation, ancestry/tree parity checks, and final release decision preparation without auto-merging `deployment` into `main` or modifying `.github/workflows/deploy.yml`.
+- **`ecd8d83`:** Added `scripts/verify_live.mjs` and `npm run verify:live` validating live Vercel Production (`https://ayushshukla45-github-io.vercel.app`: HTTP `200`, `83,733B` HTML, `218,383B` `%PDF-` Resume, `0` console errors, `overflowX: false` at `375px` & `1440px`) and cleanly detecting Vercel Preview SSO (`302 -> vercel.com/sso-api`) on `deployment` preview URLs.
+- **`4a73f72`:** Updated `README.md` with `.env.local` / `NEXT_PUBLIC_WEB3FORMS_KEY` setup, full `npm run verify*` suite usage, `main` vs `deployment` branch structure, and GitHub Pages prerequisites.
+- **`ceac71b`:** Created `docs/DAY10_RELEASE_DECISION.md` detailing side-by-side `main` (`df5468c` / `a9430c5`) vs `deployment` improvements, verified git ancestry (`merge-base = a9430c5`), `0`-file tree parity between `a9430c5` and `origin/main`, full `git merge -s ours` contribution/Vercel analysis, and `.github/workflows/deploy.yml` scope requirements (`gh` currently lacks `workflow` OAuth scope).
+- **`b2f6e41`:** Eliminated React hydration timing flakiness in `scripts/verify_day7.mjs` during sequential full-suite runs.
+- **10-Day Lifecycle Summary:** Completed Days 1–10 cleanly with **`65` core roadmap commits** (+ `49` independent edits + `1` baseline = **`115`** commits on `deployment`), `0` ESLint warnings/errors, `0` non-contrast `axe-core` violations across the full document, `0` horizontal overflow across `320px–1440px`, `13/13` verified external URLs, and **`0` unauthorized changes to production `main` (`df5468c`)**.
+- **Verification & Branch Parity:** `npm run verify` (`lint` + `build` + `verify:data` + `verify_day3..day9`), `npm run verify:links`, and `npm run verify:live` all passed cleanly. Awaiting owner instruction on normal merge (`deployment -> main`), history-only `-s ours` merge, or keeping branches separate.
