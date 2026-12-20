@@ -89,7 +89,7 @@
 
 ---
 
-### DAY 7 — Mobile, Tablet & Desktop Responsiveness, Accessibility & UI Refinement *(Target: ~9–11 commits)*
+### DAY 7 — Mobile, Tablet & Desktop Responsiveness, Accessibility & UI Refinement *(Skipped directly to Day 8 per user instruction `day 8 start`; UI-modifying touch-target padding, color contrast, and custom `404` items remain deferred under strict Design Freeze)*
 - Audit & fix layout overflow (`320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`) across all sections and floating widgets.
 - Audit touch target minimum dimensions (`>= 44x44px`) on nav links, social badges, footer links, and search/assistant triggers.
 - Enforce WCAG AA text/background contrast across yellow, pink, green, blue, and dark surface badges.
@@ -98,11 +98,13 @@
 
 ---
 
-### DAY 8 — SEO, Metadata, Open Graph, Performance & Asset Optimization *(Target: ~8–10 commits)*
-- Eliminate `@next/next/no-page-custom-font` ESLint warning cleanly while keeping typography consistent across React and vanilla JS widgets.
-- Optimize/compress `public/Assets/projects/*.png` and add explicit `width`/`height` dimensions to prevent image layout shifts.
-- Refine `app/layout.js` Open Graph tags, canonical URLs, JSON-LD `Person` & `WebSite` schema, and `sitemap.xml` `lastmod` accuracy.
-- Audit Remix Icon loading/subsetting or `preconnect` headers and measure Next.js `First Load JS` budget per route.
+### DAY 8 — SEO, Metadata, Open Graph, Performance & Asset Optimization *(2026-12-20 — Completed on `deployment` under strict Design Freeze, `6` Commits)*
+- [x] Migrate `Space Grotesk` & `JetBrains Mono` to self-hosted `next/font/google` (`--font-space-grotesk`, `--font-jetbrains-mono`), eliminate `@next/next/no-page-custom-font` ESLint warning (`0` warnings/errors), remove `fonts.googleapis.com`/`fonts.gstatic.com` tags, add `cdn.jsdelivr.net` `preconnect`, and align Tailwind/widget font stacks (`aa5c27f`).
+- [x] Single-source SEO metadata from `PROFILE`, add `robots` (`max-image-preview: large`), Open Graph `siteName`/`locale`/`type`, Person + WebSite `@graph` JSON-LD, and `<lastmod>2026-12-20</lastmod>` in `public/sitemap.xml` (`2490f3f`).
+- [x] Add above-the-fold `<link rel="preload" as="image" href="/Assets/profile/ayush-portrait.jpg">` in `app/layout.js` and `fetchPriority="high"` + `decoding="sync"` on hero portrait `<img>` (`3692765`).
+- [x] Extend `scripts/verify_portfolio_data.mjs` to validate `963×963` portrait dimensions, `1200×630` `og-image.png`, `favicon.svg`, `robots.txt`, and `sitemap.xml` (`d86484c`).
+- [x] Add `scripts/verify_day8.mjs` verifying HTTP `200` SEO endpoints, `9` self-hosted `.woff2` assets, `0` Google Fonts links, JSON-LD `@graph`, `fetchPriority="high"`, `CLS` (`0` mobile / `0.0067` desktop), and zero console errors (`c56c4b0`).
+- *(Next.js `/` First Load JS remains `108 kB`; lossless visual quality preserved without altering project image dimensions under Design Freeze.)*
 
 ---
 
