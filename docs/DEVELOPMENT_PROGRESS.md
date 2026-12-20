@@ -22,11 +22,12 @@
 | **Day 5 Commits on `deployment` (`2026-12-17`, strict Design Freeze)** | `5` (`8c41208` GitHub API/heatmap `7000ms` timeout, abort cleanup & 5-min `sessionStorage` cache; `f1fc832` CodingStats `aria-labelledby`/`aria-live`/`role="img"`/`role="status"` & Hero CTA `role="group"`; `1cd58c1` `verify_portfolio_data.mjs` Achievement/Profile/Resume `%PDF-` checks; `1a68a8a` `verify_day5.mjs` headless CDP cache/fallback/`axe-core`/resume suite; Day 5 docs closure) |
 | **Day 6 Commits on `deployment` (`2026-12-18`, strict Design Freeze)** | `6` (`15e6230` Contact Web3Forms `10s` timeout, honeypot & copy ARIA; `291b392` Footer nav/profile ARIA & rAF scroll/reveal unobserve; `5cf2715` Search combobox/listbox, focus trap & return; `72feea4` Assistant `Escape` close, `aria-expanded` & `role="log"`; `e3ead32` `verify_day6.mjs` headless CDP suite; Day 6 docs closure) |
 | **Day 8 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `6` (`aa5c27f` Self-hosted `next/font/google` & zero lint warnings; `2490f3f` Person+WebSite JSON-LD `@graph`, `robots`/OG tags & `sitemap.xml` `lastmod`; `3692765` Hero portrait `preload`, `decoding="sync"` & `fetchPriority="high"`; `d86484c` `verify_portfolio_data.mjs` OG/favicon/robots/sitemap checks; `c56c4b0` `verify_day8.mjs` headless SEO/WOFF2/CLS suite; `1483f60` Day 8 docs closure) |
-| **Day 7 Non-Visual Commits on `deployment` (`2026-12-20`, strict Design Freeze; caught up after Day 8 per `day 7 start we missed`)** | `4` (`3c585f5` `<header>` landmark, mobile/tablet dialog ARIA & yellow mobile-menu focus rings; `cc9260a` Broad `:focus-visible` selectors & `#mobile-menu` scroll containment; `17392f3` `verify_day7.mjs` 9-viewport, landmark, mobile-menu trap & full-document `axe-core` suite; Day 7 docs closure) |
-| **Core 10-Day Roadmap Progress (`Days 1–8`)** | **`56` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 on `deployment`) |
+| **Day 7 Non-Visual Commits on `deployment` (`2026-12-20`, strict Design Freeze; caught up after Day 8 per `day 7 start we missed`)** | `4` (`3c585f5` `<header>` landmark, mobile/tablet dialog ARIA & yellow mobile-menu focus rings; `cc9260a` Broad `:focus-visible` selectors & `#mobile-menu` scroll containment; `17392f3` `verify_day7.mjs` 9-viewport, landmark, mobile-menu trap & full-document `axe-core` suite; `0585205` Day 7 docs closure) |
+| **Day 9 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `4` (`b0cf577` Widget `noopener,noreferrer` `window.open` & entity-safe `escapeHtml` search hardening; `5110f21` Live `13`-URL `verify_links.mjs` & `npm run verify*` scripts; `5a4a902` `verify_day9.mjs` secret/map/hash-link/XSS/security suite; Day 9 docs closure) |
+| **Core 10-Day Roadmap Progress (`Days 1–9`)** | **`60` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 + `4` Day 9 on `deployment`) |
 | **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Commits on `deployment`** | `106` (`1` baseline + `56` roadmap + `49` independent) |
-| **Active Stage Completed** | **DAY 7 (Catch-Up) — Strictly Non-Visual 9-Viewport Responsiveness, `<header>` Landmark, Focus & Full-Page Accessibility Audit (`deployment`)** (`2026-12-20`) |
+| **Total Commits on `deployment`** | `110` (`1` baseline + `60` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 9 — Strictly Non-Visual Security, Link Integrity, `npm` Verification Scripts & Static Audit (`deployment`)** (`2026-12-20`) |
 
 ---
 
@@ -303,9 +304,21 @@
   - Pre-existing `color-contrast`: `2` flagged elements (`bg-neo-blue` white text & `#projects-heading` white text on `#FBFF48`).
   - Pre-existing `< 44×44px` compact links/chips (`advisorySub44Count`: `22–31` depending on desktop vs mobile breakpoint).
   - Static 404: default exported `out/404.html` verified present (custom Neo-Brutalist `app/not-found.js` deferred under Design Freeze).
-- **Verification & Branch Parity:** `npm run lint` (`0` errors, `0` warnings), `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, and `verify_day3.mjs` through `verify_day8.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+- **`0585205`:** Recorded Day 7 catch-up report, commit list, and deferred Design-Freeze visual findings.
 
 ---
 
-## Upcoming — DAY 9 Plan (`deployment` branch, Strict Design Freeze)
-**Focus:** Non-visual security audit (CSP/secret scanning across `out/`, `rel="noopener noreferrer"` coverage), external HTTP link reachability audit across projects/profiles, regression coverage, and production build checks on `deployment`.
+## Completed — DAY 9 Report on `deployment` (`2026-12-20`, `4` Commits, Strict Design Freeze)
+**Focus:** Security hygiene, external HTTP link verification, XSS escaping, reverse-tabnabbing prevention, dependency audit, and unified `npm run verify` script orchestration on `deployment`.
+- **`b0cf577`:** Added `"noopener,noreferrer"` third argument to `window.open` in `public/js/assistant-widget.js` and replaced partial `<`/`>` escaping with full `escapeHtml()` + raw-slice `highlight()` in `public/js/search-widget.js`.
+- **`5110f21`:** Added `scripts/verify_links.mjs` testing all `13` external URLs (`PROFILE.socials`, project GitHub/live demos, `CODING_PROFILES`, Remix Icon CDN) with cookie-auth redirect (`303 -> share.streamlit.io/-/auth/`) & bot-protection (`999`/`403`) awareness (`checked=13, failures=0`), and added `verify`, `verify:data`, `verify:links`, and `verify:e2e` scripts to `package.json`.
+- **`5a4a902`:** Added `scripts/verify_day9.mjs` verifying zero source maps or secret patterns across `21` exported `out/` HTML/JS files, zero legacy owner strings, `.env.local` gitignore/untracked safety, `100%` `rel="noopener noreferrer"` across `21` `target="_blank"` anchors, `23` valid `#anchor` links, `0` local `>= 400` responses, live Search XSS & entity-highlight tests, and Assistant `window.open` `"noopener,noreferrer"` enforcement.
+- **Advisory Findings (`no unapproved UI/major-upgrade changes`):**
+  - `npm audit --omit=dev`: `3` advisories (`next@14.2.35`, `postcss`, `source-map-js`; `npm audit fix --force` requires breaking `next@16` jump); static `output: "export"` deployment has no Next.js server/Image Optimizer/Server Actions runtime exposed.
+  - External Demo Note: `diabetes-prediction` Streamlit Cloud URL returns HTTP `303` to `share.streamlit.io/-/auth/` (owner may optionally verify/wake app before Day 10 release).
+- **Verification & Branch Parity:** `npm run verify` (`lint` + `build` + `verify:data` + `verify_day3..day9`) and `npm run verify:links` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Upcoming — DAY 10 Plan (`deployment` branch, Strict Design Freeze)
+**Focus:** Final QA checklist, deployment workflow review (`.github/workflows/deploy.yml` stays untracked unless explicitly authorized with `workflow` OAuth scope), Vercel preview verification, and side-by-side `main` vs `deployment` comparison summary for owner decision.

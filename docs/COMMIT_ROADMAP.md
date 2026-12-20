@@ -107,11 +107,11 @@
 
 ---
 
-### DAY 9 — Code Quality, Security, Link Verification, Browser Testing & Build Fixes *(Target: ~9–11 commits)*
-- Add lightweight data integrity check script verifying `app/data/portfolio.js` (no missing local files, valid URLs, required fields).
-- Add Playwright/automated static-build smoke checks on exported `out/` (zero console errors, desktop/mobile screenshots, zero broken internal links, resume download `200`).
-- Perform HTTP link check across all external profile/project URLs and remove or annotate dead third-party links cleanly.
-- Audit static HTML/JS output for exposed secrets, `rel="noopener noreferrer"`, and CSP readiness, fixing every lint/build warning.
+### DAY 9 — Code Quality, Security, Link Verification, Browser Testing & Build Fixes *(2026-12-20 — Completed on `deployment` under strict Design Freeze, `4` Commits)*
+- [x] Security hardening in widgets: pass `"noopener,noreferrer"` in `window.open` for Resume PDF inside `public/js/assistant-widget.js`, and replace raw `<`/`>` replacements with `escapeHtml()` + raw-token `highlight()` preventing HTML-entity corruption and XSS in `public/js/search-widget.js` (`b0cf577`).
+- [x] Add `scripts/verify_links.mjs` checking all `13` live external URLs (`PROFILE.socials`, project GitHub & live demos, `CODING_PROFILES`, Remix Icon CDN CSS) with manual redirect inspection + bot-wall handling, and add `verify`, `verify:data`, `verify:links`, `verify:e2e` scripts to `package.json` (`5110f21`).
+- [x] Add `scripts/verify_day9.mjs` verifying zero `.map` leaks and zero secret patterns across `21` exported `out/` HTML/JS files, zero legacy owner strings, `.env.local` gitignore/untracked status, `100%` `rel="noopener noreferrer"` coverage across `21` `target="_blank"` anchors, `23` valid `#anchor` targets, `0` local `>= 400` responses, XSS payload escaping, entity preservation, and `window.open` `"noopener,noreferrer"` (`5a4a902`).
+- *(Deferred architectural notes: `npm audit --omit=dev` flags `next@14.2.35` / `postcss` / `source-map-js` server advisories requiring a breaking `next@16` major jump; static `output: "export"` mitigates runtime SSR/Image/Server-Action vectors cleanly, and `diabetes-prediction` Streamlit URL returns `303 -> share.streamlit.io/-/auth/` cookie redirect — preserved unmodified under Design Freeze.)*
 
 ---
 
