@@ -1,4 +1,5 @@
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { PROFILE } from "./data/portfolio";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -13,8 +14,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
+const SITE_CANONICAL = `${PROFILE.siteUrl}/`;
+
 export const metadata = {
-  metadataBase: new URL("https://ayushshukla45.github.io"),
+  metadataBase: new URL(PROFILE.siteUrl),
   title: "Ayush Shukla | Software Developer & CS Undergraduate",
   description:
     "Portfolio of Ayush Shukla — Computer Science and Engineering student at SRM University, Andhra Pradesh. Full-stack React/TypeScript development, MERN applications, and applied machine learning projects.",
@@ -29,13 +32,26 @@ export const metadata = {
     "Applied AI",
     "Full Stack Developer",
   ],
-  authors: [{ name: "Ayush Shukla", url: "https://ayushshukla45.github.io" }],
+  authors: [{ name: PROFILE.name, url: PROFILE.siteUrl }],
+  creator: PROFILE.name,
   alternates: {
-    canonical: "https://ayushshukla45.github.io/",
+    canonical: SITE_CANONICAL,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
-    url: "https://ayushshukla45.github.io/",
+    locale: "en_US",
+    siteName: "Ayush Shukla — Developer Portfolio",
+    url: SITE_CANONICAL,
     title: "Ayush Shukla | Software Developer & CS Undergraduate",
     description:
       "Full-stack web engineering, applied machine learning, and software projects by Ayush Shukla (SRM University, AP).",
@@ -44,6 +60,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Ayush Shukla — Software Developer Portfolio",
       },
     ],
@@ -68,33 +85,48 @@ export const viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Ayush Shukla",
-  url: "https://ayushshukla45.github.io/",
-  jobTitle: "Software Developer & Computer Science Undergraduate",
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "SRM University, Andhra Pradesh",
-  },
-  email: "mailto:urayushshukla@gmail.com",
-  knowsAbout: [
-    "React",
-    "TypeScript",
-    "JavaScript",
-    "Python",
-    "Machine Learning",
-    "Scikit-learn",
-    "MERN Stack",
-    "Data Science",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_CANONICAL}#person`,
+      name: PROFILE.name,
+      url: SITE_CANONICAL,
+      jobTitle: "Software Developer & Computer Science Undergraduate",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: PROFILE.university,
+      },
+      email: `mailto:${PROFILE.email}`,
+      image: `${PROFILE.siteUrl}${PROFILE.portraitPath}`,
+      knowsAbout: [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "Machine Learning",
+        "Scikit-learn",
+        "MERN Stack",
+        "Data Science",
+      ],
+      sameAs: PROFILE.socials
+        .map((social) => social.url)
+        .filter((url) => url.startsWith("https://")),
+      description:
+        "Computer Science and Engineering undergraduate at SRM University, Andhra Pradesh focused on full-stack development and applied machine learning.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_CANONICAL}#website`,
+      url: SITE_CANONICAL,
+      name: "Ayush Shukla — Developer Portfolio",
+      inLanguage: "en-US",
+      publisher: {
+        "@id": `${SITE_CANONICAL}#person`,
+      },
+      description:
+        "Portfolio of Ayush Shukla showcasing full-stack software engineering, applied machine learning projects, experience, and developer profiles.",
+    },
   ],
-  sameAs: [
-    "https://github.com/ayushshukla45",
-    "https://www.linkedin.com/in/urayushshukla/",
-    "https://leetcode.com/u/Ayushshukla67/",
-    "https://www.codechef.com/users/ayush_shukla9",
-  ],
-  description:
-    "Computer Science and Engineering undergraduate at SRM University, Andhra Pradesh focused on full-stack development and applied machine learning.",
 };
 
 export default function RootLayout({ children }) {
