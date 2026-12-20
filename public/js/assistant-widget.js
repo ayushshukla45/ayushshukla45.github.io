@@ -79,14 +79,14 @@
       flex-shrink: 0;
     }
     #assistant-header-title {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-weight: 800;
       font-size: 0.9rem;
       letter-spacing: 0.03em;
       line-height: 1.1;
     }
     #assistant-header-status {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -177,7 +177,7 @@
       max-width: 84%;
       padding: 0.55rem 0.75rem;
       border: 2px solid #000;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.8rem;
       line-height: 1.45;
       white-space: pre-wrap;
@@ -201,7 +201,7 @@
       background: #121212;
       color: #33FF57;
       border: 2px solid #000;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 700;
       padding: 0.35rem 0.6rem;
@@ -228,7 +228,7 @@
       flex: 1;
       border: 2px solid #000;
       padding: 0.55rem 0.7rem;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.85rem;
       font-weight: 600;
       outline: none;

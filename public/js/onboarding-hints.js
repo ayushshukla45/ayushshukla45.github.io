@@ -47,7 +47,7 @@
     }
 
     .floating-hint-box {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-weight: 700;
       font-size: 12px;
       letter-spacing: 0.03em;
@@ -88,7 +88,7 @@
       border-radius: 2px;
       padding: 1px 5px;
       font-size: 11px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-weight: 700;
       display: inline-block;
     }

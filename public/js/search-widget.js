@@ -62,7 +62,7 @@
       border: none;
       outline: none;
       color: #FFFDF5;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 1rem;
       font-weight: 700;
     }
@@ -92,7 +92,7 @@
     #site-search-results::-webkit-scrollbar-track { background: #eee; }
 
     .search-section-label {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.15em;
@@ -115,7 +115,7 @@
       padding: 0.65rem 0.8rem;
       margin-bottom: 0.5rem;
       cursor: pointer;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       transition: background 0.12s ease, transform 0.1s ease;
     }
     .search-result-item:hover,
@@ -161,7 +161,7 @@
 
     #site-search-empty,
     #site-search-hint {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       text-align: center;
       color: #6b7280;
       padding: 2.5rem 1rem;
@@ -173,7 +173,7 @@
       border-top: 3px solid #000;
       background: #121212;
       color: #d1d5db;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.65rem;
       padding: 0.5rem 1rem;
       display: flex;
