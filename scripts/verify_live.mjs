@@ -84,6 +84,18 @@ class CDPClient {
     if (res.exceptionDetails) throw new Error(JSON.stringify(res.exceptionDetails));
     return res.result?.value;
   }
+  async waitFor(expr, sessionId, timeoutMs = 6000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      try {
+        if (await this.evalJS(expr, sessionId)) return true;
+      } catch {
+        // page may still be navigating
+      }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return false;
+  }
   close() {
     this.ws.close();
   }
@@ -156,7 +168,11 @@ async function checkBrowserRender(baseUrl) {
 
       const eventStart = client.events.length;
       await client.send("Page.navigate", { url: `${baseUrl}/` }, sessionId);
-      await new Promise((r) => setTimeout(r, 1800));
+      await client.waitFor(
+        `Boolean(document.readyState === 'complete' && window.innerWidth === ${width} && getComputedStyle(document.body).overflowX === 'hidden')`,
+        sessionId
+      );
+      await new Promise((r) => setTimeout(r, 300));
 
       const runtimeErrs = client.events.slice(eventStart).filter(
         (e) => e.method === "Runtime.exceptionThrown" || (e.method === "Runtime.consoleAPICalled" && e.params?.type === "error")

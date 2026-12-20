@@ -177,6 +177,18 @@ class CDPClient {
     if (res.exceptionDetails) throw new Error(JSON.stringify(res.exceptionDetails));
     return res.result?.value;
   }
+  async waitFor(expr, sessionId, timeoutMs = 5000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      try {
+        if (await this.evalJS(expr, sessionId)) return true;
+      } catch {
+        // page may still be navigating
+      }
+      await new Promise((r) => setTimeout(r, 80));
+    }
+    return false;
+  }
   close() {
     this.ws.close();
   }
@@ -246,7 +258,11 @@ async function runBrowserSecurityChecks(client) {
   const detachStub = await attachGitHubStub(client, sessionId);
   const eventStart = client.events.length;
   await client.send("Page.navigate", { url: `http://127.0.0.1:${HTTP_PORT}/` }, sessionId);
-  await new Promise((r) => setTimeout(r, 1100));
+  await client.waitFor(
+    `Boolean(document.readyState === 'complete' && window.PortfolioSearch && window.PortfolioGuide)`,
+    sessionId
+  );
+  await new Promise((r) => setTimeout(r, 200));
 
   const localHttpErrors = client.events.slice(eventStart).filter(
     (e) =>
