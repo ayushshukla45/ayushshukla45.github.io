@@ -153,6 +153,29 @@ assert.equal(CODING_PROFILES.codechef.url, "https://www.codechef.com/users/ayush
 assert.equal(CODING_PROFILES.codechef.solved, "200+");
 assert.equal(CODING_PROFILES.codechef.badge, "Bronze Badge");
 
+// Day 8: portrait & SEO public asset invariants
+const portraitDims = readImageDimensions(path.join(PUBLIC_DIR, PROFILE.portraitPath.slice(1)));
+assert.equal(portraitDims.width, 963, "portrait width mismatch");
+assert.equal(portraitDims.height, 963, "portrait height mismatch");
+
+const ogPath = path.join(PUBLIC_DIR, "og-image.png");
+assert.ok(fs.existsSync(ogPath), "Missing public/og-image.png");
+const ogDims = readImageDimensions(ogPath);
+assert.equal(ogDims.width, 1200, "og-image.png width must match metadata (1200)");
+assert.equal(ogDims.height, 630, "og-image.png height must match metadata (630)");
+
+const faviconPath = path.join(PUBLIC_DIR, "favicon.svg");
+assert.ok(fs.existsSync(faviconPath), "Missing public/favicon.svg");
+assert.ok(fs.readFileSync(faviconPath, "utf8").includes("<svg"), "Invalid favicon.svg");
+
+const robotsTxt = fs.readFileSync(path.join(PUBLIC_DIR, "robots.txt"), "utf8");
+assert.ok(robotsTxt.includes("Allow: /"), "robots.txt must allow root");
+assert.ok(robotsTxt.includes(`Sitemap: ${PROFILE.siteUrl}/sitemap.xml`), "robots.txt missing canonical sitemap URL");
+
+const sitemapXml = fs.readFileSync(path.join(PUBLIC_DIR, "sitemap.xml"), "utf8");
+assert.ok(sitemapXml.includes(`<loc>${PROFILE.siteUrl}/</loc>`), "sitemap.xml missing canonical loc");
+assert.ok(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(sitemapXml), "sitemap.xml missing ISO lastmod");
+
 console.log(
   `PORTFOLIO_DATA_OK: skills=${SKILL_CATEGORIES.length}, experiences=${EXPERIENCES.length}, achievements=${ACHIEVEMENTS.length}, projects=${allProjects.length}`
 );
