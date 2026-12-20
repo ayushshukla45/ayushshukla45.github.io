@@ -21,11 +21,12 @@
 | **Day 4 Commits on `deployment` (`2026-12-16`, strict Design Freeze)** | `6` (`1c1c37c` Intrinsic project image dimensions; `77577a7` Pure `ProjectCard` extraction; `29b2d4e` `aria-controls`, semantic `<ul>/<li><span>` tech lists, `decoding="async"`, and reveal-active safety; `00208cf` Disk image header & project invariant assertions; `d71a551` `verify_day4.mjs` multi-viewport, Search auto-expand & `#projects` `axe-core` suite; Day 4 docs closure) |
 | **Day 5 Commits on `deployment` (`2026-12-17`, strict Design Freeze)** | `5` (`8c41208` GitHub API/heatmap `7000ms` timeout, abort cleanup & 5-min `sessionStorage` cache; `f1fc832` CodingStats `aria-labelledby`/`aria-live`/`role="img"`/`role="status"` & Hero CTA `role="group"`; `1cd58c1` `verify_portfolio_data.mjs` Achievement/Profile/Resume `%PDF-` checks; `1a68a8a` `verify_day5.mjs` headless CDP cache/fallback/`axe-core`/resume suite; Day 5 docs closure) |
 | **Day 6 Commits on `deployment` (`2026-12-18`, strict Design Freeze)** | `6` (`15e6230` Contact Web3Forms `10s` timeout, honeypot & copy ARIA; `291b392` Footer nav/profile ARIA & rAF scroll/reveal unobserve; `5cf2715` Search combobox/listbox, focus trap & return; `72feea4` Assistant `Escape` close, `aria-expanded` & `role="log"`; `e3ead32` `verify_day6.mjs` headless CDP suite; Day 6 docs closure) |
-| **Day 8 Commits on `deployment` (`2026-12-20`, strict Design Freeze; proceeded directly from Day 6 per `day 8 start`)** | `6` (`aa5c27f` Self-hosted `next/font/google` & zero lint warnings; `2490f3f` Person+WebSite JSON-LD `@graph`, `robots`/OG tags & `sitemap.xml` `lastmod`; `3692765` Hero portrait `preload`, `decoding="sync"` & `fetchPriority="high"`; `d86484c` `verify_portfolio_data.mjs` OG/favicon/robots/sitemap checks; `c56c4b0` `verify_day8.mjs` headless SEO/WOFF2/CLS suite; Day 8 docs closure) |
-| **Core 10-Day Roadmap Progress (`Days 1–6, 8`)** | **`52` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 on `deployment`) |
+| **Day 8 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `6` (`aa5c27f` Self-hosted `next/font/google` & zero lint warnings; `2490f3f` Person+WebSite JSON-LD `@graph`, `robots`/OG tags & `sitemap.xml` `lastmod`; `3692765` Hero portrait `preload`, `decoding="sync"` & `fetchPriority="high"`; `d86484c` `verify_portfolio_data.mjs` OG/favicon/robots/sitemap checks; `c56c4b0` `verify_day8.mjs` headless SEO/WOFF2/CLS suite; `1483f60` Day 8 docs closure) |
+| **Day 7 Non-Visual Commits on `deployment` (`2026-12-20`, strict Design Freeze; caught up after Day 8 per `day 7 start we missed`)** | `4` (`3c585f5` `<header>` landmark, mobile/tablet dialog ARIA & yellow mobile-menu focus rings; `cc9260a` Broad `:focus-visible` selectors & `#mobile-menu` scroll containment; `17392f3` `verify_day7.mjs` 9-viewport, landmark, mobile-menu trap & full-document `axe-core` suite; Day 7 docs closure) |
+| **Core 10-Day Roadmap Progress (`Days 1–8`)** | **`56` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 on `deployment`) |
 | **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
-| **Total Commits on `deployment`** | `102` (`1` baseline + `52` roadmap + `49` independent) |
-| **Active Stage Completed** | **DAY 8 — Strictly Non-Visual SEO, Metadata, Self-Hosted Fonts, LCP Priority & Asset Verification (`deployment`)** (`2026-12-20`) |
+| **Total Commits on `deployment`** | `106` (`1` baseline + `56` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 7 (Catch-Up) — Strictly Non-Visual 9-Viewport Responsiveness, `<header>` Landmark, Focus & Full-Page Accessibility Audit (`deployment`)** (`2026-12-20`) |
 
 ---
 
@@ -283,13 +284,26 @@
 ---
 
 ## Completed — DAY 8 Report on `deployment` (`2026-12-20`, `6` Commits, Strict Design Freeze)
-**Focus:** Proceeded directly to Day 8 (`day 8 start`; UI-affecting Day 7 color/touch-target/404 items remain deferred under Design Freeze). Focused on non-visual font self-hosting, ESLint warning elimination, structured SEO metadata, above-the-fold LCP hints, and asset verification.
+**Focus:** Non-visual font self-hosting, ESLint warning elimination, structured SEO metadata, above-the-fold LCP hints, and asset verification.
 - **`aa5c27f`:** Migrated `Space_Grotesk` and `JetBrains_Mono` to `next/font/google` (`display: "swap"`, CSS variables `--font-space-grotesk` / `--font-jetbrains-mono`) in `app/layout.js` and `tailwind.config.js`, added `var(--font-jetbrains-mono)` fallbacks in `public/js/search-widget.js`, `assistant-widget.js`, and `onboarding-hints.js`, removed render-blocking Google Fonts `<link>` tags, added `cdn.jsdelivr.net` `preconnect`, and eliminated the `@next/next/no-page-custom-font` ESLint warning (`0` warnings / `0` errors).
 - **`2490f3f`:** Single-sourced `app/layout.js` metadata from `PROFILE`, added `robots` (`index`, `follow`, `max-image-preview: large`), Open Graph `siteName`/`locale`/`type`, upgraded JSON-LD to `@graph` (`Person` + `WebSite`), and added `<lastmod>2026-12-20</lastmod>` in `public/sitemap.xml`.
 - **`3692765`:** Added `<link rel="preload" as="image" href="/Assets/profile/ayush-portrait.jpg">` in `app/layout.js` and `decoding="sync"` + `fetchPriority="high"` on the eager Hero portrait `<img>` in `app/components/HeroSection.jsx`.
 - **`d86484c`:** Extended `scripts/verify_portfolio_data.mjs` to assert `963×963` portrait dimensions, `1200×630` `public/og-image.png`, valid `public/favicon.svg`, `public/robots.txt` canonical sitemap URL, and `public/sitemap.xml` ISO `<lastmod>`.
 - **`c56c4b0`:** Added `scripts/verify_day8.mjs` validating HTTP `200` SEO endpoints (`/`, `/robots.txt`, `/sitemap.xml`, `/og-image.png`, `/favicon.svg`), `9` generated `.woff2` files in `out/_next/static/media/`, `0` Google Fonts links, JSON-LD `Person`+`WebSite`, portrait `fetchPriority="high"`, `CLS` (`0` at `375px`, `0.0067` at `1440px`), and zero console errors.
-- **Verification & Branch Parity:** `npm run lint` (`0` errors, `0` warnings), `npm run build` (`4/4` static pages, `/` First Load JS `108 kB`), `verify_portfolio_data.mjs`, `verify_resume.mjs`, `verify_day3.mjs`, `verify_day4.mjs`, `verify_day5.mjs`, `verify_day6.mjs`, and `verify_day8.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+- **`1483f60`:** Recorded Day 8 progress and parity metrics.
+
+---
+
+## Completed — DAY 7 Catch-Up Report on `deployment` (`2026-12-20`, `4` Commits, Strict Design Freeze)
+**Focus:** Completed Day 7's non-visual multi-viewport responsiveness, landmark structure, focus-visible styling, and full-document accessibility verification after Day 8 (`day 7 start we missed`) without modifying approved UI.
+- **`3c585f5`:** Wrapped primary navigation in `<header>` landmark (`headerCount === 1`), inerted `<header>` during open `#mobile-menu`, added `aria-haspopup="dialog"` / `aria-controls` on mobile/tablet search and guide triggers, added `aria-hidden="true"` to decorative hamburger spans, and added high-contrast `focus-visible:outline-neo-yellow` rings on `#mobile-menu` links in `app/components/Navbar.jsx`.
+- **`cc9260a`:** Broadened `:focus-visible` selectors (`select`, `summary`, `[tabindex]:not([tabindex="-1"])`) and switched `#mobile-menu` overflow to `overflow-y: auto; overscroll-behavior: contain` in `app/globals.css`.
+- **`17392f3`:** Added `scripts/verify_day7.mjs` validating zero horizontal overflow (`overflowX: false`) across all `9` viewports (`320px–1440px`), complete landmarks (`header=1`, `nav>=2`, `main=1`, `footer=1`, `sectionCount=7`), `>= 44×44px` hamburger & floating/mobile widget triggers, mobile-menu `inert`/focus trap/`Escape` restoration, static `out/404.html`, and `0` non-contrast full-document `axe-core` violations at `375px` and `1440px`.
+- **Advisory Design-Freeze Findings (`no visual edits made without approval`):**
+  - Pre-existing `color-contrast`: `2` flagged elements (`bg-neo-blue` white text & `#projects-heading` white text on `#FBFF48`).
+  - Pre-existing `< 44×44px` compact links/chips (`advisorySub44Count`: `22–31` depending on desktop vs mobile breakpoint).
+  - Static 404: default exported `out/404.html` verified present (custom Neo-Brutalist `app/not-found.js` deferred under Design Freeze).
+- **Verification & Branch Parity:** `npm run lint` (`0` errors, `0` warnings), `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, and `verify_day3.mjs` through `verify_day8.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
 
 ---
 

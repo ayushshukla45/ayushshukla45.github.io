@@ -89,12 +89,11 @@
 
 ---
 
-### DAY 7 — Mobile, Tablet & Desktop Responsiveness, Accessibility & UI Refinement *(Skipped directly to Day 8 per user instruction `day 8 start`; UI-modifying touch-target padding, color contrast, and custom `404` items remain deferred under strict Design Freeze)*
-- Audit & fix layout overflow (`320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`) across all sections and floating widgets.
-- Audit touch target minimum dimensions (`>= 44x44px`) on nav links, social badges, footer links, and search/assistant triggers.
-- Enforce WCAG AA text/background contrast across yellow, pink, green, blue, and dark surface badges.
-- Create custom Neo-Brutalist `app/not-found.js` matching static export (`output: "export"`).
-- Audit semantic landmarks (`header`, `nav`, `main`, `section`, `footer`) and focus-visible states end-to-end.
+### DAY 7 — Mobile, Tablet & Desktop Responsiveness, Accessibility & UI Refinement *(2026-12-20 — Completed Non-Visual Scope on `deployment` under strict Design Freeze, `4` Commits)*
+- [x] Audit `scrollWidth <= innerWidth` (`0` overflow) across all 9 viewports (`320px`, `360px`, `375px`, `390px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`) and add `<header>` banner landmark, mobile/tablet dialog ARIA (`aria-haspopup`/`aria-controls`), hamburger `aria-hidden` spans, and yellow mobile-menu focus-visible rings in `app/components/Navbar.jsx` (`3c585f5`).
+- [x] Broaden `:focus-visible` selectors (`select`, `summary`, `[tabindex]:not([tabindex="-1"])`) and switch `#mobile-menu` to `overflow-y: auto; overscroll-behavior: contain` in `app/globals.css` (`cc9260a`).
+- [x] Add `scripts/verify_day7.mjs` testing all 9 viewports (`320px–1440px`), semantic landmarks (`header=1`, `nav>=2`, `main=1`, `footer=1`), `44×44px` mobile/corner widget trigger sizing, `#mobile-menu` `inert`/focus trap/`Escape` restoration, static `out/404.html`, `0` non-contrast full-document `axe-core` violations, plus advisory `color-contrast` (`2`) and `<44×44px` link/chip counts (`17392f3`).
+- *(Deferred under strict Design Freeze unless explicitly approved: resizing `<44×44px` inline nav/footer/copy links or `#projects-heading`/`bg-neo-blue` palette contrast changes, and adding a custom Neo-Brutalist `app/not-found.js` UI.)*
 
 ---
 
