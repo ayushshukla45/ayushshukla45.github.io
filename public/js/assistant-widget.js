@@ -571,7 +571,11 @@
             label: "Download Resume PDF",
             action: () => {
               closeAssistant({ restoreFocus: false });
-              window.open("/Assets/Resume/Ayush_Shukla_Resume.pdf", "_blank");
+              window.open(
+                "/Assets/Resume/Ayush_Shukla_Resume.pdf",
+                "_blank",
+                "noopener,noreferrer"
+              );
             },
           },
         ]),

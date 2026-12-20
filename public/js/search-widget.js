@@ -454,15 +454,28 @@
     return results.slice(0, 30);
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function highlight(text, words) {
     if (!text) return "";
-    let safe = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    words.forEach((w) => {
-      if (!w) return;
-      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      safe = safe.replace(new RegExp("(" + esc + ")", "ig"), "<mark>$1</mark>");
-    });
-    return safe;
+    const patterns = words
+      .filter(Boolean)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!patterns.length) return escapeHtml(text);
+    const re = new RegExp("(" + patterns.join("|") + ")", "ig");
+    return String(text)
+      .split(re)
+      .map((part, idx) =>
+        idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+      )
+      .join("");
   }
 
   let currentResults = [];
@@ -502,10 +515,7 @@
     if (currentResults.length === 0) {
       container.innerHTML = `
         <div id="site-search-empty">
-          No results for "<span style="color:#121212">${query.replace(
-            /</g,
-            "&lt;"
-          )}</span>"<br />Try another keyword.
+          No results for "<span style="color:#121212">${escapeHtml(query)}</span>"<br />Try another keyword.
         </div>`;
       setSearchLive("No search results found.");
       return;
