@@ -124,6 +124,18 @@ class CDPClient {
     if (res.exceptionDetails) throw new Error(JSON.stringify(res.exceptionDetails));
     return res.result?.value;
   }
+  async waitFor(expr, sessionId, timeoutMs = 4000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      try {
+        if (await this.evalJS(expr, sessionId)) return true;
+      } catch {
+        // page may still be navigating
+      }
+      await new Promise((r) => setTimeout(r, 80));
+    }
+    return false;
+  }
   async pressKey(sessionId, key, code, keyCode, modifiers = 0) {
     await this.send(
       "Input.dispatchKeyEvent",
@@ -204,7 +216,8 @@ async function checkViewport(client, width) {
   const detachStub = await attachGitHubStub(client, sessionId);
   const eventStart = client.events.length;
   await client.send("Page.navigate", { url: `http://127.0.0.1:${HTTP_PORT}/` }, sessionId);
-  await new Promise((r) => setTimeout(r, 900));
+  await client.waitFor(`Boolean(document.readyState === 'complete' && window.PortfolioSearch && document.getElementById('hamburger'))`, sessionId);
+  await new Promise((r) => setTimeout(r, 450));
 
   const consoleErrors = client.events.slice(eventStart).filter(
     (e) =>
@@ -285,7 +298,7 @@ async function checkViewport(client, width) {
   let mobileMenuCheck = null;
   if (width === 375) {
     await client.evalJS(`document.getElementById('hamburger').click()`, sessionId);
-    await new Promise((r) => setTimeout(r, 120));
+    await client.waitFor(`document.getElementById('mobile-menu')?.classList.contains('open') && document.activeElement?.getAttribute('aria-label') === 'Close navigation menu'`, sessionId);
     const openState = await client.evalJS(
       `({
         isOpen: document.getElementById('mobile-menu')?.classList.contains('open'),
