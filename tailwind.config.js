@@ -19,8 +19,8 @@ module.exports = {
         "neo-black": "#121212",
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "sans-serif"],
-        mono: ['"JetBrains Mono"', "monospace"],
+        display: ["var(--font-space-grotesk)", '"Space Grotesk"', "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", '"JetBrains Mono"', "monospace"],
       },
       boxShadow: {
         hard: "4px 4px 0px 0px #000",

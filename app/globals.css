@@ -31,10 +31,18 @@ body {
   box-sizing: border-box;
 }
 
+section[id]:not(#top),
+#achievements {
+  scroll-margin-top: 5.5rem;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 3px solid #3b82f6;
   outline-offset: 2px;
 }
@@ -110,7 +118,8 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 #mobile-menu.open {
@@ -135,15 +144,6 @@ p {
   .hero-title {
     font-size: clamp(64px, 7.5vw, 136px);
     line-height: 0.95;
-  }
-}
-
-@media (max-width: 400px) {
-  .timeline-entry {
-    padding-left: 1.75rem !important;
-  }
-  .timeline-dot {
-    left: -12px !important;
   }
 }
 

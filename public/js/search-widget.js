@@ -62,7 +62,7 @@
       border: none;
       outline: none;
       color: #FFFDF5;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 1rem;
       font-weight: 700;
     }
@@ -92,7 +92,7 @@
     #site-search-results::-webkit-scrollbar-track { background: #eee; }
 
     .search-section-label {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.15em;
@@ -115,7 +115,7 @@
       padding: 0.65rem 0.8rem;
       margin-bottom: 0.5rem;
       cursor: pointer;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       transition: background 0.12s ease, transform 0.1s ease;
     }
     .search-result-item:hover,
@@ -161,7 +161,7 @@
 
     #site-search-empty,
     #site-search-hint {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       text-align: center;
       color: #6b7280;
       padding: 2.5rem 1rem;
@@ -173,7 +173,7 @@
       border-top: 3px solid #000;
       background: #121212;
       color: #d1d5db;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
       font-size: 0.65rem;
       padding: 0.5rem 1rem;
       display: flex;
@@ -200,8 +200,30 @@
       position: relative;
       z-index: 5;
     }
+    #site-search-close:focus-visible,
+    .search-result-item:focus-visible {
+      outline: 3px solid #3B82F6;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #search-trigger-btn,
+      #site-search-panel,
+      .search-result-item,
+      .search-flicker-target {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   `;
   document.head.appendChild(style);
+
+  function prefersReducedMotion() {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
 
   function injectTriggerButton() {
     if (document.getElementById("search-trigger-btn")) return;
@@ -209,6 +231,9 @@
     btn.id = "search-trigger-btn";
     btn.type = "button";
     btn.setAttribute("aria-label", "Search portfolio");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-controls", "site-search-panel");
+    btn.setAttribute("aria-expanded", "false");
     btn.title = "Search (Ctrl+K)";
     btn.innerHTML = '<i class="ri-search-line text-2xl leading-none" aria-hidden="true"></i>';
     btn.className =
@@ -226,13 +251,20 @@
         <input
           id="site-search-input"
           type="text"
+          role="combobox"
+          aria-label="Search portfolio"
+          aria-autocomplete="list"
+          aria-controls="site-search-results"
+          aria-expanded="false"
+          aria-activedescendant=""
           placeholder="Search projects, skills, experience, achievements..."
           autocomplete="off"
           spellcheck="false"
         />
         <button id="site-search-close" type="button" aria-label="Close search">&times;</button>
       </div>
-      <div id="site-search-results">
+      <span id="site-search-live" class="sr-only" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"></span>
+      <div id="site-search-results" role="listbox" aria-label="Search results">
         <div id="site-search-hint">
           Start typing to search Ayush Shukla's portfolio —<br />
           projects, skills, experience, achievements &amp; more.
@@ -422,25 +454,53 @@
     return results.slice(0, 30);
   }
 
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function highlight(text, words) {
     if (!text) return "";
-    let safe = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    words.forEach((w) => {
-      if (!w) return;
-      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      safe = safe.replace(new RegExp("(" + esc + ")", "ig"), "<mark>$1</mark>");
-    });
-    return safe;
+    const patterns = words
+      .filter(Boolean)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    if (!patterns.length) return escapeHtml(text);
+    const re = new RegExp("(" + patterns.join("|") + ")", "ig");
+    return String(text)
+      .split(re)
+      .map((part, idx) =>
+        idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+      )
+      .join("");
   }
 
   let currentResults = [];
   let activeIndex = -1;
+  let lastFocusedEl = null;
+
+  const liveEl = () => document.getElementById("site-search-live");
+  const panelEl = () => document.getElementById("site-search-panel");
+  const triggerEl = () => document.getElementById("search-trigger-btn");
+
+  function setSearchLive(text) {
+    const el = liveEl();
+    if (el) el.textContent = text;
+  }
 
   function renderResults(query) {
     const container = resultsEl();
+    const inp = inputEl();
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     currentResults = runSearch(query);
     activeIndex = -1;
+    if (inp) {
+      inp.setAttribute("aria-activedescendant", "");
+      inp.setAttribute("aria-expanded", String(currentResults.length > 0));
+    }
 
     if (!query.trim()) {
       container.innerHTML = `
@@ -448,17 +508,16 @@
           Start typing to search Ayush Shukla's portfolio —<br />
           projects, skills, experience, achievements &amp; more.
         </div>`;
+      setSearchLive("");
       return;
     }
 
     if (currentResults.length === 0) {
       container.innerHTML = `
         <div id="site-search-empty">
-          No results for "<span style="color:#121212">${query.replace(
-            /</g,
-            "&lt;"
-          )}</span>"<br />Try another keyword.
+          No results for "<span style="color:#121212">${escapeHtml(query)}</span>"<br />Try another keyword.
         </div>`;
+      setSearchLive("No search results found.");
       return;
     }
 
@@ -475,10 +534,10 @@
     let html = "";
     let flatIndex = 0;
     groupOrder.forEach((section) => {
-      html += `<div class="search-section-label">${section}</div>`;
+      html += `<div class="search-section-label" role="presentation">${section}</div>`;
       groups[section].forEach((r) => {
         html += `
-          <button type="button" class="search-result-item" data-idx="${flatIndex}">
+          <button type="button" id="search-result-${flatIndex}" role="option" aria-selected="false" class="search-result-item" data-idx="${flatIndex}">
             <div class="search-result-icon"><i class="${r.icon}" aria-hidden="true"></i></div>
             <div style="min-width:0;">
               <div class="search-result-title">${highlight(r.title, words)}</div>
@@ -490,6 +549,11 @@
     });
 
     container.innerHTML = html;
+    setSearchLive(
+      `${currentResults.length} ${
+        currentResults.length === 1 ? "result" : "results"
+      } available.`
+    );
 
     container.querySelectorAll(".search-result-item").forEach((node) => {
       node.addEventListener("click", () => {
@@ -501,7 +565,7 @@
 
   function jumpToResult(item) {
     if (!item || !item.el) return;
-    closeSearch();
+    closeSearch({ restoreFocus: false });
 
     if (item.isExtraProject) {
       const parentGrid = item.el.closest(".grid");
@@ -511,39 +575,77 @@
       }
     }
 
+    const scrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
     setTimeout(() => {
-      item.el.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => {
-        item.el.classList.add("search-flicker-target");
-        item.el.addEventListener(
-          "animationend",
-          () => item.el.classList.remove("search-flicker-target"),
-          { once: true }
-        );
-      }, 350);
+      item.el.scrollIntoView({ behavior: scrollBehavior, block: "center" });
+      if (!prefersReducedMotion()) {
+        setTimeout(() => {
+          item.el.classList.add("search-flicker-target");
+          item.el.addEventListener(
+            "animationend",
+            () => item.el.classList.remove("search-flicker-target"),
+            { once: true }
+          );
+        }, 350);
+      }
     }, 80);
   }
 
   function openSearch() {
+    if (!overlay.classList.contains("open")) {
+      lastFocusedEl =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+    }
     overlay.classList.add("open");
+    const trigger = triggerEl();
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
     renderResults("");
-    setTimeout(() => inputEl().focus(), 50);
+    setTimeout(() => inputEl()?.focus(), 50);
   }
 
-  function closeSearch() {
+  function closeSearch(options) {
+    const restoreFocus =
+      !options || options.restoreFocus !== false;
     overlay.classList.remove("open");
+    const trigger = triggerEl();
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
-    inputEl().value = "";
+    const inp = inputEl();
+    if (inp) {
+      inp.value = "";
+      inp.setAttribute("aria-activedescendant", "");
+      inp.setAttribute("aria-expanded", "false");
+    }
+    setSearchLive("");
+    if (
+      restoreFocus &&
+      lastFocusedEl &&
+      document.contains(lastFocusedEl) &&
+      typeof lastFocusedEl.focus === "function"
+    ) {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
   }
 
   function moveActive(delta) {
     const items = Array.from(document.querySelectorAll(".search-result-item"));
     if (!items.length) return;
     activeIndex = (activeIndex + delta + items.length) % items.length;
-    items.forEach((n) => n.classList.remove("kb-active"));
-    items[activeIndex].classList.add("kb-active");
-    items[activeIndex].scrollIntoView({ block: "nearest" });
+    items.forEach((n, idx) => {
+      const isSelected = idx === activeIndex;
+      n.classList.toggle("kb-active", isSelected);
+      n.setAttribute("aria-selected", String(isSelected));
+    });
+    const activeItem = items[activeIndex];
+    const inp = inputEl();
+    if (inp && activeItem.id) {
+      inp.setAttribute("aria-activedescendant", activeItem.id);
+    }
+    activeItem.scrollIntoView({ block: "nearest" });
   }
 
   document.addEventListener("keydown", (e) => {
@@ -554,8 +656,26 @@
       return;
     }
     if (!isOpen) return;
-    if (e.key === "Escape") closeSearch();
-    else if (e.key === "ArrowDown") {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSearch();
+    } else if (e.key === "Tab") {
+      const panel = panelEl();
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll("input, button:not([disabled])")
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    } else if (e.key === "ArrowDown") {
       e.preventDefault();
       moveActive(1);
     } else if (e.key === "ArrowUp") {

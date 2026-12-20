@@ -2,9 +2,9 @@
 
 **Owner:** Ayush Shukla (`ayushshukla45`)  
 **Repository:** `https://github.com/ayushshukla45/ayushshukla45.github.io`  
-**Target Site:** `https://ayushshukla45.github.io`  
-**Branch:** `main`  
-**Last Updated:** 2026-12-12
+**Target Site:** `https://ayushshukla45-github-io.vercel.app` (`main` production, frozen at `a9430c5` snapshot) / `https://ayushshukla45-github-io-git-deployment-ayush-02df.vercel.app` (`deployment` preview)  
+**Active Development Branch:** `deployment` (`main` untouched at `df5468c`)  
+**Last Updated:** 2026-12-16
 
 ---
 
@@ -15,10 +15,20 @@
 | **Baseline Commit (`ebeaa7a`)** | `1` |
 | **Commits Created on Day 1 (`2026-12-12`)** | `14` (`#2` through `#15`) |
 | **Pre-Day-2 Requirement Commits (`2026-12-12`)** | `44` (`#16`–`#18` Portrait & About; `#19`–`#22` Skills/Contact/Assistant; `#23`–`#24` Rentie poster; `#25`–`#26` Web3Forms & location copy; `#27`–`#28` ProjectCard frame; `#29`–`#30` Editorial Hero + About card; `#31`–`#34` Hero polish & restored animated geometric accents; `#35`–`#36` Hero proportions & hover-only tooltips; `#37`–`#39` Shared `1400px` grid, `480px` portrait alignment, unified `2px`/`5px` tokens & `< 1024px` collapse; `#40`–`#41` Full-viewport Hero, yellow intro box, blue divider, outer-gutter decos, kerning & colorized profile buttons; `#42`–`#43` Larger widget icons, balanced blue/pink Hero blocks & animated blue marquee between Hero and About; `#44`–`#45` `520px` grid, exact spacings `24/8/32/28px`, `32px`/`clamp(64px,7.5vw,136px)` typography, `720px` bio & corner shape rules; `#46`–`#47` Remove pink corner circle; `#48`–`#49` Restore faint `BUILD` watermark; `#50`–`#51` Final 4 Hero fixes; `#52`–`#53` Pink circle behind card via `isolation: isolate` & full-shoulder portrait; `#54`–`#55` Proportional `68px` pink corner circle & borderless `1:1` portrait crop; `#56`–`#57` Timed/hover onboarding hint popups & behind-card `CODE` word; `#58`–`#59` Cropped `963×963` borderless portrait asset & full-card `object-cover object-top`) |
-| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` Day 2 docs & verification closure) |
-| **Total Verified Commits on `origin/main`** | `66` |
-| **Target Lifecycle Horizon** | ~`100` genuine commits across Days `1`–`10` |
-| **Active Stage Completed** | **DAY 2 — Hero, Navigation, Personal Branding & Accessibility** (`2026-12-13`) |
+| **Day 2 Commits (`2026-12-13`)** | `7` (`#60` `b703ef8` Shared `NeoActionLink` & `SectionEyebrow`; `#61` `387f198` Navbar scroll-spy `aria-current`; `#62` `d840782` Mobile menu focus trap, `inert` isolation & `Escape` restore; `#63` `269477e` `HeroActions` resume `aria-live` feedback & `verify_resume.mjs`; `#64` `d8b9ab4` Section `aria-labelledby` landmarks & reduced-motion single-track marquee; `#65` `f9dfc80` Delegated hover cursor & reduced-motion guard; `#66` `05fb378` Day 2 docs & verification closure) |
+| **Post-Day-2 Independent Website Changes (`2026-12-13`–`14`, excluded from ~100 target)** | `5` (`#67` `a957b07` CCC Top 18/95 Certificate of Merit; `#68` `2b733d4` Neo-Red HACKX badge contrast fix; `#69` `c5c8dd8` Product Matters 5.0 IIT Guwahati certification 3×3 grid; `#70` `59e9369` Sky-cyan HACKX tint, IIT Guwahati pill & dashed credential footer; `#71` `a9430c5` Remove external CodeChef badge certificate link) |
+| **Day 3 Restart Commits on `deployment` (`2026-12-15`, strict Design Freeze)** | `8` (`695a14b` Mobile timeline dot axis alignment; `6a6990e` Below-fold anchor scroll-margin clearance; `b70737e` Deterministic `EXPERIENCES`/`ACHIEVEMENTS` IDs; `a9c7a27` Non-visual ARIA landmark/heading/list semantics; `77dc855` `verify_portfolio_data.mjs` schema/asset/Design-Freeze invariants; `1952d3d` `verify_day3.mjs` multi-viewport CDP regression suite; `1e89a51` Day 3 restart tracking; `ecd6f1e` Day 3 closure `axe-core` & parity audit log) |
+| **Day 4 Commits on `deployment` (`2026-12-16`, strict Design Freeze)** | `6` (`1c1c37c` Intrinsic project image dimensions; `77577a7` Pure `ProjectCard` extraction; `29b2d4e` `aria-controls`, semantic `<ul>/<li><span>` tech lists, `decoding="async"`, and reveal-active safety; `00208cf` Disk image header & project invariant assertions; `d71a551` `verify_day4.mjs` multi-viewport, Search auto-expand & `#projects` `axe-core` suite; Day 4 docs closure) |
+| **Day 5 Commits on `deployment` (`2026-12-17`, strict Design Freeze)** | `5` (`8c41208` GitHub API/heatmap `7000ms` timeout, abort cleanup & 5-min `sessionStorage` cache; `f1fc832` CodingStats `aria-labelledby`/`aria-live`/`role="img"`/`role="status"` & Hero CTA `role="group"`; `1cd58c1` `verify_portfolio_data.mjs` Achievement/Profile/Resume `%PDF-` checks; `1a68a8a` `verify_day5.mjs` headless CDP cache/fallback/`axe-core`/resume suite; Day 5 docs closure) |
+| **Day 6 Commits on `deployment` (`2026-12-18`, strict Design Freeze)** | `6` (`15e6230` Contact Web3Forms `10s` timeout, honeypot & copy ARIA; `291b392` Footer nav/profile ARIA & rAF scroll/reveal unobserve; `5cf2715` Search combobox/listbox, focus trap & return; `72feea4` Assistant `Escape` close, `aria-expanded` & `role="log"`; `e3ead32` `verify_day6.mjs` headless CDP suite; Day 6 docs closure) |
+| **Day 8 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `6` (`aa5c27f` Self-hosted `next/font/google` & zero lint warnings; `2490f3f` Person+WebSite JSON-LD `@graph`, `robots`/OG tags & `sitemap.xml` `lastmod`; `3692765` Hero portrait `preload`, `decoding="sync"` & `fetchPriority="high"`; `d86484c` `verify_portfolio_data.mjs` OG/favicon/robots/sitemap checks; `c56c4b0` `verify_day8.mjs` headless SEO/WOFF2/CLS suite; `1483f60` Day 8 docs closure) |
+| **Day 7 Non-Visual Commits on `deployment` (`2026-12-20`, strict Design Freeze; caught up after Day 8 per `day 7 start we missed`)** | `4` (`3c585f5` `<header>` landmark, mobile/tablet dialog ARIA & yellow mobile-menu focus rings; `cc9260a` Broad `:focus-visible` selectors & `#mobile-menu` scroll containment; `17392f3` `verify_day7.mjs` 9-viewport, landmark, mobile-menu trap & full-document `axe-core` suite; `0585205` Day 7 docs closure) |
+| **Day 9 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `4` (`b0cf577` Widget `noopener,noreferrer` `window.open` & entity-safe `escapeHtml` search hardening; `5110f21` Live `13`-URL `verify_links.mjs` & `npm run verify*` scripts; `5a4a902` `verify_day9.mjs` secret/map/hash-link/XSS/security suite; `03ad585` Day 9 docs closure) |
+| **Day 10 Commits on `deployment` (`2026-12-20`, strict Design Freeze)** | `5` (`ecd8d83` Live HTTPS QA script `verify_live.mjs` & `verify:live`; `4a73f72` `README.md` setup, QA commands & branch guide; `ceac71b` `DAY10_RELEASE_DECISION.md` comparison & `ours` strategy analysis; `b2f6e41` `verify_day7.mjs` deterministic hydration wait; Day 10 closure docs) |
+| **Core 10-Day Roadmap Progress (`Days 1–10`)** | **`65` / `~100`** (`14` Day 1 + `7` Day 2 + `8` Day 3 + `6` Day 4 + `5` Day 5 + `6` Day 6 + `6` Day 8 + `4` Day 7 + `4` Day 9 + `5` Day 10 on `deployment`) |
+| **Independent Website Changes *(excluded from ~100 target)*** | `49` (`44` Pre-Day-2 + `5` Post-Day-2) |
+| **Total Commits on `deployment`** | `115` (`1` baseline + `65` roadmap + `49` independent) |
+| **Active Stage Completed** | **DAY 10 — Final QA, Live Verification, Documentation & Branch Release Decision Ready (`deployment`; `main` Untouched)** (`2026-12-20`) |
 
 ---
 
@@ -224,5 +234,98 @@
 
 ---
 
-## Upcoming — DAY 3 Plan
-**Focus:** Education context, CCC Software Engineering Internship workflow & endpoint breakdown, and technical skills domain filtering (see `docs/COMMIT_ROADMAP.md`).
+## Post-Day-2 Independent Production Updates (`2026-12-13`–`2026-12-14`, Commits `#67`–`#71`)
+- Verified automatic production deployments on Vercel (`https://ayushshukla45-github-io.vercel.app/`, `main` branch) with `NEXT_PUBLIC_WEB3FORMS_KEY` configured as a Vercel `Config` variable (`HAS_KEY=True`).
+- Added **CCC Digital India Certificate of Merit (Top 18 / 95 interns, Ref `INT-05260726-367`)** (`#67` `a957b07`), **Product Matters 5.0 Bootcamp (IIT Guwahati · E-Cell, Credential ID `cc7894c7-d6e3-4ba1-bc7b-9c47a50201a0`)** (`#69` `c5c8dd8`, `#70` `59e9369`), softened HACKX badge styling (`#68` `2b733d4`, `#70` `59e9369`), and removed the external CodeChef Drive certificate link (`#71` `a9430c5`).
+
+---
+
+## Completed — DAY 3 Restart on `deployment` (`2026-12-15`, `7` Commits, Strict Design Freeze)
+**Branch Strategy & Safety:** Production `main` was safely restored via forward snapshot commit `df5468cb80671d971bd08cef9156b93645f16a07` to exact `a9430c5` (excluding earlier unapproved Day 3 UI changes), and `deployment` was branched directly from `a9430c5` (`0` visual/UI/content changes permitted without explicit approval).
+- **`695a14b`:** Removed the `< 400px` `.timeline-dot { left: -12px !important; }` CSS bug in `app/globals.css` and aligned `ExperienceSection.jsx` mobile spacing so dots sit centered (`0px` offset) over the `4px` timeline border across `320px+`.
+- **`6a6990e`:** Added `section[id]:not(#top), #achievements { scroll-margin-top: 5.5rem; }` in `app/globals.css` so anchor and search jumps clear the fixed navbar while keeping Hero `#top` at `scroll-mt-20` (`80px`).
+- **`b70737e`:** Added deterministic unique `id` fields across `EXPERIENCES` and `ACHIEVEMENTS` in `app/data/portfolio.js` and updated `ExperienceSection.jsx` React list keys without changing rendered badges or text.
+- **`a9c7a27`:** Added non-visual semantic ARIA associations (`role="group"` + `aria-label` in `AboutSection.jsx`, `aria-labelledby` + `aria-label` lists in `SkillsSection.jsx`, and `role="region"` + `aria-labelledby` + contribution list labels in `ExperienceSection.jsx`).
+- **`77dc855`:** Added `scripts/verify_portfolio_data.mjs` validating asset paths in `public/`, external link formats, unique IDs, removal of `codechefCertUrl`, and Design Freeze baseline counts (`6` skills, `3` experiences, `9` achievements, `5` projects).
+- **`1952d3d`:** Added `scripts/verify_day3.mjs` testing `out/` across `320×640`, `375×812`, `768×1024`, `1440×900`, and `prefers-reduced-motion: reduce` (`overflowX: false`, `dotOffsets: [0, 0, 0]`, `scrollMarginTop` `80px`/`88px`, `aria-labelledby` resolution, Design Freeze absence assertions for excluded Day 3 UI items, and `0` console errors).
+- **Verification & Preview:** `npm run lint` (`0` errors, pre-existing line 105 font warning in `app/layout.js`), `npm run build` (`4/4` static pages), `node scripts/verify_portfolio_data.mjs`, `node scripts/verify_resume.mjs`, and `node scripts/verify_day3.mjs` all passed cleanly.
+- **Closure Audit & `axe-core` Accessibility Check:** Audited all `deployment` vs `a9430c5` diffs (`9` files, strictly non-visual/accessibility/testing/docs only); `axe-core` (`wcag2a`, `wcag2aa`, `best-practice` at `1440×900`) passed **`40` rules** with **`0` structural/ARIA violations** and surfaced **2 pre-existing frozen baseline `color-contrast` findings** (`bg-neo-blue` `#3b82f6` with `#ffffff` `3.67:1`, and `#projects-heading` outlined `#ffffff` over `#fbff48` `1.07:1`) left untouched under Design Freeze until/unless color adjustments are approved in Day 7+. Vercel Preview status on `deployment` (`https://ayushshukla45-github-io-git-deployment-ayush-02df.vercel.app/`) confirmed `success`, while `main` remains untouched at `df5468c` (`page-ad90f0470b730c1c.js`).
+
+---
+
+## Completed — DAY 4 Report on `deployment` (`2026-12-16`, `6` Commits, Strict Design Freeze)
+**Focus:** Non-visual internal quality, component architecture, accessibility semantics, intrinsic image metadata, data invariants, and browser/Search regression verification for Projects & Project Cards.
+- **`1c1c37c`:** Added verified intrinsic `imageWidth` & `imageHeight` (`1024×582`, `1280×800`, `800×450`, `1918×874`) across `FEATURED_PROJECTS` and `ADDITIONAL_PROJECTS` in `app/data/portfolio.js`.
+- **`77577a7`:** Extracted pure `app/components/ProjectCard.jsx` out of `ProjectsSection.jsx` to isolate presentational card markup from client expand/collapse toggle state.
+- **`29b2d4e`:** Added `aria-controls="additional-projects-panel"` + `aria-live="polite"` status feedback on `#projects-toggle-btn`, `revealed` prop forcing `reveal active` on toggled additional project cards so lazy-revealed cards never stay stuck at `opacity: 0`, intrinsic `width`/`height` + `decoding="async"` on project images, `aria-labelledby` card headings, `role="group"` link clusters, and semantic `<ul aria-label><li><span>` tech lists (preserving `search-widget.js` `span` indexing).
+- **`00208cf`:** Extended `scripts/verify_portfolio_data.mjs` to parse PNG/JPEG/SVG headers on disk and verify `imageWidth`/`imageHeight` match, non-empty `problem`/`description`/`imageAlt`, unique `tech` arrays, `demo: null` on non-demo projects (`student-predictor`, `srm-mail`), and zero unverified JWT claims on `rentie`.
+- **`d71a551`:** Added `scripts/verify_day4.mjs` testing `out/` across `320×640`, `375×812`, `768×1024`, and `1440×900` (`overflowX: false`, `aspect-video` geometry, `48×48px` targets, lazy-image loading on scroll, Ctrl+K Search `"Doubly Linked Lists"` auto-expanding `#additional-projects-panel` to `"true"`, and `0` non-contrast `axe-core` violations inside `#projects`).
+- **Verification & Branch Parity:** `npm run lint` (`0` errors, pre-existing line 105 warning on `app/layout.js`), `npm run build` (`4/4` static pages), `node scripts/verify_portfolio_data.mjs`, `node scripts/verify_resume.mjs`, `node scripts/verify_day3.mjs`, and `node scripts/verify_day4.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Completed — DAY 5 Report on `deployment` (`2026-12-17`, `5` Commits, Strict Design Freeze)
+**Focus:** Non-visual network resilience, client caching, ARIA live/landmark semantics, strict schema/PDF invariants, and CDP headless verification for Achievements, Coding Profiles, and Resume integration.
+- **`8c41208`:** Added `fetchJsonWithTimeout` (`7000ms` via `AbortController`), unmount abort cleanup, and 5-minute `sessionStorage` caching (`portfolio_gh_cache_v1_profile` / `portfolio_gh_cache_v1_heatmap`) in `app/components/CodingStatsSection.jsx`.
+- **`f1fc832`:** Added `aria-labelledby` (`coding-github-heading`, `coding-leetcode-heading`, `coding-codechef-heading`) on profile `<article>` cards, `sr-only` `aria-live="polite"` GitHub state announcement, `role="img"` + `aria-label` on live heatmap, `role="status" aria-live="polite"` fallback message, `aria-label` on LeetCode focus list, and `role="group" aria-label="Primary hero actions"` in `app/components/HeroActions.jsx`.
+- **`1cd58c1`:** Expanded `scripts/verify_portfolio_data.mjs` to enforce non-empty achievement fields, zero `bg-white` badge regressions, exact `CODING_PROFILES` handles/snapshots, and `PROFILE.resumePath` `%PDF-` magic header + size checks.
+- **`1a68a8a`:** Added `scripts/verify_day5.mjs` testing built `out/` across `375×812` & `1440×900` (`overflowX: false`), mocked `200 OK` GitHub API + `365`-cell heatmap + reload `sessionStorage` cache hit (`0` redundant API calls), `403` rate-limit degradation (`SNAPSHOT`, `13+`, `Active`, `aria-live`/`role="status"`), `9` achievement cards (`HACKX` non-white computed `rgb(165, 243, 252)`), Hero `Download Resume` `aria-live` feedback + HTTP `200`/`%PDF-`, and `0` structural/ARIA `axe-core` violations inside `#achievements` and `#coding-stats`.
+- **Verification & Branch Parity:** `npm run lint`, `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, `verify_day3.mjs`, `verify_day4.mjs`, and `verify_day5.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Completed — DAY 6 Report on `deployment` (`2026-12-18`, `6` Commits, Strict Design Freeze)
+**Focus:** Non-visual form/widget reliability, WAI-ARIA combobox/dialog keyboard trapping & focus restoration, Contact Web3Forms timeout/honeypot protection, Footer landmark semantics, and scroll-observer efficiency.
+- **`15e6230`:** Added `10000ms` `AbortController` timeout + unmount timer/abort cleanup, hidden `botcheck` honeypot check, `autoComplete="name"`/`"email"`, label-aligned copy `aria-label`, and `aria-live="polite"` copy/status feedback in `app/components/ContactSection.jsx`.
+- **`291b392`:** Added `<footer aria-label="Site footer">`, `<nav aria-labelledby="footer-nav-heading">`, Label-in-Name profile `aria-label`s in `app/components/Footer.jsx`, plus initial rAF-throttled `#progressBar` sync and `revealObs.unobserve()` in `app/page.js`.
+- **`5cf2715`:** Added `aria-haspopup`/`aria-controls`/`aria-expanded` on `#search-trigger-btn`, `role="combobox"`/`aria-controls`/`aria-activedescendant` + `role="listbox"`/`role="option"`/`aria-selected` + live result counts, `Tab`/`Shift+Tab` dialog focus trap, previous-focus return, and `@media (prefers-reduced-motion: reduce)` CSS/scroll guards in `public/js/search-widget.js`.
+- **`72feea4`:** Added `aria-haspopup`/`aria-controls`/`aria-expanded`, `aria-hidden` panel toggling, `Escape` key handler restoring trigger focus, `role="log" aria-live="polite"` transcript, input `aria-label`, and reduced-motion scroll guard in `public/js/assistant-widget.js`.
+- **`e3ead32`:** Added `scripts/verify_day6.mjs` verifying `out/` at `375×812` & `1440×900` (`overflowX: false`, Footer landmarks/links, `progressWidth >= 85%`, empty validation focus, honeypot blocking fetch, Web3Forms mocked `200`/`500`, Search `ArrowDown`/`Shift+Tab`/`Escape` focus return, Assistant query/`Escape` focus return, and `0` structural/ARIA `axe-core` violations inside `#contact` and `footer`).
+- **Verification & Branch Parity:** `npm run lint`, `npm run build` (`4/4` static pages), `verify_portfolio_data.mjs`, `verify_resume.mjs`, `verify_day3.mjs`, `verify_day4.mjs`, `verify_day5.mjs`, and `verify_day6.mjs` all passed cleanly. `main` stays untouched at `df5468c` (`a9430c5`).
+
+---
+
+## Completed — DAY 8 Report on `deployment` (`2026-12-20`, `6` Commits, Strict Design Freeze)
+**Focus:** Non-visual font self-hosting, ESLint warning elimination, structured SEO metadata, above-the-fold LCP hints, and asset verification.
+- **`aa5c27f`:** Migrated `Space_Grotesk` and `JetBrains_Mono` to `next/font/google` (`display: "swap"`, CSS variables `--font-space-grotesk` / `--font-jetbrains-mono`) in `app/layout.js` and `tailwind.config.js`, added `var(--font-jetbrains-mono)` fallbacks in `public/js/search-widget.js`, `assistant-widget.js`, and `onboarding-hints.js`, removed render-blocking Google Fonts `<link>` tags, added `cdn.jsdelivr.net` `preconnect`, and eliminated the `@next/next/no-page-custom-font` ESLint warning (`0` warnings / `0` errors).
+- **`2490f3f`:** Single-sourced `app/layout.js` metadata from `PROFILE`, added `robots` (`index`, `follow`, `max-image-preview: large`), Open Graph `siteName`/`locale`/`type`, upgraded JSON-LD to `@graph` (`Person` + `WebSite`), and added `<lastmod>2026-12-20</lastmod>` in `public/sitemap.xml`.
+- **`3692765`:** Added `<link rel="preload" as="image" href="/Assets/profile/ayush-portrait.jpg">` in `app/layout.js` and `decoding="sync"` + `fetchPriority="high"` on the eager Hero portrait `<img>` in `app/components/HeroSection.jsx`.
+- **`d86484c`:** Extended `scripts/verify_portfolio_data.mjs` to assert `963×963` portrait dimensions, `1200×630` `public/og-image.png`, valid `public/favicon.svg`, `public/robots.txt` canonical sitemap URL, and `public/sitemap.xml` ISO `<lastmod>`.
+- **`c56c4b0`:** Added `scripts/verify_day8.mjs` validating HTTP `200` SEO endpoints (`/`, `/robots.txt`, `/sitemap.xml`, `/og-image.png`, `/favicon.svg`), `9` generated `.woff2` files in `out/_next/static/media/`, `0` Google Fonts links, JSON-LD `Person`+`WebSite`, portrait `fetchPriority="high"`, `CLS` (`0` at `375px`, `0.0067` at `1440px`), and zero console errors.
+- **`1483f60`:** Recorded Day 8 progress and parity metrics.
+
+---
+
+## Completed — DAY 7 Catch-Up Report on `deployment` (`2026-12-20`, `4` Commits, Strict Design Freeze)
+**Focus:** Completed Day 7's non-visual multi-viewport responsiveness, landmark structure, focus-visible styling, and full-document accessibility verification after Day 8 (`day 7 start we missed`) without modifying approved UI.
+- **`3c585f5`:** Wrapped primary navigation in `<header>` landmark (`headerCount === 1`), inerted `<header>` during open `#mobile-menu`, added `aria-haspopup="dialog"` / `aria-controls` on mobile/tablet search and guide triggers, added `aria-hidden="true"` to decorative hamburger spans, and added high-contrast `focus-visible:outline-neo-yellow` rings on `#mobile-menu` links in `app/components/Navbar.jsx`.
+- **`cc9260a`:** Broadened `:focus-visible` selectors (`select`, `summary`, `[tabindex]:not([tabindex="-1"])`) and switched `#mobile-menu` overflow to `overflow-y: auto; overscroll-behavior: contain` in `app/globals.css`.
+- **`17392f3`:** Added `scripts/verify_day7.mjs` validating zero horizontal overflow (`overflowX: false`) across all `9` viewports (`320px–1440px`), complete landmarks (`header=1`, `nav>=2`, `main=1`, `footer=1`, `sectionCount=7`), `>= 44×44px` hamburger & floating/mobile widget triggers, mobile-menu `inert`/focus trap/`Escape` restoration, static `out/404.html`, and `0` non-contrast full-document `axe-core` violations at `375px` and `1440px`.
+- **Advisory Design-Freeze Findings (`no visual edits made without approval`):**
+  - Pre-existing `color-contrast`: `2` flagged elements (`bg-neo-blue` white text & `#projects-heading` white text on `#FBFF48`).
+  - Pre-existing `< 44×44px` compact links/chips (`advisorySub44Count`: `22–31` depending on desktop vs mobile breakpoint).
+  - Static 404: default exported `out/404.html` verified present (custom Neo-Brutalist `app/not-found.js` deferred under Design Freeze).
+- **`0585205`:** Recorded Day 7 catch-up report, commit list, and deferred Design-Freeze visual findings.
+
+---
+
+## Completed — DAY 9 Report on `deployment` (`2026-12-20`, `4` Commits, Strict Design Freeze)
+**Focus:** Security hygiene, external HTTP link verification, XSS escaping, reverse-tabnabbing prevention, dependency audit, and unified `npm run verify` script orchestration on `deployment`.
+- **`b0cf577`:** Added `"noopener,noreferrer"` third argument to `window.open` in `public/js/assistant-widget.js` and replaced partial `<`/`>` escaping with full `escapeHtml()` + raw-slice `highlight()` in `public/js/search-widget.js`.
+- **`5110f21`:** Added `scripts/verify_links.mjs` testing all `13` external URLs (`PROFILE.socials`, project GitHub/live demos, `CODING_PROFILES`, Remix Icon CDN) with cookie-auth redirect (`303 -> share.streamlit.io/-/auth/`) & bot-protection (`999`/`403`) awareness (`checked=13, failures=0`), and added `verify`, `verify:data`, `verify:links`, and `verify:e2e` scripts to `package.json`.
+- **`5a4a902`:** Added `scripts/verify_day9.mjs` verifying zero source maps or secret patterns across `21` exported `out/` HTML/JS files, zero legacy owner strings, `.env.local` gitignore/untracked safety, `100%` `rel="noopener noreferrer"` across `21` `target="_blank"` anchors, `23` valid `#anchor` links, `0` local `>= 400` responses, live Search XSS & entity-highlight tests, and Assistant `window.open` `"noopener,noreferrer"` enforcement.
+- **Advisory Findings (`no unapproved UI/major-upgrade changes`):**
+  - `npm audit --omit=dev`: `3` advisories (`next@14.2.35`, `postcss`, `source-map-js`; `npm audit fix --force` requires breaking `next@16` jump); static `output: "export"` deployment has no Next.js server/Image Optimizer/Server Actions runtime exposed.
+  - External Demo Note: `diabetes-prediction` Streamlit Cloud URL returns HTTP `303` to `share.streamlit.io/-/auth/` (owner may optionally verify/wake app before Day 10 release).
+- **`03ad585`:** Recorded Day 9 verification and security findings.
+
+---
+
+## Completed — DAY 10 Report on `deployment` (`2026-12-20`, `5` Commits, Strict Design Freeze)
+**Focus:** End-to-end live verification tooling, repository documentation, ancestry/tree parity checks, and final release decision preparation without auto-merging `deployment` into `main` or modifying `.github/workflows/deploy.yml`.
+- **`ecd8d83`:** Added `scripts/verify_live.mjs` and `npm run verify:live` validating live Vercel Production (`https://ayushshukla45-github-io.vercel.app`: HTTP `200`, `83,733B` HTML, `218,383B` `%PDF-` Resume, `0` console errors, `overflowX: false` at `375px` & `1440px`) and cleanly detecting Vercel Preview SSO (`302 -> vercel.com/sso-api`) on `deployment` preview URLs.
+- **`4a73f72`:** Updated `README.md` with `.env.local` / `NEXT_PUBLIC_WEB3FORMS_KEY` setup, full `npm run verify*` suite usage, `main` vs `deployment` branch structure, and GitHub Pages prerequisites.
+- **`ceac71b`:** Created `docs/DAY10_RELEASE_DECISION.md` detailing side-by-side `main` (`df5468c` / `a9430c5`) vs `deployment` improvements, verified git ancestry (`merge-base = a9430c5`), `0`-file tree parity between `a9430c5` and `origin/main`, full `git merge -s ours` contribution/Vercel analysis, and `.github/workflows/deploy.yml` scope requirements (`gh` currently lacks `workflow` OAuth scope).
+- **`b2f6e41`:** Eliminated React hydration timing flakiness in `scripts/verify_day7.mjs` during sequential full-suite runs.
+- **10-Day Lifecycle Summary:** Completed Days 1–10 cleanly with **`65` core roadmap commits** (+ `49` independent edits + `1` baseline = **`115`** commits on `deployment`), `0` ESLint warnings/errors, `0` non-contrast `axe-core` violations across the full document, `0` horizontal overflow across `320px–1440px`, `13/13` verified external URLs, and **`0` unauthorized changes to production `main` (`df5468c`)**.
+- **Verification & Branch Parity:** `npm run verify` (`lint` + `build` + `verify:data` + `verify_day3..day9`), `npm run verify:links`, and `npm run verify:live` all passed cleanly. Awaiting owner instruction on normal merge (`deployment -> main`), history-only `-s ours` merge, or keeping branches separate.

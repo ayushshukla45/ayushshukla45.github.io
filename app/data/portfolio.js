@@ -143,6 +143,7 @@ export const SKILL_CATEGORIES = [
 
 export const EXPERIENCES = [
   {
+    id: "ccc-internship",
     role: "Intern — Product Engineering with AI",
     organization: "CCC Digital India Private Limited",
     program: "Experiential AI Product Development Program 2026",
@@ -159,6 +160,7 @@ export const EXPERIENCES = [
     ],
   },
   {
+    id: "google-ambassador",
     role: "Google Student Ambassador",
     organization: "Google Gemini Program",
     program: "Campus Developer Outreach",
@@ -173,6 +175,7 @@ export const EXPERIENCES = [
     ],
   },
   {
+    id: "next-tech-labs",
     role: "Frontend Developer Associate",
     organization: "Next Tech Labs",
     program: "Student Research & Product Lab",
@@ -190,6 +193,7 @@ export const EXPERIENCES = [
 
 export const ACHIEVEMENTS = [
   {
+    id: "flipkart-grid",
     title: "Flipkart GRiD 8.0 — Data Science Track",
     level: "National Semi-Finalist",
     year: "2026",
@@ -199,6 +203,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-yellow text-black",
   },
   {
+    id: "ccc-merit",
     title: "CCC Digital India — Experiential AI Internship",
     level: "Certificate of Merit · Top 18 / 95",
     year: "Jul 2026",
@@ -209,6 +214,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-purple text-white",
   },
   {
+    id: "google-gemini",
     title: "Google Gemini — Student Ambassador Program",
     level: "Certificate of Participation",
     year: "Dec 2025",
@@ -218,6 +224,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-green text-black",
   },
   {
+    id: "mongodb-associate",
     title: "MongoDB Certified Developer Associate",
     level: "Certification",
     year: "Apr 2026",
@@ -227,6 +234,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-blue text-white",
   },
   {
+    id: "iitg-product-matters",
     title: "Product Matters 5.0 Bootcamp",
     level: "IIT Guwahati · E-Cell",
     year: "May 2025",
@@ -237,6 +245,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-pink text-black",
   },
   {
+    id: "gssoc",
     title: "GirlScript Summer of Code (GSSoC)",
     level: "Open Source Contributor",
     year: "2025",
@@ -246,6 +255,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-orange text-black",
   },
   {
+    id: "osci",
     title: "Open Source Connect India (OSCI)",
     level: "Open Source Contributor",
     year: "2025",
@@ -255,6 +265,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-neo-purple text-white",
   },
   {
+    id: "hackx",
     title: "HACKX — Microsoft Student Community",
     level: "Hackathon",
     year: "2025",
@@ -264,6 +275,7 @@ export const ACHIEVEMENTS = [
     tagBg: "bg-[#A5F3FC] text-black",
   },
   {
+    id: "uimo-nstse",
     title: "UIMO & NSTSE National Olympiads",
     level: "AIR 843 (UIMO) · AIR 1948 (NSTSE)",
     year: "2021",
@@ -296,6 +308,8 @@ export const FEATURED_PROJECTS = [
     ],
     image: "/Assets/projects/rentie.jpg",
     imageAlt: "Rentie Summer 2026 clothing rental storefront interface",
+    imageWidth: 1024,
+    imageHeight: 582,
     github: "https://github.com/ayushshukla45/cloth_rental",
     demo: "https://rentie-frontend.vercel.app/",
   },
@@ -318,6 +332,8 @@ export const FEATURED_PROJECTS = [
     ],
     image: "/Assets/projects/findash.png",
     imageAlt: "FinDash dark-mode personal finance dashboard showing balance trend and spending distribution charts",
+    imageWidth: 1280,
+    imageHeight: 800,
     github: "https://github.com/ayushshukla45/Finance-Dashboard",
     demo: "https://financedashboardayushshukla.netlify.app/",
   },
@@ -341,6 +357,8 @@ export const FEATURED_PROJECTS = [
     ],
     image: "/Assets/projects/student-predictor-card.svg",
     imageAlt: "Academic Performance Prediction System model metrics and architecture preview",
+    imageWidth: 800,
+    imageHeight: 450,
     github: "https://github.com/ayushshukla45/Student-Performance-Predictor",
     demo: null,
   },
@@ -359,6 +377,8 @@ export const ADDITIONAL_PROJECTS = [
     tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Streamlit"],
     image: "/Assets/projects/diabetes-predictor.png",
     imageAlt: "Diabetes Risk Prediction Streamlit web application",
+    imageWidth: 1280,
+    imageHeight: 800,
     github: "https://github.com/ayushshukla45/Diabetes-Prediction-Web-App",
     demo: "https://diabetes-prediction-web-app-jojq89tjf5s5skfezpvps7.streamlit.app/",
   },
@@ -380,6 +400,8 @@ export const ADDITIONAL_PROJECTS = [
     ],
     image: "/Assets/projects/srm-mail.png",
     imageAlt: "SrmMail email simulation web interface",
+    imageWidth: 1918,
+    imageHeight: 874,
     github: "https://github.com/ayushshukla45/SRM_Mail",
     demo: null,
   },
