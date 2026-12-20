@@ -96,6 +96,8 @@ export default function HeroSection() {
                   width={963}
                   height={963}
                   loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full h-full lg:absolute lg:inset-0 object-cover object-top block grayscale"
                 />
               </div>

@@ -141,6 +141,11 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <link
+          rel="preload"
+          as="image"
+          href={PROFILE.portraitPath}
+        />
+        <link
           rel="preconnect"
           href="https://cdn.jsdelivr.net"
           crossOrigin="anonymous"
