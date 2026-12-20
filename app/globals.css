@@ -39,7 +39,10 @@ section[id]:not(#top),
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 3px solid #3b82f6;
   outline-offset: 2px;
 }
@@ -115,7 +118,8 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  overflow: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 #mobile-menu.open {
