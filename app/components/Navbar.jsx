@@ -79,7 +79,7 @@ export default function Navbar() {
     const backgroundNodes = [
       document.getElementById("main-content"),
       document.querySelector("footer"),
-      document.querySelector('nav[aria-label="Primary navigation"]'),
+      document.querySelector("header"),
     ].filter(Boolean);
 
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -168,7 +168,7 @@ export default function Navbar() {
         <a
           href="#top"
           aria-current={activeSection === "top" ? "location" : undefined}
-          className={`text-2xl sm:text-3xl font-black font-mono transition-colors ${
+          className={`text-2xl sm:text-3xl font-black font-mono transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-yellow focus-visible:outline-offset-4 ${
             activeSection === "top"
               ? "text-neo-yellow underline decoration-2 underline-offset-4"
               : "text-white hover:text-neo-yellow"
@@ -184,7 +184,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               aria-current={isActive ? "location" : undefined}
-              className={`text-2xl sm:text-3xl font-black font-mono transition-colors ${
+              className={`text-2xl sm:text-3xl font-black font-mono transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-yellow focus-visible:outline-offset-4 ${
                 isActive
                   ? "text-neo-yellow underline decoration-2 underline-offset-4"
                   : "text-white hover:text-neo-yellow"
@@ -198,7 +198,7 @@ export default function Navbar() {
         <a
           href="#contact"
           aria-current={activeSection === "contact" ? "location" : undefined}
-          className={`text-[#111] border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono transition-colors ${
+          className={`text-[#111] border-2 border-white px-8 py-3 text-xl sm:text-2xl font-black font-mono transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-yellow focus-visible:outline-offset-4 ${
             activeSection === "contact"
               ? "bg-neo-pink"
               : "bg-neo-yellow hover:bg-neo-pink"
@@ -218,11 +218,11 @@ export default function Navbar() {
         </button>
       </div>
 
-      <nav
-        aria-label="Primary navigation"
-        className="fixed top-0 w-full z-50 px-8 py-4 pointer-events-none"
-      >
-        <div className="max-w-[1400px] mx-auto flex justify-between items-center pointer-events-auto">
+      <header className="fixed top-0 w-full z-50 px-8 py-4 pointer-events-none">
+        <nav
+          aria-label="Primary navigation"
+          className="max-w-[1400px] mx-auto flex justify-between items-center pointer-events-auto"
+        >
           <a
             href="#top"
             className="bg-neo-white border-2 border-[#111] px-4 py-1.5 text-xl md:text-2xl font-black shadow-[5px_5px_0_#111] hover:bg-neo-yellow transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover"
@@ -252,6 +252,8 @@ export default function Navbar() {
               type="button"
               onClick={() => window.PortfolioSearch?.open?.()}
               aria-label="Search portfolio"
+              aria-haspopup="dialog"
+              aria-controls="site-search-panel"
               title="Search portfolio (Ctrl+K)"
               className="min-[1440px]:hidden px-3 py-1.5 font-mono font-bold text-base border-2 border-[#111] bg-neo-white hover:bg-neo-yellow transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
             >
@@ -261,6 +263,8 @@ export default function Navbar() {
               type="button"
               onClick={() => window.PortfolioGuide?.toggle?.()}
               aria-label="Open portfolio guide"
+              aria-haspopup="dialog"
+              aria-controls="assistant-panel"
               title="Quick Portfolio Guide"
               className="min-[1440px]:hidden px-3 py-1.5 font-mono font-bold text-base border-2 border-[#111] bg-neo-green hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 cursor-hover inline-flex items-center justify-center"
             >
@@ -284,6 +288,8 @@ export default function Navbar() {
               type="button"
               onClick={() => window.PortfolioSearch?.open?.()}
               aria-label="Search portfolio"
+              aria-haspopup="dialog"
+              aria-controls="site-search-panel"
               className="w-11 h-11 bg-neo-yellow border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-white transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 flex items-center justify-center"
             >
               <i className="ri-search-line text-xl leading-none block" aria-hidden="true" />
@@ -292,6 +298,8 @@ export default function Navbar() {
               type="button"
               onClick={() => window.PortfolioGuide?.toggle?.()}
               aria-label="Open portfolio guide"
+              aria-haspopup="dialog"
+              aria-controls="assistant-panel"
               className="w-11 h-11 bg-neo-green border-2 border-[#111] shadow-[5px_5px_0_#111] hover:bg-[#111] hover:text-neo-green transition-colors focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-neo-blue focus-visible:outline-offset-2 flex items-center justify-center"
             >
               <i className="ri-message-3-fill text-xl leading-none block" aria-hidden="true" />
@@ -306,13 +314,13 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
-              <span className="w-6 h-0.5 bg-[#111] block" />
-              <span className="w-6 h-0.5 bg-[#111] block" />
-              <span className="w-4 h-0.5 bg-[#111] block" />
+              <span className="w-6 h-0.5 bg-[#111] block" aria-hidden="true" />
+              <span className="w-6 h-0.5 bg-[#111] block" aria-hidden="true" />
+              <span className="w-4 h-0.5 bg-[#111] block" aria-hidden="true" />
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
     </>
   );
 }
